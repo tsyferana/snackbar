@@ -178,18 +178,20 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="relative max-w-md">
-      <Search
-        class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
-        aria-hidden="true"
-      />
-      <input
-        v-model="searchQuery"
-        type="search"
-        placeholder="Rechercher par nom, e-mail ou rôle..."
-        aria-label="Rechercher un agent"
-        class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#111111] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
-      />
+    <div class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4">
+      <div class="relative w-full">
+        <Search
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          aria-hidden="true"
+        />
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Rechercher par nom, e-mail ou rôle..."
+          aria-label="Rechercher un agent"
+          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+        />
+      </div>
     </div>
 
     <div

@@ -25,7 +25,7 @@ const ui = useUiStore();
 const searchQuery = ref('');
 const categoryFilter = ref('Tous');
 const currentPage = ref(1);
-const pageSize = 9;
+const pageSize = 12;
 
 const formOpen = ref(false);
 const editingProduct = ref<Product | null>(null);
@@ -286,7 +286,7 @@ onMounted(() => {
       {{ productStore.error }}
     </div>
 
-    <SkeletonCard v-else-if="productStore.loading && productStore.products.length === 0" :count="6" />
+    <SkeletonCard v-else-if="productStore.loading && productStore.products.length === 0" :count="8" />
 
     <div
       v-else-if="filteredList.length === 0"
@@ -305,7 +305,7 @@ onMounted(() => {
     </div>
 
     <template v-else>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <article
           v-for="product in paginatedProducts"
           :key="product.id"

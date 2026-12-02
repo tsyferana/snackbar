@@ -68,7 +68,7 @@ onMounted(() => {
 
 <template>
   <section class="min-h-screen bg-[#0A0A0A] pt-24 pb-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-8 lg:px-12">
       <!-- Page Header -->
       <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
         <div>
@@ -113,7 +113,7 @@ onMounted(() => {
 
       <!-- Sticky Search & Categories Bar -->
       <div
-        class="sticky top-16 z-30 -mx-4 mb-8 px-4 py-3 transition-shadow duration-200 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+        class="sticky top-16 z-30 -mx-4 mb-8 px-4 py-3 transition-shadow duration-200 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12"
         :class="
           isScrolled
             ? 'border-y border-[#C9A227]/20 bg-[#0A0A0A]/92 shadow-[0_12px_30px_rgba(0,0,0,0.65)] backdrop-blur-xl'
@@ -121,7 +121,7 @@ onMounted(() => {
         "
       >
         <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div class="relative w-full md:max-w-sm">
+          <div class="relative w-full md:max-w-md">
             <Search
               class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/80"
               aria-hidden="true"
@@ -177,7 +177,7 @@ onMounted(() => {
       </div>
 
       <!-- Loading Skeletons -->
-      <SkeletonCard v-else-if="productStore.loading && productStore.products.length === 0" :count="6" />
+      <SkeletonCard v-else-if="productStore.loading && productStore.products.length === 0" :count="8" />
 
       <!-- Empty State -->
       <div
@@ -208,7 +208,7 @@ onMounted(() => {
       >
         <div
           v-if="productStore.filteredProducts.length > 0"
-          class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <ProductCard
             v-for="(product, idx) in productStore.filteredProducts"

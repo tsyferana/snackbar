@@ -92,7 +92,7 @@ onMounted(() => {
 
     <SkeletonCard
       v-if="orderStore.loading && orderStore.orders.length === 0"
-      :count="3"
+      :count="4"
     />
 
     <div
@@ -114,7 +114,7 @@ onMounted(() => {
           En cours de préparation ({{ preparingOrders.length }})
         </h2>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           <article
             v-for="order in preparingOrders"
             :key="order.id"
@@ -168,7 +168,7 @@ onMounted(() => {
           Confirmées à lancer ({{ confirmedToStart.length }})
         </h2>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           <article
             v-for="order in confirmedToStart"
             :key="order.id"

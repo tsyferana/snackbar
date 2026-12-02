@@ -26,7 +26,7 @@ onMounted(() => {
   <div class="min-h-screen bg-[#0A0A0A] text-[#F5E6D3]">
     <FloatingNav />
 
-    <div class="mx-auto max-w-7xl py-6 pr-4 pl-20 sm:py-8 sm:pr-6 sm:pl-24 lg:pr-8 lg:pl-28">
+    <div class="w-full py-6 pr-4 pl-20 sm:py-8 sm:pr-8 sm:pl-24 lg:pr-10 lg:pl-28">
       <!-- Subtle context header -->
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A227]/15 pb-4">
         <div>

@@ -74,7 +74,7 @@ async function submitOrder(): Promise<void> {
 
 <template>
   <section class="min-h-screen bg-[#0A0A0A] pt-24 pb-20">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-8 lg:px-12">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
         <div>
           <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
@@ -115,8 +115,8 @@ async function submitOrder(): Promise<void> {
       </div>
 
       <!-- Populated Cart -->
-      <div v-else class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div class="space-y-4 lg:col-span-2">
+      <div v-else class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-8">
           <div
             v-if="orderError"
             role="alert"
@@ -199,7 +199,7 @@ async function submitOrder(): Promise<void> {
         </div>
 
         <!-- Summary Box -->
-        <aside class="h-fit rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6">
+        <aside class="h-fit rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 lg:col-span-4">
           <h2 class="font-display text-2xl tracking-wider text-white">
             RÉCAPITULATIF <span class="text-[#C9A227]">COMMANDE</span>
           </h2>

@@ -172,7 +172,7 @@ onMounted(() => {
       {{ orderStore.tablesError }}
     </div>
 
-    <SkeletonCard v-else-if="orderStore.tablesLoading && orderStore.tables.length === 0" :count="3" />
+    <SkeletonCard v-else-if="orderStore.tablesLoading && orderStore.tables.length === 0" :count="4" />
 
     <div
       v-else-if="filteredTables.length === 0"
@@ -182,7 +182,7 @@ onMounted(() => {
       <p class="mt-3 text-base font-semibold text-[#F5E6D3]">Aucune table trouvée</p>
     </div>
 
-    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       <article
         v-for="table in filteredTables"
         :key="table.id"

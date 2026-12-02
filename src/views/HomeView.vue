@@ -206,7 +206,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="relative z-10 mx-auto max-w-5xl px-6 text-center sm:px-12">
         <span
           class="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/45 bg-[#111111]/75 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#E8C04A] uppercase backdrop-blur-md"
         >
@@ -297,7 +297,7 @@ onUnmounted(() => {
 
     <!-- Signatures Gastronomiques -->
     <section id="signatures" class="bg-[#0D0D0D] py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="w-full px-4 sm:px-8 lg:px-12">
         <div v-reveal="{ variant: 'fade-up' }" class="max-w-2xl">
           <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
             Savoir-faire Golden Food
@@ -341,7 +341,7 @@ onUnmounted(() => {
 
     <!-- Advantages Section -->
     <section class="bg-[#0A0A0A] py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="w-full px-4 sm:px-8 lg:px-12">
         <div v-reveal="{ variant: 'fade-up' }" class="text-center">
           <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
             Expérience fluide
@@ -372,7 +372,7 @@ onUnmounted(() => {
 
     <!-- Restaurant Stats with Animated Counters -->
     <section class="border-t border-[#C9A227]/15 bg-[#0D0D0D] py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="w-full px-4 sm:px-8 lg:px-12">
         <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
           <div
             v-for="(stat, idx) in stats"

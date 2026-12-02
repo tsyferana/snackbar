@@ -136,7 +136,7 @@ onMounted(() => {
 
 <template>
   <section class="min-h-screen bg-[#0A0A0A] pt-24 pb-20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-8 lg:px-12">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
         <div>
           <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
@@ -207,79 +207,83 @@ onMounted(() => {
             {{ ORDER_STATUS_META[order.status]?.description }}
           </p>
 
-          <ul class="mt-5 divide-y divide-white/10 border-y border-white/10">
-            <li
-              v-for="item in order.items"
-              :key="item.productId"
-              class="flex items-center justify-between gap-3 py-3 text-sm"
-            >
-              <span class="text-[#F5E6D3]">
-                <strong class="text-[#E8C04A] tabular-nums">{{ item.quantity }}×</strong>
-                {{ item.productName }}
-              </span>
-              <span class="font-semibold tabular-nums">
-                {{ formatPrice(item.price * item.quantity) }}
-              </span>
-            </li>
-          </ul>
+          <div class="mt-5 grid grid-cols-1 gap-8 border-t border-white/10 pt-5 lg:grid-cols-12">
+            <ul class="divide-y divide-white/10 border-b border-white/10 lg:col-span-7 lg:border-b-0">
+              <li
+                v-for="item in order.items"
+                :key="item.productId"
+                class="flex items-center justify-between gap-3 py-3 text-sm"
+              >
+                <span class="text-[#F5E6D3]">
+                  <strong class="text-[#E8C04A] tabular-nums">{{ item.quantity }}×</strong>
+                  {{ item.productName }}
+                </span>
+                <span class="font-semibold tabular-nums">
+                  {{ formatPrice(item.price * item.quantity) }}
+                </span>
+              </li>
+            </ul>
 
-          <div class="mt-4 space-y-1 text-xs text-[#E8E6E4]/75 tabular-nums">
-            <div class="flex justify-between">
-              <span>Sous-total HT</span>
-              <span>{{ formatPrice(vat.totalHT) }}</span>
+            <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#1A1A1A]/50 p-5 lg:col-span-5">
+              <div class="space-y-1.5 text-xs text-[#E8E6E4]/75 tabular-nums">
+                <div class="flex justify-between">
+                  <span>Sous-total HT</span>
+                  <span>{{ formatPrice(vat.totalHT) }}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>TVA (20%)</span>
+                  <span>{{ formatPrice(vat.vatAmount) }}</span>
+                </div>
+                <div class="flex justify-between border-t border-white/10 pt-2.5 text-lg font-bold text-[#E8C04A]">
+                  <span>Total TTC</span>
+                  <span>{{ formatPrice(vat.totalTTC) }}</span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  :disabled="!invoiceReady || downloadingPdf"
+                  class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition"
+                  :class="
+                    invoiceReady
+                      ? 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
+                      : 'cursor-not-allowed border border-white/10 bg-[#1A1A1A] text-white/40'
+                  "
+                  @click="handleDownloadInvoice"
+                >
+                  <FileDown class="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {{
+                      invoiceReady
+                        ? downloadingPdf
+                          ? 'Génération...'
+                          : 'Télécharger la facture PDF'
+                        : 'Facture disponible dès la mise en cuisine'
+                    }}
+                  </span>
+                </button>
+
+                <button
+                  v-if="invoiceReady"
+                  type="button"
+                  class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-[#1A1A1A] px-4 py-2.5 text-xs font-semibold text-[#E8C04A] hover:border-[#E8C04A]"
+                  @click="qrOpen = true"
+                >
+                  <QrCode class="h-4 w-4" aria-hidden="true" />
+                  <span>Afficher QR de paiement</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#1A1A1A] px-4 py-2.5 text-xs font-semibold text-[#F5E6D3] hover:border-[#C9A227]/40"
+                  @click="handleReorder"
+                >
+                  <RotateCcw class="h-4 w-4" aria-hidden="true" />
+                  <span>Commander à nouveau</span>
+                </button>
+              </div>
             </div>
-            <div class="flex justify-between">
-              <span>TVA (20%)</span>
-              <span>{{ formatPrice(vat.vatAmount) }}</span>
-            </div>
-            <div class="flex justify-between pt-2 text-lg font-bold text-[#E8C04A]">
-              <span>Total TTC</span>
-              <span>{{ formatPrice(vat.totalTTC) }}</span>
-            </div>
-          </div>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              :disabled="!invoiceReady || downloadingPdf"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition"
-              :class="
-                invoiceReady
-                  ? 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
-                  : 'cursor-not-allowed border border-white/10 bg-[#1A1A1A] text-white/40'
-              "
-              @click="handleDownloadInvoice"
-            >
-              <FileDown class="h-4 w-4" aria-hidden="true" />
-              <span>
-                {{
-                  invoiceReady
-                    ? downloadingPdf
-                      ? 'Génération...'
-                      : 'Télécharger la facture PDF'
-                    : 'Facture disponible dès la mise en cuisine'
-                }}
-              </span>
-            </button>
-
-            <button
-              v-if="invoiceReady"
-              type="button"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-[#1A1A1A] px-4 py-2.5 text-xs font-semibold text-[#E8C04A] hover:border-[#E8C04A]"
-              @click="qrOpen = true"
-            >
-              <QrCode class="h-4 w-4" aria-hidden="true" />
-              <span>Afficher QR de paiement</span>
-            </button>
-
-            <button
-              type="button"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#1A1A1A] px-4 py-2.5 text-xs font-semibold text-[#F5E6D3] hover:border-[#C9A227]/40"
-              @click="handleReorder"
-            >
-              <RotateCcw class="h-4 w-4" aria-hidden="true" />
-              <span>Commander à nouveau</span>
-            </button>
           </div>
         </div>
       </div>

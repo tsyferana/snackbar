@@ -12,8 +12,8 @@ const currentYear = new Date().getFullYear();
 
 <template>
   <footer class="border-t border-[#C9A227]/15 bg-[#0D0D0D] text-[#E8E6E4]">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+    <div class="w-full px-4 py-12 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
         <div>
           <div class="flex items-center gap-3">
             <span

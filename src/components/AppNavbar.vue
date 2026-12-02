@@ -61,7 +61,7 @@ function handleLogout(): void {
         : 'bg-gradient-to-b from-black/80 via-black/45 to-transparent py-4'
     "
   >
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <div class="flex w-full items-center justify-between gap-6 px-4 sm:px-8 lg:px-12">
       <!-- Brand Zone -->
       <RouterLink
         to="/"
@@ -81,7 +81,7 @@ function handleLogout(): void {
 
       <!-- Desktop Navigation Links -->
       <nav
-        class="hidden items-center gap-7 text-sm font-medium md:flex"
+        class="hidden items-center justify-center gap-8 text-sm font-medium md:flex md:flex-1"
         aria-label="Navigation principale"
       >
         <RouterLink
