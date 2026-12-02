@@ -1,6 +1,31 @@
+import { getActivePinia } from 'pinia';
+import { loadBrandingFromLocalStorage } from '@/services/settings.service';
+import { useBrandingStore } from '@/stores/branding.store';
 import { GOLDEN_RESTAURANT } from './constants';
 
-export function formatPrice(value: number | null | undefined): string {
+function getActiveCurrencyAndVat(): { currency: string; vatRate: number } {
+  try {
+    if (getActivePinia()) {
+      const store = useBrandingStore();
+      return {
+        currency: store.currency || 'Ar',
+        vatRate: Number.isFinite(store.vatRate) ? store.vatRate : GOLDEN_RESTAURANT.vatRate,
+      };
+    }
+    const local = loadBrandingFromLocalStorage();
+    return {
+      currency: local.currency || 'Ar',
+      vatRate: Number.isFinite(local.vatRate) ? local.vatRate : GOLDEN_RESTAURANT.vatRate,
+    };
+  } catch {
+    return { currency: 'Ar', vatRate: GOLDEN_RESTAURANT.vatRate };
+  }
+}
+
+export function formatPrice(
+  value: number | null | undefined,
+  currencyOverride?: string,
+): string {
   const safe = typeof value === 'number' && Number.isFinite(value) ? value : 0;
   const rounded = Math.round(safe);
   const formatted = new Intl.NumberFormat('fr-FR', {
@@ -8,7 +33,8 @@ export function formatPrice(value: number | null | undefined): string {
   })
     .format(rounded)
     .replace(/\u202f|\u00a0/g, ' ');
-  return `${formatted} Ar`;
+  const curr = currencyOverride ?? getActiveCurrencyAndVat().currency;
+  return `${formatted} ${curr}`;
 }
 
 export function formatNumber(value: number | null | undefined): string {
@@ -72,10 +98,11 @@ export interface VatBreakdown {
 
 export function computeVATBreakdown(
   totalTTC: number,
-  rate: number = GOLDEN_RESTAURANT.vatRate,
+  rate?: number,
 ): VatBreakdown {
+  const effectiveRate = rate ?? getActiveCurrencyAndVat().vatRate;
   const safeTTC = Number.isFinite(totalTTC) && totalTTC > 0 ? totalTTC : 0;
-  const totalHT = Math.round(safeTTC / (1 + rate));
+  const totalHT = Math.round(safeTTC / (1 + effectiveRate));
   const vatAmount = Math.round(safeTTC - totalHT);
   return {
     totalHT,

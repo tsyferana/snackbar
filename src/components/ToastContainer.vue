@@ -20,13 +20,13 @@ function iconFor(type: string) {
 function classesFor(type: string): string {
   switch (type) {
     case 'success':
-      return 'border-emerald-500/40 bg-[#111111]/95 text-emerald-100 light:bg-emerald-50/95 light:text-emerald-950';
+      return 'border-emerald-500/40 bg-surface-card/95 text-emerald-100 light:bg-emerald-50/95 light:text-emerald-950';
     case 'error':
-      return 'border-rose-500/50 bg-[#111111]/95 text-rose-100 light:bg-rose-50/95 light:text-rose-950';
+      return 'border-rose-500/50 bg-surface-card/95 text-rose-100 light:bg-rose-50/95 light:text-rose-950';
     case 'warning':
-      return 'border-amber-500/45 bg-[#111111]/95 text-amber-100 light:bg-amber-50/95 light:text-amber-950';
+      return 'border-amber-500/45 bg-surface-card/95 text-amber-100 light:bg-amber-50/95 light:text-amber-950';
     default:
-      return 'border-[#C9A227]/40 bg-surface-card/95 text-ink-main';
+      return 'border-primary/40 bg-surface-card/95 text-ink-main';
   }
 }
 
@@ -78,7 +78,7 @@ function iconColorFor(type: string): string {
         </div>
         <button
           type="button"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-65 transition hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-65 transition hover:bg-black/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-primary-vivid dark:hover:bg-white/10"
           aria-label="Fermer la notification"
           @click="ui.dismissToast(toast.id)"
         >

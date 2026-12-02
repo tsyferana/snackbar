@@ -10,7 +10,7 @@ const { progress } = useScrollProgress();
     aria-hidden="true"
   >
     <div
-      class="h-full bg-gradient-to-r from-[#C9A227] via-[#E8C04A] to-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.65)] transition-[width] duration-75 ease-out"
+      class="h-full bg-gradient-to-r from-primary via-primary-light to-primary-vivid shadow-[0_0_10px_rgb(var(--color-primary-vivid)/0.65)] transition-[width] duration-75 ease-out"
       :style="{ width: `${progress}%` }"
     />
   </div>

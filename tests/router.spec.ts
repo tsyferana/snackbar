@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RouteLocationNormalized } from 'vue-router';
-import { appScrollBehavior, evaluateRouteAccess } from '@/router';
+import { appScrollBehavior, evaluateRouteAccess, routes } from '@/router';
 
 function makeRoute(
   path: string,
@@ -54,6 +54,19 @@ describe('router guards & scrollBehavior', () => {
       roles: ['CLIENT'],
     });
     expect(evaluateRouteAccess(clientToMenu, true, 'CLIENT')).toBeNull();
+
+    const settingsRouteDef = routes.find((r) => r.path === '/admin/settings');
+    expect(settingsRouteDef).toBeDefined();
+    expect(settingsRouteDef?.meta?.roles).toEqual(['ADMIN']);
+
+    const toSettings = makeRoute('/admin/settings', {
+      requiresAuth: true,
+      roles: ['ADMIN'],
+    });
+    expect(evaluateRouteAccess(toSettings, false, null)).toBe('/login');
+    expect(evaluateRouteAccess(toSettings, true, 'CLIENT')).toBe('/menu');
+    expect(evaluateRouteAccess(toSettings, true, 'AGENT')).toBe('/admin/dashboard');
+    expect(evaluateRouteAccess(toSettings, true, 'ADMIN')).toBeNull();
   });
 
   it('restores saved position, scrolls to top on new route, or offsets hash anchors', () => {

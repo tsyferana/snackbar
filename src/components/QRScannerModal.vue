@@ -115,11 +115,11 @@ onUnmounted(() => {
         @click.self="emit('close')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-primary/30 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <QrCode class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+              <QrCode class="h-5 w-5 text-primary-vivid" aria-hidden="true" />
               <h2 id="qr-scanner-title" class="text-lg font-semibold text-ink-strong">
                 Scanner le QR de paiement
               </h2>
@@ -140,7 +140,7 @@ onUnmounted(() => {
           </p>
 
           <div
-            class="mt-4 overflow-hidden rounded-xl border border-[#C9A227]/25 bg-surface-page p-2"
+            class="mt-4 overflow-hidden rounded-xl border border-primary/25 bg-surface-page p-2"
           >
             <div :id="scannerContainerId" class="min-h-[220px] w-full" />
             <div
@@ -162,11 +162,11 @@ onUnmounted(() => {
                 v-model="manualCode"
                 type="text"
                 placeholder="Ex : 42 ou code QR complet"
-                class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
+                class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
               />
               <button
                 type="submit"
-                class="min-h-[44px] rounded-xl bg-[#D4AF37] px-4 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+                class="min-h-[44px] rounded-xl bg-primary-vivid px-4 text-xs font-bold text-on-primary transition hover:bg-primary-light"
               >
                 Vérifier
               </button>

@@ -16,6 +16,8 @@ import {
   type ChartOptions,
 } from 'chart.js';
 import { Bar, Doughnut, Line } from 'vue-chartjs';
+import { resolveThemePalette } from '@/composables/useTheme';
+import { useBrandingStore } from '@/stores/branding.store';
 import { useUiStore } from '@/stores/ui.store';
 
 ChartJS.register(
@@ -41,12 +43,28 @@ const props = withDefaults(
   }>(),
   {
     datasetLabel: 'Valeur',
-    colors: () => ['#D4AF37', '#E8C04A', '#D98C4A', '#38BDF8', '#10B981', '#F43F5E'],
+    colors: undefined,
   },
 );
 
 const ui = useUiStore();
+const brandingStore = useBrandingStore();
 const isLight = computed(() => ui.theme === 'light');
+const palette = computed(() =>
+  resolveThemePalette(brandingStore.activeConfig.theme.colors, ui.theme),
+);
+
+const doughnutColors = computed(
+  () =>
+    props.colors ?? [
+      palette.value.primaryVivid,
+      palette.value.primaryLight,
+      palette.value.accentOrange,
+      '#38BDF8',
+      '#10B981',
+      '#F43F5E',
+    ],
+);
 
 const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
   if (props.type === 'doughnut') {
@@ -56,8 +74,8 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
         {
           label: props.datasetLabel,
           data: props.values,
-          backgroundColor: props.colors,
-          borderColor: isLight.value ? '#FFFFFF' : '#111111',
+          backgroundColor: doughnutColors.value,
+          borderColor: palette.value.surfaces.blackElevated,
           borderWidth: 2,
         },
       ],
@@ -71,10 +89,10 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
         {
           label: props.datasetLabel,
           data: props.values,
-          borderColor: isLight.value ? '#B38818' : '#D4AF37',
-          backgroundColor: isLight.value ? 'rgba(201, 162, 39, 0.18)' : 'rgba(212, 175, 55, 0.16)',
-          pointBackgroundColor: isLight.value ? '#9A7210' : '#E8C04A',
-          pointBorderColor: isLight.value ? '#FFFFFF' : '#0A0A0A',
+          borderColor: palette.value.primaryText,
+          backgroundColor: `${palette.value.primaryVivid}2A`,
+          pointBackgroundColor: palette.value.primaryLight,
+          pointBorderColor: palette.value.surfaces.blackDeep,
           pointRadius: 4,
           fill: true,
           tension: 0.35,
@@ -89,8 +107,8 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
       {
         label: props.datasetLabel,
         data: props.values,
-        backgroundColor: isLight.value ? 'rgba(180, 134, 20, 0.85)' : 'rgba(212, 175, 55, 0.78)',
-        borderColor: isLight.value ? '#9A7210' : '#E8C04A',
+        backgroundColor: `${palette.value.primaryVivid}CC`,
+        borderColor: palette.value.primaryText,
         borderWidth: 1,
         borderRadius: 8,
       },
@@ -99,7 +117,7 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
 });
 
 const baseOptions = computed<ChartOptions<'bar' | 'line' | 'doughnut'>>(() => {
-  const tickColor = isLight.value ? '#4A4239' : '#E8E6E4';
+  const tickColor = palette.value.surfaces.textMuted;
   const gridColor = isLight.value ? 'rgba(28, 23, 18, 0.08)' : 'rgba(255, 255, 255, 0.06)';
 
   if (props.type === 'doughnut') {

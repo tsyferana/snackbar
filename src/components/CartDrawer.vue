@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue';
+import { computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-vue-next';
+import { useBranding } from '@/composables/useBranding';
 import { useCartStore } from '@/stores/cart.store';
 import { useUiStore } from '@/stores/ui.store';
 import { formatPrice } from '@/utils/formatters';
@@ -9,6 +10,8 @@ import { formatPrice } from '@/utils/formatters';
 const router = useRouter();
 const cart = useCartStore();
 const ui = useUiStore();
+const { vatRate } = useBranding();
+const vatPercent = computed(() => Math.round((vatRate.value ?? 0.2) * 100));
 
 function goToCart(): void {
   ui.closeCartDrawer();
@@ -49,13 +52,13 @@ onUnmounted(() => {
         @click.self="ui.closeCartDrawer()"
       >
         <div
-          class="flex h-full w-full max-w-md flex-col border-l border-[#C9A227]/30 bg-surface-card text-ink-main shadow-2xl"
+          class="flex h-full w-full max-w-md flex-col border-l border-primary/30 bg-surface-card text-ink-main shadow-2xl"
         >
           <div class="flex items-center justify-between border-b border-line-subtle px-6 py-5">
             <div class="flex items-center gap-3">
-              <ShoppingBag class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+              <ShoppingBag class="h-5 w-5 text-primary-vivid" aria-hidden="true" />
               <h2 id="cart-drawer-title" class="font-display text-2xl tracking-wider text-ink-strong">
-                VOTRE <span class="text-[#C9A227]">PANIER</span>
+                VOTRE <span class="text-primary">PANIER</span>
               </h2>
             </div>
             <button
@@ -70,7 +73,7 @@ onUnmounted(() => {
 
           <div class="flex-1 overflow-y-auto p-6">
             <div v-if="cart.items.length === 0" class="py-16 text-center">
-              <ShoppingBag class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
+              <ShoppingBag class="mx-auto h-10 w-10 text-primary/55" aria-hidden="true" />
               <p class="mt-4 text-base font-medium text-ink-main">Votre panier est vide</p>
               <p class="mt-1 text-xs text-ink-muted/70">
                 Ajoutez des plats depuis la carte pour passer votre commande.
@@ -135,7 +138,7 @@ onUnmounted(() => {
                 <span>{{ formatPrice(cart.totalHT) }}</span>
               </div>
               <div class="flex justify-between">
-                <span>TVA (20%)</span>
+                <span>TVA ({{ vatPercent }}%)</span>
                 <span>{{ formatPrice(cart.vatAmount) }}</span>
               </div>
               <div class="flex justify-between pt-2 text-base font-bold text-gold-text">
@@ -146,7 +149,7 @@ onUnmounted(() => {
 
             <button
               type="button"
-              class="mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+              class="mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-5 py-3 text-sm font-bold text-on-primary transition hover:bg-primary-light"
               @click="goToCart"
             >
               <span>Valider ma commande</span>

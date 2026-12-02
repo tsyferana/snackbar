@@ -5,8 +5,11 @@ import {
   type RouteRecordRaw,
   type RouterScrollBehavior,
 } from 'vue-router';
+import { getActivePinia } from 'pinia';
 import { prefersReducedMotionNow } from '@/composables/useReducedMotion';
+import { loadBrandingFromLocalStorage } from '@/services/settings.service';
 import { useAuthStore } from '@/stores/auth.store';
+import { useBrandingStore } from '@/stores/branding.store';
 import type { Role } from '@/types';
 
 declare module 'vue-router' {
@@ -169,8 +172,20 @@ export const routes: RouteRecordRaw[] = [
     name: 'admin-agents',
     component: () => import('@/views/admin/AgentsView.vue'),
     meta: {
-      title: 'Gestion des Agents — Golden Snack',
+      title: 'Gestion des Agents',
       description: 'Administration des comptes agents et administrateurs.',
+      requiresAuth: true,
+      roles: ['ADMIN'],
+      layout: 'admin',
+    },
+  },
+  {
+    path: '/admin/settings',
+    name: 'admin-settings',
+    component: () => import('@/views/admin/SettingsView.vue'),
+    meta: {
+      title: 'Personnalisation de l’établissement',
+      description: 'Configurez le logo, le nom, le slogan et la palette de couleurs.',
       requiresAuth: true,
       roles: ['ADMIN'],
       layout: 'admin',
@@ -233,10 +248,27 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
   if (typeof document !== 'undefined') {
-    document.title = to.meta.title ?? 'Golden Snack — Golden Food';
+    const activeBranding = getActivePinia()
+      ? useBrandingStore().activeConfig
+      : loadBrandingFromLocalStorage();
+    const brandName = activeBranding.name || 'Golden Food';
+    if (to.name === 'home') {
+      document.title = `${brandName} — ${activeBranding.tagline || "L'excellence à votre table"}`;
+    } else if (to.meta.title) {
+      const cleanTitle = to.meta.title.replace(/\s*—\s*Golden Snack$/i, '');
+      document.title = `${cleanTitle} — ${brandName}`;
+    } else {
+      document.title = brandName;
+    }
+
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && to.meta.description) {
-      metaDesc.setAttribute('content', to.meta.description);
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        to.name === 'home'
+          ? activeBranding.heroSubtitle
+          : (to.meta.description ?? activeBranding.heroSubtitle),
+      );
     }
   }
 });

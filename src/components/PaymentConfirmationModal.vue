@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted } from 'vue';
 import { CheckCircle2, ReceiptText, X } from 'lucide-vue-next';
 import OrderStatusBadge from './OrderStatusBadge.vue';
+import { useBranding } from '@/composables/useBranding';
 import type { Order } from '@/types';
 import { computeVATBreakdown, formatDateTime, formatPrice } from '@/utils/formatters';
 
@@ -21,7 +22,9 @@ const emit = defineEmits<{
   cancel: [];
 }>();
 
-const vat = computed(() => computeVATBreakdown(props.order?.total ?? 0));
+const { vatRate } = useBranding();
+const vatPercent = computed(() => Math.round((vatRate.value ?? 0.2) * 100));
+const vat = computed(() => computeVATBreakdown(props.order?.total ?? 0, vatRate.value));
 const canPay = computed(
   () => Boolean(props.order && props.order.status !== 'PAID' && props.order.status !== 'CANCELLED'),
 );
@@ -60,12 +63,12 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/35 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-primary/35 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
               <div
-                class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/15 text-gold-text"
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-gold-text"
               >
                 <ReceiptText class="h-5 w-5" aria-hidden="true" />
               </div>
@@ -116,7 +119,7 @@ onUnmounted(() => {
               <span>{{ formatPrice(vat.totalHT) }}</span>
             </div>
             <div class="flex justify-between">
-              <span>TVA (20%)</span>
+              <span>TVA ({{ vatPercent }}%)</span>
               <span>{{ formatPrice(vat.vatAmount) }}</span>
             </div>
             <div class="flex justify-between pt-1.5 text-lg font-bold text-gold-text">

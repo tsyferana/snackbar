@@ -20,7 +20,7 @@ const currentLayout = computed(() =>
   <!-- Global non-intrusive loading progress line -->
   <div
     v-if="ui.isGlobalLoading"
-    class="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[2px] animate-pulse bg-[#E8C04A]"
+    class="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[2px] animate-pulse bg-primary-light"
     aria-hidden="true"
   />
 

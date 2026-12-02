@@ -27,7 +27,11 @@ import {
   ORDER_STATUS_META,
   ORDER_STATUS_SEQUENCE,
 } from '@/utils/orderStatus';
-import { buildOrderQrPayload, generateInvoicePDF } from '@/utils/pdfGenerator';
+import {
+  buildInvoiceFilename,
+  buildOrderQrPayload,
+  generateInvoicePDF,
+} from '@/utils/pdfGenerator';
 
 const route = useRoute();
 const orderStore = useOrderStore();
@@ -174,7 +178,7 @@ async function confirmPayment(order: Order): Promise<void> {
 async function downloadInvoice(order: Order): Promise<void> {
   try {
     await generateInvoicePDF(order);
-    ui.success('Facture téléchargée', `Facture_GoldenFood_${order.id}.pdf`);
+    ui.success('Facture téléchargée', buildInvoiceFilename(order.id));
   } catch {
     ui.error('Erreur PDF', 'Impossible de générer la facture.');
   }
@@ -228,7 +232,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] hover:text-gold-text light:shadow-xs"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light hover:text-gold-text light:shadow-xs"
           @click="refreshOrders(false)"
         >
           <RefreshCw
@@ -241,7 +245,7 @@ onMounted(() => {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light"
           @click="scannerOpen = true"
         >
           <ScanLine class="h-4 w-4" aria-hidden="true" />
@@ -279,10 +283,10 @@ onMounted(() => {
     </div>
 
     <!-- Filters Bar -->
-    <div class="grid grid-cols-1 gap-3 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 sm:grid-cols-2 lg:grid-cols-4 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="grid grid-cols-1 gap-3 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:grid-cols-2 lg:grid-cols-4 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <div class="relative">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
           aria-hidden="true"
         />
         <input
@@ -290,14 +294,14 @@ onMounted(() => {
           type="search"
           placeholder="N°, table ou plat..."
           aria-label="Rechercher une commande"
-          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
         />
       </div>
 
       <select
         v-model="statusFilter"
         aria-label="Filtrer par statut"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
       >
         <option value="ALL">Tous les statuts</option>
         <option v-for="s in [...ORDER_STATUS_SEQUENCE, 'CANCELLED' as const]" :key="s" :value="s">
@@ -308,7 +312,7 @@ onMounted(() => {
       <select
         v-model="tableFilter"
         aria-label="Filtrer par table"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
       >
         <option value="ALL">Toutes les tables</option>
         <option v-for="tbl in uniqueTables" :key="tbl" :value="tbl">Table {{ tbl }}</option>
@@ -319,11 +323,11 @@ onMounted(() => {
           v-model="dateFilter"
           type="date"
           aria-label="Filtrer par date"
-          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
         />
         <button
           type="button"
-          class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-medium text-ink-muted hover:border-[#C9A227]/50"
+          class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-medium text-ink-muted hover:border-primary/50"
           @click="resetFilters"
         >
           Réinit.
@@ -346,7 +350,7 @@ onMounted(() => {
     <!-- Empty -->
     <div
       v-else-if="filteredOrders.length === 0"
-      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-14 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="rounded-2xl border border-primary/25 bg-surface-card py-14 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
       <p class="text-base font-semibold text-ink-main">Aucune commande correspondante</p>
       <p class="mt-1 text-xs text-ink-muted/70">
@@ -357,7 +361,7 @@ onMounted(() => {
     <!-- Desktop Table + Mobile Cards -->
     <template v-else>
       <!-- Desktop Table -->
-      <div class="hidden overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card lg:block light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+      <div class="hidden overflow-hidden rounded-2xl border border-primary/25 bg-surface-card lg:block light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
         <table class="w-full text-left text-sm">
           <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
             <tr>
@@ -411,7 +415,7 @@ onMounted(() => {
                           ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100'
                           : next === 'PAID'
                             ? 'bg-emerald-500 text-[#0A0A0A] hover:bg-emerald-400'
-                            : 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
+                            : 'bg-primary-vivid text-on-primary hover:bg-primary-light'
                       "
                       @click="
                         next === 'PAID'
@@ -434,7 +438,7 @@ onMounted(() => {
                     type="button"
                     title="Télécharger facture PDF"
                     aria-label="Télécharger facture PDF"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-gold-text hover:border-[#D4AF37]"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-gold-text hover:border-primary-vivid"
                     @click="downloadInvoice(order)"
                   >
                     <FileDown class="h-4 w-4" aria-hidden="true" />
@@ -445,7 +449,7 @@ onMounted(() => {
                     type="button"
                     title="Afficher QR de paiement"
                     aria-label="Afficher QR de paiement"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-[#D4AF37] hover:text-gold-text"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-primary-vivid hover:text-gold-text"
                     @click="qrModalOrder = order"
                   >
                     <QrCode class="h-4 w-4" aria-hidden="true" />
@@ -462,7 +466,7 @@ onMounted(() => {
         <article
           v-for="order in filteredOrders"
           :key="order.id"
-          class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+          class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
@@ -503,7 +507,7 @@ onMounted(() => {
                     ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 light:bg-rose-50 light:text-rose-700'
                     : next === 'PAID'
                       ? 'bg-emerald-500 text-[#0A0A0A]'
-                      : 'bg-[#D4AF37] text-[#0A0A0A]'
+                      : 'bg-primary-vivid text-on-primary'
                 "
                 @click="
                   next === 'PAID'

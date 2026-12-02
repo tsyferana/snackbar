@@ -107,7 +107,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light light:shadow-xs"
         @click="orderStore.fetchTables(false)"
       >
         <RefreshCw
@@ -120,19 +120,19 @@ onMounted(() => {
     </div>
 
     <!-- Add Table + Search/Filter -->
-    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 lg:grid-cols-3 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-primary/25 bg-surface-card p-4 lg:grid-cols-3 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <form class="flex gap-2" @submit.prevent="handleCreateTable">
         <input
           v-model="newTableNumber"
           type="text"
           placeholder="N° ou nom (ex: 12, VIP-1)..."
           aria-label="Numéro de la nouvelle table"
-          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
         />
         <button
           type="submit"
           :disabled="creating"
-          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D4AF37] px-4 text-xs font-bold text-[#0A0A0A] hover:bg-[#E8C04A] disabled:opacity-50"
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary-vivid px-4 text-xs font-bold text-on-primary hover:bg-primary-light disabled:opacity-50"
         >
           <Plus class="h-4 w-4" aria-hidden="true" />
           <span>Ajouter</span>
@@ -141,7 +141,7 @@ onMounted(() => {
 
       <div class="relative">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
           aria-hidden="true"
         />
         <input
@@ -149,14 +149,14 @@ onMounted(() => {
           type="search"
           placeholder="Filtrer par numéro..."
           aria-label="Rechercher une table"
-          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
         />
       </div>
 
       <select
         v-model="statusFilter"
         aria-label="Filtrer par statut de table"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
       >
         <option value="ALL">Tous les statuts</option>
         <option value="AVAILABLE">Disponibles</option>
@@ -176,9 +176,9 @@ onMounted(() => {
 
     <div
       v-else-if="filteredTables.length === 0"
-      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="rounded-2xl border border-primary/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <Armchair class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <Armchair class="mx-auto h-10 w-10 text-primary/65" aria-hidden="true" />
       <p class="mt-3 text-base font-semibold text-ink-main">Aucune table trouvée</p>
     </div>
 
@@ -235,7 +235,7 @@ onMounted(() => {
         <div class="mt-5 flex items-center gap-2 border-t border-line-subtle pt-4">
           <button
             type="button"
-            class="min-h-[40px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-main hover:border-[#D4AF37] hover:text-gold-text"
+            class="min-h-[40px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-main hover:border-primary-vivid hover:text-gold-text"
             @click="toggleStatus(table)"
           >
             {{ table.status === 'AVAILABLE' ? 'Marquer occupée' : 'Libérer la table' }}
@@ -244,7 +244,7 @@ onMounted(() => {
           <button
             type="button"
             aria-label="Afficher QR code de la table"
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-vivid text-on-primary hover:bg-primary-light"
             @click="qrTable = table"
           >
             <QrCode class="h-4 w-4" aria-hidden="true" />

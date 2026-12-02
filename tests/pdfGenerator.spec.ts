@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Order } from '@/types';
+import { DEFAULT_BRANDING, THEME_PRESETS } from '@/utils/themePresets';
 import {
+  buildInvoiceFilename,
   computeSalesReportAnalytics,
   generateInvoicePDF,
   generateSalesReportPDF,
@@ -99,5 +101,62 @@ describe('pdfGenerator & sales analytics', () => {
 
     const reportDoc = generateSalesReportPDF(sampleOrders);
     expect(reportDoc.save).toHaveBeenCalled();
+  });
+
+  it('applies custom establishment branding, currency, colors, and safely handles missing logoUrl', async () => {
+    const rubyPreset = THEME_PRESETS.find((p) => p.id === 'ruby-red')!;
+    const customBranding = {
+      ...DEFAULT_BRANDING,
+      name: 'Mon Resto',
+      tagline: 'Grill & Bistro',
+      address: '12 Rue Royale',
+      phone: '+33 1 22 33 44 55',
+      currency: '€',
+      vatRate: 0.1,
+      thankYouMessage: 'À très vite chez Mon Resto !',
+      logoUrl: null,
+      invoiceLogoUrl: null,
+      theme: {
+        id: rubyPreset.id,
+        colors: { ...rubyPreset.colors },
+      },
+    };
+
+    expect(buildInvoiceFilename(101, customBranding)).toBe('Facture_MonResto_101.pdf');
+
+    const doc = await generateInvoicePDF(sampleOrders[0], undefined, customBranding);
+    expect(doc.save).toHaveBeenCalledWith('Facture_MonResto_101.pdf');
+    expect(doc.text).toHaveBeenCalledWith(
+      'MON RESTO',
+      expect.any(Number),
+      expect.any(Number),
+      expect.objectContaining({ align: 'center' }),
+    );
+    expect(doc.text).toHaveBeenCalledWith(
+      'À très vite chez Mon Resto !',
+      expect.any(Number),
+      expect.any(Number),
+      expect.objectContaining({ align: 'center' }),
+    );
+    expect(doc.setDrawColor).toHaveBeenCalledWith(192, 57, 43);
+  });
+
+  it('embeds raster invoice logo when provided and falls back cleanly if addImage throws', async () => {
+    const customBranding = {
+      ...DEFAULT_BRANDING,
+      name: 'Bistro Bleu',
+      logoUrl: 'data:image/png;base64,MOCKLOGO',
+    };
+
+    const doc = await generateInvoicePDF(sampleOrders[0], undefined, customBranding);
+    expect(doc.addImage).toHaveBeenCalledWith(
+      'data:image/png;base64,MOCKLOGO',
+      'PNG',
+      expect.any(Number),
+      expect.any(Number),
+      12,
+      12,
+    );
+    expect(doc.save).toHaveBeenCalledWith('Facture_BistroBleu_101.pdf');
   });
 });

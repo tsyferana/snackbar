@@ -41,7 +41,7 @@ function handleAdd(): void {
 
 <template>
   <article
-    class="group flex flex-col overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37]/60 hover:shadow-[0_14px_34px_rgba(0,0,0,0.6),0_0_24px_rgba(201,162,39,0.1)] light:shadow-[0_6px_24px_rgba(28,23,18,0.06)] light:hover:shadow-[0_14px_32px_rgba(28,23,18,0.12)]"
+    class="group flex flex-col overflow-hidden rounded-2xl border border-primary/25 bg-surface-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-vivid/60 hover:shadow-[0_14px_34px_rgba(0,0,0,0.6),0_0_24px_rgb(var(--color-primary)/0.12)] light:shadow-[0_6px_24px_rgba(28,23,18,0.06)] light:hover:shadow-[0_14px_32px_rgba(28,23,18,0.12)]"
     :class="{ 'opacity-65': isOutOfStock }"
   >
     <!-- 4:3 Image Container with Zero-Broken-Image fallback -->
@@ -57,9 +57,9 @@ function handleAdd(): void {
       />
       <div
         v-else
-        class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#261A0D] light:from-[#F3EEE4] light:via-[#EDE7DC] light:to-[#E2D6C1] p-4 text-center"
+        class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-surface-elevated via-surface-card to-accent-warm/35 p-4 text-center"
       >
-        <UtensilsCrossed class="h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+        <UtensilsCrossed class="h-10 w-10 text-primary/65" aria-hidden="true" />
         <span class="mt-2 text-xs font-medium text-ink-muted/75">{{ product.name }}</span>
       </div>
 
@@ -74,7 +74,7 @@ function handleAdd(): void {
         class="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-[2px]"
       >
         <span
-          class="rounded-lg border border-rose-400/40 bg-[#111111]/90 px-3 py-1.5 text-xs font-semibold tracking-wider text-rose-200 uppercase"
+          class="rounded-lg border border-rose-400/40 bg-bg-elevated/90 px-3 py-1.5 text-xs font-semibold tracking-wider text-rose-200 uppercase"
         >
           Indisponible
         </span>
@@ -157,11 +157,11 @@ function handleAdd(): void {
             <button
               type="button"
               :disabled="isOutOfStock || remainingStock <= 0"
-              class="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+              class="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-vivid"
               :class="
                 isOutOfStock || remainingStock <= 0
                   ? 'cursor-not-allowed border border-line-subtle bg-surface-elevated text-ink-muted/40'
-                  : 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
+                  : 'bg-primary-vivid text-on-primary hover:bg-primary-light'
               "
               @click="handleAdd"
             >

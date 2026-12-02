@@ -107,6 +107,13 @@ export const FLOATING_NAV_ITEMS: FloatingNavEntry[] = [
     icon: 'Users',
     roles: ['ADMIN'],
   },
+  {
+    id: 'settings',
+    label: 'Personnalisation',
+    to: '/admin/settings',
+    icon: 'Palette',
+    roles: ['ADMIN'],
+  },
 ];
 
 export const STORAGE_KEYS = {

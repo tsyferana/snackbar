@@ -78,7 +78,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light light:shadow-xs"
         @click="loadKitchen(false)"
       >
         <RefreshCw
@@ -97,9 +97,9 @@ onMounted(() => {
 
     <div
       v-else-if="confirmedToStart.length === 0 && preparingOrders.length === 0"
-      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-20 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="rounded-2xl border border-primary/25 bg-surface-card py-20 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <Flame class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <Flame class="mx-auto h-10 w-10 text-primary/65" aria-hidden="true" />
       <h2 class="mt-4 text-lg font-semibold text-ink-main">Aucune commande en cuisine</h2>
       <p class="mt-1 text-xs text-ink-muted/70">
         Toutes les préparations ont été servies.
@@ -141,7 +141,7 @@ onMounted(() => {
                 >
                   <span class="font-medium text-ink-main">{{ item.productName }}</span>
                   <span
-                    class="rounded-lg bg-[#D4AF37]/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums"
+                    class="rounded-lg bg-primary-vivid/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums"
                   >
                     × {{ item.quantity }}
                   </span>
@@ -204,7 +204,7 @@ onMounted(() => {
             <button
               type="button"
               :disabled="updatingId === order.id"
-              class="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-4 py-3 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A] disabled:opacity-50"
+              class="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-4 py-3 text-sm font-bold text-on-primary transition hover:bg-primary-light disabled:opacity-50"
               @click="advanceOrder(order, 'PREPARING')"
             >
               <Flame class="h-5 w-5" aria-hidden="true" />

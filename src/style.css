@@ -5,27 +5,6 @@
 @custom-variant light (&:where(.light, .light *));
 
 @theme {
-  --color-black-deep: #0A0A0A;
-  --color-black-secondary: #0D0D0D;
-  --color-black-elevated: #111111;
-  --color-black-light: #1A1A1A;
-  --color-gold: #C9A227;
-  --color-gold-vivid: #D4AF37;
-  --color-gold-light: #E8C04A;
-  --color-gold-glow: #E6C77B;
-  --color-cream: #F5E6D3;
-  --color-gray-light: #E8E6E4;
-  --color-brown: #4A2F1D;
-  --color-orange: #D98C4A;
-
-  --color-surface-page: var(--surface-page);
-  --color-surface-section: var(--surface-section);
-  --color-surface-card: var(--surface-card);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-ink-main: var(--ink-main);
-  --color-ink-strong: var(--ink-strong);
-  --color-ink-muted: var(--ink-muted);
-  --color-gold-text: var(--gold-text);
   --color-line-subtle: var(--line-subtle);
   --color-line-strong: var(--line-strong);
 
@@ -35,6 +14,23 @@
 }
 
 :root {
+  /* Space-separated RGB channels for dynamic theming + Tailwind opacity modifiers */
+  --color-bg-deep: 10 10 10;
+  --color-bg-secondary: 13 13 13;
+  --color-bg-elevated: 17 17 17;
+  --color-bg-light: 26 26 26;
+  --color-primary: 201 162 39;
+  --color-primary-vivid: 212 175 55;
+  --color-primary-light: 232 192 74;
+  --color-primary-glow: 230 199 123;
+  --color-primary-text: 232 192 74;
+  --color-on-primary: 10 10 10;
+  --color-text: 245 230 211;
+  --color-text-muted: 232 230 228;
+  --color-text-strong: 255 255 255;
+  --color-accent-warm: 74 47 29;
+  --color-accent-orange: 217 140 74;
+
   --black-deep: #0A0A0A;
   --black-secondary: #0D0D0D;
   --black-elevated: #111111;
@@ -68,11 +64,21 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--surface-page);
-  color: var(--ink-main);
+  background-color: rgb(var(--color-bg-deep));
+  color: rgb(var(--color-text));
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 html.light {
+  --color-bg-deep: 246 242 234;
+  --color-bg-secondary: 237 231 220;
+  --color-bg-elevated: 255 255 255;
+  --color-bg-light: 243 238 228;
+  --color-primary-text: 154 114 16;
+  --color-text: 28 23 18;
+  --color-text-muted: 74 66 57;
+  --color-text-strong: 18 14 10;
+
   --black-deep: #F6F2EA;
   --black-secondary: #EDE7DC;
   --black-elevated: #FFFFFF;
@@ -91,14 +97,6 @@ html.light {
   --line-subtle: rgba(28, 23, 18, 0.1);
   --line-strong: rgba(28, 23, 18, 0.18);
 
-  --color-surface-page: #F6F2EA;
-  --color-surface-section: #EDE7DC;
-  --color-surface-card: #FFFFFF;
-  --color-surface-elevated: #F3EEE4;
-  --color-ink-main: #1C1712;
-  --color-ink-strong: #120E0A;
-  --color-ink-muted: #4A4239;
-  --color-gold-text: #9A7210;
   --color-line-subtle: rgba(28, 23, 18, 0.1);
   --color-line-strong: rgba(28, 23, 18, 0.18);
 
@@ -106,11 +104,11 @@ html.light {
 }
 
 body {
-  background-color: var(--surface-page);
-  color: var(--ink-main);
+  background-color: rgb(var(--color-bg-deep));
+  color: rgb(var(--color-text));
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
 }
 
 /* Scroll margin compensation for fixed headers */
@@ -119,28 +117,28 @@ section[id],
   scroll-margin-top: 6rem;
 }
 
-/* Custom subtle gold scrollbar */
+/* Custom subtle primary-accent scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--black-deep);
+  background: rgb(var(--color-bg-deep));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(201, 162, 39, 0.35);
+  background: rgb(var(--color-primary) / 0.38);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.65);
+  background: rgb(var(--color-primary-vivid) / 0.68);
 }
 
 /* Film grain texture overlay for hero */
 .hero-grain {
-  background-image: radial-gradient(rgba(232, 192, 74, 0.08) 1px, transparent 0);
+  background-image: radial-gradient(rgb(var(--color-primary-light) / 0.08) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
@@ -215,8 +213,10 @@ section[id],
 
 /* Accessibility: Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  body {
     scroll-behavior: auto;
+    transition: none !important;
   }
   .animate-ken-burns {
     animation: none !important;

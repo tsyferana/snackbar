@@ -1,8 +1,12 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { getActivePinia } from 'pinia';
 import QRCode from 'qrcode';
+import { loadBrandingFromLocalStorage } from '@/services/settings.service';
+import { useBrandingStore } from '@/stores/branding.store';
 import type { Order } from '@/types';
-import { GOLDEN_RESTAURANT } from './constants';
+import type { BrandingConfig } from '@/types/branding';
+import { hexToRgbTuple, pickAccessibleInk } from './colors';
 import {
   computeVATBreakdown,
   formatDate,
@@ -12,6 +16,7 @@ import {
   toIsoDateKey,
 } from './formatters';
 import { ORDER_STATUS_META } from './orderStatus';
+import { DEFAULT_BRANDING } from './themePresets';
 
 export interface DailySalesPoint {
   dateKey: string;
@@ -40,6 +45,39 @@ export interface SalesReportAnalytics {
   topProducts: TopProductPoint[];
 }
 
+export function getActiveBrandingForPdf(override?: BrandingConfig): BrandingConfig {
+  if (override) return override;
+  try {
+    if (getActivePinia()) {
+      return useBrandingStore().activeConfig;
+    }
+    return loadBrandingFromLocalStorage();
+  } catch {
+    return DEFAULT_BRANDING;
+  }
+}
+
+export function slugifyBrandName(name: string): string {
+  const cleaned = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '');
+  return cleaned || 'GoldenFood';
+}
+
+export function buildInvoiceFilename(orderId: number, branding?: BrandingConfig): string {
+  const active = getActiveBrandingForPdf(branding);
+  return `Facture_${slugifyBrandName(active.name)}_${orderId}.pdf`;
+}
+
+function detectPdfImageFormat(dataUrl: string): 'PNG' | 'JPEG' | 'WEBP' | null {
+  const lower = dataUrl.toLowerCase();
+  if (lower.startsWith('data:image/png')) return 'PNG';
+  if (lower.startsWith('data:image/jpeg') || lower.startsWith('data:image/jpg')) return 'JPEG';
+  if (lower.startsWith('data:image/webp')) return 'WEBP';
+  return null;
+}
+
 export function buildOrderQrPayload(order: Pick<Order, 'id' | 'tableId' | 'total' | 'qrCode'>): string {
   if (order.qrCode && order.qrCode.trim().length > 0) {
     return order.qrCode;
@@ -61,7 +99,6 @@ export function computeSalesReportAnalytics(orders: Order[]): SalesReportAnalyti
     (o) => o.status !== 'PAID' && o.status !== 'CANCELLED',
   );
 
-  // Revenue counts paid orders primarily; if none paid yet but active non-cancelled exist, report paid revenue cleanly
   const revenueOrders = paidList.length > 0 ? paidList : safeOrders.filter((o) => o.status !== 'CANCELLED');
   const totalRevenue = revenueOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
   const averageTicket = revenueOrders.length > 0 ? Math.round(totalRevenue / revenueOrders.length) : 0;
@@ -125,58 +162,95 @@ export function computeSalesReportAnalytics(orders: Order[]): SalesReportAnalyti
 export async function generateInvoicePDF(
   order: Order,
   providedQrDataUrl?: string,
+  brandingOverride?: BrandingConfig,
 ): Promise<jsPDF> {
+  const branding = getActiveBrandingForPdf(brandingOverride);
+  const colors = branding.theme.colors;
+  const primaryRgb = hexToRgbTuple(colors.primary);
+  const vividRgb = hexToRgbTuple(colors.primaryVivid);
+  const onPrimaryRgb = hexToRgbTuple(pickAccessibleInk(colors.primary, '#111111', '#FFFFFF'));
+  const brandSlug = slugifyBrandName(branding.name);
+  const curr = branding.currency || 'Ar';
+  const vatPercent = Math.round((branding.vatRate ?? 0.2) * 100);
+
+  const logoSrc = branding.invoiceLogoUrl || branding.logoUrl;
+  const logoFormat = logoSrc ? detectPdfImageFormat(logoSrc) : null;
+  const hasRasterLogo = Boolean(logoSrc && logoFormat);
+
   const itemCount = order.items?.length ?? 0;
-  const estimatedHeight = Math.max(175, 130 + itemCount * 9);
+  const estimatedHeight = Math.max(182, 138 + itemCount * 9);
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
     format: [80, estimatedHeight],
   });
 
-  // Gold header band
+  // Branded header band
+  const headerHeight = hasRasterLogo ? 31 : 27;
   doc.setFillColor(17, 17, 17);
-  doc.rect(0, 0, 80, 26, 'F');
-  doc.setDrawColor(201, 162, 39);
+  doc.rect(0, 0, 80, headerHeight, 'F');
+  doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
   doc.setLineWidth(0.6);
-  doc.line(4, 24, 76, 24);
+  doc.line(4, headerHeight - 2, 76, headerHeight - 2);
 
-  doc.setTextColor(212, 175, 55);
+  let textY = 9.5;
+  if (hasRasterLogo && logoSrc && logoFormat) {
+    try {
+      doc.addImage(logoSrc, logoFormat, 34, 2.5, 12, 12);
+      textY = 18;
+    } catch {
+      textY = 9.5;
+    }
+  }
+
+  doc.setTextColor(vividRgb[0], vividRgb[1], vividRgb[2]);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
-  doc.text(GOLDEN_RESTAURANT.legalName, 40, 10, { align: 'center' });
+  doc.setFontSize(13);
+  doc.text(branding.name.toUpperCase(), 40, textY, { align: 'center', maxWidth: 72 });
 
   doc.setTextColor(245, 230, 211);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.5);
-  doc.text(GOLDEN_RESTAURANT.brandFirst + ' ' + GOLDEN_RESTAURANT.brandSecond, 40, 15, {
-    align: 'center',
-  });
-  doc.setFontSize(6.5);
-  doc.text(GOLDEN_RESTAURANT.address, 40, 19.5, { align: 'center', maxWidth: 72 });
-  doc.text(`Tél : ${GOLDEN_RESTAURANT.phone}`, 40, 22.8, { align: 'center' });
+  doc.setFontSize(7.2);
+  if (branding.tagline) {
+    doc.text(branding.tagline, 40, textY + 4.5, { align: 'center', maxWidth: 72 });
+  }
+  doc.setFontSize(6.4);
+  if (branding.address) {
+    doc.text(branding.address, 40, textY + 8.5, { align: 'center', maxWidth: 72 });
+  }
+  if (branding.phone) {
+    doc.text(`Tél : ${branding.phone}`, 40, textY + 11.8, { align: 'center' });
+  }
 
-  // Invoice metadata
+  const metaStartY = headerHeight + 6;
   doc.setTextColor(20, 20, 20);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.text(`FACTURE N° GF-${String(order.id).padStart(4, '0')}`, 5, 32);
+  doc.text(`FACTURE N° GF-${String(order.id).padStart(4, '0')}`, 5, metaStartY);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.text(`Table : ${order.tableId || '—'}`, 5, 37);
-  doc.text(`Date : ${formatDate(order.createdAt)} · ${formatTime(order.createdAt)}`, 5, 41.5);
-  doc.text(`Statut : ${ORDER_STATUS_META[order.status]?.label ?? order.status}`, 5, 46);
+  doc.text(`Table : ${order.tableId || '—'}`, 5, metaStartY + 5);
+  doc.text(
+    `Date : ${formatDate(order.createdAt)} · ${formatTime(order.createdAt)}`,
+    5,
+    metaStartY + 9.5,
+  );
+  doc.text(
+    `Statut : ${ORDER_STATUS_META[order.status]?.label ?? order.status}`,
+    5,
+    metaStartY + 14,
+  );
 
   const tableRows = (order.items ?? []).map((item) => [
     String(item.quantity),
     item.productName,
-    formatPrice(item.price),
-    formatPrice(item.price * item.quantity),
+    formatPrice(item.price, curr),
+    formatPrice(item.price * item.quantity, curr),
   ]);
 
   autoTable(doc, {
-    startY: 50,
+    startY: metaStartY + 18,
     margin: { left: 4, right: 4 },
     head: [['Qté', 'Produit', 'P.U.', 'Total']],
     body: tableRows.length > 0 ? tableRows : [['—', 'Aucun article', '—', '—']],
@@ -187,8 +261,8 @@ export async function generateInvoicePDF(
       textColor: [25, 25, 25],
     },
     headStyles: {
-      fillColor: [242, 233, 210],
-      textColor: [90, 65, 10],
+      fillColor: primaryRgb,
+      textColor: onPrimaryRgb,
       fontStyle: 'bold',
     },
     columnStyles: {
@@ -202,9 +276,9 @@ export async function generateInvoicePDF(
   const lastTable = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable;
   let cursorY = (lastTable?.finalY ?? 75) + 4;
 
-  const { totalHT, vatAmount, totalTTC } = computeVATBreakdown(order.total);
+  const { totalHT, vatAmount, totalTTC } = computeVATBreakdown(order.total, branding.vatRate);
 
-  doc.setDrawColor(201, 162, 39);
+  doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
   doc.setLineWidth(0.3);
   doc.line(4, cursorY, 76, cursorY);
   cursorY += 4.5;
@@ -212,21 +286,25 @@ export async function generateInvoicePDF(
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
   doc.text('Total HT :', 6, cursorY);
-  doc.text(formatPrice(totalHT), 74, cursorY, { align: 'right' });
+  doc.text(formatPrice(totalHT, curr), 74, cursorY, { align: 'right' });
   cursorY += 4.2;
 
-  doc.text('TVA (20%) :', 6, cursorY);
-  doc.text(formatPrice(vatAmount), 74, cursorY, { align: 'right' });
+  doc.text(`TVA (${vatPercent}%) :`, 6, cursorY);
+  doc.text(formatPrice(vatAmount, curr), 74, cursorY, { align: 'right' });
   cursorY += 5;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(130, 96, 12);
+  doc.setTextColor(
+    Math.max(20, Math.round(primaryRgb[0] * 0.65)),
+    Math.max(20, Math.round(primaryRgb[1] * 0.65)),
+    Math.max(20, Math.round(primaryRgb[2] * 0.65)),
+  );
   doc.text('TOTAL TTC :', 6, cursorY);
-  doc.text(formatPrice(totalTTC), 74, cursorY, { align: 'right' });
+  doc.text(formatPrice(totalTTC, curr), 74, cursorY, { align: 'right' });
   cursorY += 5;
 
-  // Payment QR Code
+  // Payment QR Code (always high-contrast black on white)
   let qrDataUrl = providedQrDataUrl;
   if (!qrDataUrl) {
     try {
@@ -253,16 +331,30 @@ export async function generateInvoicePDF(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(20, 20, 20);
-  doc.text(GOLDEN_RESTAURANT.thankYouMessage, 40, cursorY + 2, { align: 'center' });
+  doc.text(branding.thankYouMessage || DEFAULT_BRANDING.thankYouMessage, 40, cursorY + 2, {
+    align: 'center',
+  });
 
-  doc.save(`Facture_GoldenFood_${order.id}.pdf`);
+  doc.save(`Facture_${brandSlug}_${order.id}.pdf`);
   return doc;
 }
 
 export function generateSalesReportPDF(
   orders: Order[],
   periodLabel = 'Période complète',
+  brandingOverride?: BrandingConfig,
 ): jsPDF {
+  const branding = getActiveBrandingForPdf(brandingOverride);
+  const colors = branding.theme.colors;
+  const primaryRgb = hexToRgbTuple(colors.primary);
+  const vividRgb = hexToRgbTuple(colors.primaryVivid);
+  const lightRgb = hexToRgbTuple(colors.primaryLight);
+  const onPrimaryRgb = hexToRgbTuple(pickAccessibleInk(colors.primary, '#111111', '#FFFFFF'));
+  const curr = branding.currency || 'Ar';
+
+  const logoSrc = branding.invoiceLogoUrl || branding.logoUrl;
+  const logoFormat = logoSrc ? detectPdfImageFormat(logoSrc) : null;
+
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -275,25 +367,34 @@ export function generateSalesReportPDF(
   const drawHeader = (pageTitle: string) => {
     doc.setFillColor(15, 15, 15);
     doc.rect(0, 0, 210, 28, 'F');
-    doc.setDrawColor(201, 162, 39);
+    doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
     doc.setLineWidth(0.7);
     doc.line(14, 25, 196, 25);
 
-    doc.setTextColor(212, 175, 55);
+    let titleX = 14;
+    if (logoSrc && logoFormat) {
+      try {
+        doc.addImage(logoSrc, logoFormat, 14, 5, 16, 16);
+        titleX = 34;
+      } catch {
+        titleX = 14;
+      }
+    }
+
+    doc.setTextColor(vividRgb[0], vividRgb[1], vividRgb[2]);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
-    doc.text(`${GOLDEN_RESTAURANT.legalName} — RAPPORT DES VENTES`, 14, 12);
+    doc.text(`${branding.name.toUpperCase()} — RAPPORT DES VENTES`, titleX, 12);
 
     doc.setTextColor(245, 230, 211);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.text(`${pageTitle} · ${periodLabel}`, 14, 19);
+    doc.text(`${pageTitle} · ${periodLabel}`, titleX, 19);
     doc.text(`Édité le ${formatDateTime(new Date())}`, 196, 19, { align: 'right' });
   };
 
   drawHeader('Synthèse commerciale & analytique');
 
-  // Summary KPIs
   autoTable(doc, {
     startY: 34,
     margin: { left: 14, right: 14 },
@@ -303,13 +404,13 @@ export function generateSalesReportPDF(
         'Total commandes',
         String(analytics.totalOrders),
         'Chiffre d’affaires',
-        formatPrice(analytics.totalRevenue),
+        formatPrice(analytics.totalRevenue, curr),
       ],
       [
         'Commandes payées',
         String(analytics.paidOrders),
         'Ticket moyen',
-        formatPrice(analytics.averageTicket),
+        formatPrice(analytics.averageTicket, curr),
       ],
       [
         'Commandes en cours',
@@ -321,15 +422,14 @@ export function generateSalesReportPDF(
         'Commandes annulées',
         String(analytics.cancelledOrders),
         'Moyenne / jour',
-        formatPrice(analytics.dailyAverage),
+        formatPrice(analytics.dailyAverage, curr),
       ],
     ],
     theme: 'grid',
-    headStyles: { fillColor: [201, 162, 39], textColor: [17, 17, 17], fontStyle: 'bold' },
+    headStyles: { fillColor: primaryRgb, textColor: onPrimaryRgb, fontStyle: 'bold' },
     styles: { fontSize: 9, cellPadding: 3 },
   });
 
-  // Daily sales table
   const afterSummaryY =
     ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 75) + 8;
 
@@ -347,15 +447,14 @@ export function generateSalesReportPDF(
         ? analytics.dailySales.map((d) => [
             d.dateLabel,
             String(d.ordersCount),
-            formatPrice(d.revenue),
+            formatPrice(d.revenue, curr),
           ])
-        : [['Aucune vente enregistrée', '0', formatPrice(0)]],
+        : [['Aucune vente enregistrée', '0', formatPrice(0, curr)]],
     theme: 'striped',
-    headStyles: { fillColor: [26, 26, 26], textColor: [232, 192, 74] },
+    headStyles: { fillColor: [26, 26, 26], textColor: lightRgb },
     styles: { fontSize: 8.5, cellPadding: 2.5 },
   });
 
-  // Top 10 products
   const afterDailyY =
     ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 120) + 8;
   doc.setFont('helvetica', 'bold');
@@ -372,15 +471,14 @@ export function generateSalesReportPDF(
             String(idx + 1),
             p.productName,
             String(p.quantity),
-            formatPrice(p.revenue),
+            formatPrice(p.revenue, curr),
           ])
-        : [['—', 'Aucun produit vendu', '0', formatPrice(0)]],
+        : [['—', 'Aucun produit vendu', '0', formatPrice(0, curr)]],
     theme: 'striped',
-    headStyles: { fillColor: [26, 26, 26], textColor: [232, 192, 74] },
+    headStyles: { fillColor: [26, 26, 26], textColor: lightRgb },
     styles: { fontSize: 8.5, cellPadding: 2.5 },
   });
 
-  // Detailed orders on a new page if orders exist
   if (orders.length > 0) {
     doc.addPage();
     drawHeader('Détail des commandes');
@@ -394,10 +492,10 @@ export function generateSalesReportPDF(
         formatDateTime(order.createdAt),
         String((order.items ?? []).reduce((s, i) => s + i.quantity, 0)),
         ORDER_STATUS_META[order.status]?.label ?? order.status,
-        formatPrice(order.total),
+        formatPrice(order.total, curr),
       ]),
       theme: 'striped',
-      headStyles: { fillColor: [201, 162, 39], textColor: [17, 17, 17], fontStyle: 'bold' },
+      headStyles: { fillColor: primaryRgb, textColor: onPrimaryRgb, fontStyle: 'bold' },
       styles: { fontSize: 8, cellPadding: 2.2 },
       didDrawPage: () => {
         drawHeader('Détail des commandes');
@@ -405,20 +503,15 @@ export function generateSalesReportPDF(
     });
   }
 
-  // Page numbers on all pages
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i += 1) {
     doc.setPage(i);
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
-    doc.text(
-      `${GOLDEN_RESTAURANT.legalName} · ${GOLDEN_RESTAURANT.address} — Page ${i} / ${totalPages}`,
-      105,
-      290,
-      { align: 'center' },
-    );
+    const footerContact = [branding.name, branding.address].filter(Boolean).join(' · ');
+    doc.text(`${footerContact} — Page ${i} / ${totalPages}`, 105, 290, { align: 'center' });
   }
 
-  doc.save(`Rapport_Ventes_${todayIso}.pdf`);
+  doc.save(`Rapport_Ventes_${slugifyBrandName(branding.name)}_${todayIso}.pdf`);
   return doc;
 }

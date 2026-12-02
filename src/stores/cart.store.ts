@@ -1,5 +1,6 @@
-import { defineStore } from 'pinia';
+import { defineStore, getActivePinia } from 'pinia';
 import { computed, ref, watch } from 'vue';
+import { useBrandingStore } from '@/stores/branding.store';
 import type { CartItem, Product } from '@/types';
 import { STORAGE_KEYS } from '@/utils/constants';
 import { computeVATBreakdown } from '@/utils/formatters';
@@ -38,7 +39,10 @@ export const useCartStore = defineStore('cart', () => {
     items.value.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0),
   );
 
-  const vatBreakdown = computed(() => computeVATBreakdown(totalTTC.value));
+  const vatBreakdown = computed(() => {
+    const rate = getActivePinia() ? useBrandingStore().vatRate : undefined;
+    return computeVATBreakdown(totalTTC.value, rate);
+  });
   const totalHT = computed(() => vatBreakdown.value.totalHT);
   const vatAmount = computed(() => vatBreakdown.value.vatAmount);
 

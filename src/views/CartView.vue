@@ -10,6 +10,7 @@ import {
   Trash2,
   UtensilsCrossed,
 } from 'lucide-vue-next';
+import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
@@ -24,6 +25,7 @@ const cart = useCartStore();
 const orderStore = useOrderStore();
 const productStore = useProductStore();
 const ui = useUiStore();
+const { displayName, vatRate } = useBranding();
 
 const submitting = ref(false);
 const orderError = ref<string | null>(null);
@@ -81,13 +83,13 @@ async function submitOrder(): Promise<void> {
             Table {{ auth.tableId || '—' }}
           </p>
           <h1 class="mt-1 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
-            VOTRE <span class="text-[#C9A227]">PANIER</span>
+            VOTRE <span class="text-primary">PANIER</span>
           </h1>
         </div>
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main transition hover:border-[#C9A227]/45 hover:text-gold-text"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main transition hover:border-primary/45 hover:text-gold-text"
           @click="router.push('/menu')"
         >
           <ArrowLeft class="h-4 w-4" aria-hidden="true" />
@@ -98,16 +100,16 @@ async function submitOrder(): Promise<void> {
       <!-- Empty State -->
       <div
         v-if="cart.items.length === 0"
-        class="rounded-2xl border border-[#C9A227]/25 bg-surface-card px-6 py-16 text-center light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+        class="rounded-2xl border border-primary/25 bg-surface-card px-6 py-16 text-center light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
       >
-        <ShoppingBag class="mx-auto h-12 w-12 text-[#C9A227]/55" aria-hidden="true" />
+        <ShoppingBag class="mx-auto h-12 w-12 text-primary/55" aria-hidden="true" />
         <h2 class="mt-4 text-xl font-semibold text-ink-main">Votre panier est vide</h2>
         <p class="mt-2 text-sm text-ink-muted/70">
-          Parcourez la carte Golden Snack et ajoutez vos plats favoris.
+          Parcourez la carte {{ displayName }} et ajoutez vos plats favoris.
         </p>
         <button
           type="button"
-          class="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+          class="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-primary-vivid px-6 py-3 text-xs font-bold text-on-primary transition hover:bg-primary-light"
           @click="router.push('/menu')"
         >
           Découvrir la carte
@@ -128,7 +130,7 @@ async function submitOrder(): Promise<void> {
           <article
             v-for="entry in cart.items"
             :key="entry.product.id"
-            class="flex flex-col justify-between gap-4 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 sm:flex-row sm:items-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+            class="flex flex-col justify-between gap-4 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:flex-row sm:items-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
           >
             <div class="flex items-center gap-4">
               <div
@@ -141,7 +143,7 @@ async function submitOrder(): Promise<void> {
                   referrerpolicy="no-referrer"
                   class="h-full w-full object-cover"
                 />
-                <UtensilsCrossed v-else class="h-6 w-6 text-[#C9A227]/55" aria-hidden="true" />
+                <UtensilsCrossed v-else class="h-6 w-6 text-primary/55" aria-hidden="true" />
               </div>
 
               <div class="min-w-0">
@@ -199,9 +201,9 @@ async function submitOrder(): Promise<void> {
         </div>
 
         <!-- Summary Box -->
-        <aside class="h-fit rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 lg:col-span-4 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]">
+        <aside class="h-fit rounded-2xl border border-primary/30 bg-surface-card p-6 lg:col-span-4 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]">
           <h2 class="font-display text-2xl tracking-wider text-ink-strong">
-            RÉCAPITULATIF <span class="text-[#C9A227]">COMMANDE</span>
+            RÉCAPITULATIF <span class="text-primary">COMMANDE</span>
           </h2>
 
           <div class="mt-5 space-y-3 border-b border-line-subtle pb-4 text-sm text-ink-muted/85 tabular-nums">
@@ -214,7 +216,7 @@ async function submitOrder(): Promise<void> {
               <span>{{ formatPrice(cart.totalHT) }}</span>
             </div>
             <div class="flex justify-between">
-              <span>TVA (20%) incluse</span>
+              <span>TVA ({{ Math.round(vatRate * 100) }}%) incluse</span>
               <span>{{ formatPrice(cart.vatAmount) }}</span>
             </div>
           </div>
@@ -227,7 +229,7 @@ async function submitOrder(): Promise<void> {
           <button
             type="button"
             :disabled="submitting"
-            class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#0A0A0A] shadow-[0_8px_24px_rgba(212,175,55,0.28)] transition hover:bg-[#E8C04A] disabled:opacity-50"
+            class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-5 py-3 text-sm font-bold text-on-primary shadow-[0_8px_24px_rgb(var(--color-primary-vivid)/0.28)] transition hover:bg-primary-light disabled:opacity-50"
             @click="submitOrder"
           >
             <CheckCircle2 class="h-4 w-4" aria-hidden="true" />

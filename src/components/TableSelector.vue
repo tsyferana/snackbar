@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { Armchair, RefreshCw, X } from 'lucide-vue-next';
+import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useAuthStore } from '@/stores/auth.store';
 import { useOrderStore } from '@/stores/order.store';
@@ -12,6 +13,7 @@ const router = useRouter();
 const auth = useAuthStore();
 const orderStore = useOrderStore();
 const ui = useUiStore();
+const { displayName } = useBranding();
 
 const selectingTable = ref<string | null>(null);
 const localError = ref<string | null>(null);
@@ -41,7 +43,7 @@ async function selectTable(table: Table): Promise<void> {
   localError.value = null;
   try {
     await auth.loginAsTable(table.number);
-    ui.success(`Table ${table.number} sélectionnée`, 'Bienvenue chez Golden Snack.');
+    ui.success(`Table ${table.number} sélectionnée`, `Bienvenue chez ${displayName.value}.`);
     ui.closeTableModal();
     await router.push('/menu');
   } catch (err) {
@@ -94,13 +96,13 @@ onUnmounted(() => {
         @click.self="!selectingTable && ui.closeTableModal()"
       >
         <div
-          class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-surface-card text-ink-main shadow-2xl"
+          class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-primary/30 bg-surface-card text-ink-main shadow-2xl"
         >
           <!-- Header -->
           <div class="flex items-center justify-between border-b border-line-subtle px-6 py-5">
             <div>
               <h2 id="table-selector-title" class="font-display text-3xl tracking-wider text-ink-strong">
-                SÉLECTIONNER <span class="text-[#C9A227]">VOTRE TABLE</span>
+                SÉLECTIONNER <span class="text-primary">VOTRE TABLE</span>
               </h2>
               <p class="mt-1 text-xs text-ink-muted/75">
                 {{ availableCount }} table{{ availableCount > 1 ? 's' : '' }} disponible{{
@@ -114,7 +116,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 aria-label="Rafraîchir la liste des tables"
-                class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 transition hover:border-[#C9A227]/45 hover:text-gold-text"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 transition hover:border-primary/45 hover:text-gold-text"
                 @click="loadTables"
               >
                 <RefreshCw
@@ -156,7 +158,7 @@ onUnmounted(() => {
               v-else-if="sortedTables.length === 0"
               class="rounded-xl border border-line-subtle bg-surface-elevated/70 py-10 text-center"
             >
-              <Armchair class="mx-auto h-8 w-8 text-[#C9A227]/65" aria-hidden="true" />
+              <Armchair class="mx-auto h-8 w-8 text-primary/65" aria-hidden="true" />
               <p class="mt-3 text-sm font-medium text-ink-main">
                 Aucune table configurée pour le moment.
               </p>
@@ -171,10 +173,10 @@ onUnmounted(() => {
                 :key="table.id"
                 type="button"
                 :disabled="table.status !== 'AVAILABLE' || Boolean(selectingTable)"
-                class="group relative flex min-h-[108px] flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+                class="group relative flex min-h-[108px] flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary-vivid"
                 :class="
                   table.status === 'AVAILABLE'
-                    ? 'cursor-pointer border-[#C9A227]/40 bg-surface-elevated hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-[0_8px_24px_rgba(201,162,39,0.18)]'
+                    ? 'cursor-pointer border-primary/40 bg-surface-elevated hover:-translate-y-0.5 hover:border-primary-vivid hover:shadow-[0_8px_24px_rgb(var(--color-primary)/0.18)]'
                     : 'cursor-not-allowed border-line-subtle bg-surface-section opacity-55'
                 "
                 @click="selectTable(table)"
@@ -183,7 +185,7 @@ onUnmounted(() => {
                   class="h-6 w-6 transition-colors"
                   :class="
                     table.status === 'AVAILABLE'
-                      ? 'text-[#D4AF37] group-hover:text-gold-text'
+                      ? 'text-primary-vivid group-hover:text-gold-text'
                       : 'text-ink-muted/40'
                   "
                   aria-hidden="true"

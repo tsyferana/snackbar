@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import { applyThemeToDocument } from '@/composables/useTheme';
+import { loadBrandingFromLocalStorage } from '@/services/settings.service';
 import type { ToastMessage } from '@/types';
 import { STORAGE_KEYS } from '@/utils/constants';
 
@@ -12,20 +14,22 @@ export const useUiStore = defineStore('ui', () => {
   const refreshTrigger = ref(0);
   const storedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
   const theme = ref<'dark' | 'light'>(storedTheme === 'light' ? 'light' : 'dark');
+  let themeSyncCallback: ((mode: 'dark' | 'light') => void) | null = null;
 
   const isGlobalLoading = computed(() => activeRequests.value > 0);
+
+  function registerThemeSync(cb: (mode: 'dark' | 'light') => void): void {
+    themeSyncCallback = cb;
+  }
 
   function applyTheme(next: 'dark' | 'light'): void {
     theme.value = next;
     localStorage.setItem(STORAGE_KEYS.THEME, next);
-    const root = document.documentElement;
-    root.dataset.theme = next;
-    if (next === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
+    if (themeSyncCallback) {
+      themeSyncCallback(next);
     } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
+      const localBranding = loadBrandingFromLocalStorage();
+      applyThemeToDocument(localBranding.theme.colors, next);
     }
   }
 
@@ -110,6 +114,7 @@ export const useUiStore = defineStore('ui', () => {
     isQuickScannerOpen,
     refreshTrigger,
     theme,
+    registerThemeSync,
     applyTheme,
     toggleTheme,
     trackRequest,

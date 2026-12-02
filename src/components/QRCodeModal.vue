@@ -93,7 +93,7 @@ onUnmounted(() => {
         @click.self="emit('close')"
       >
         <div
-          class="w-full max-w-sm rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-center text-ink-main shadow-2xl"
+          class="w-full max-w-sm rounded-2xl border border-primary/30 bg-surface-card p-6 text-center text-ink-main shadow-2xl"
         >
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2 text-gold-text">
@@ -117,7 +117,7 @@ onUnmounted(() => {
           </p>
 
           <div
-            class="mx-auto mt-5 flex h-60 w-60 items-center justify-center rounded-2xl border border-[#C9A227]/30 bg-white p-3"
+            class="mx-auto mt-5 flex h-60 w-60 items-center justify-center rounded-2xl border border-primary/30 bg-white p-3"
           >
             <p v-if="qrError" class="text-xs text-rose-600">{{ qrError }}</p>
             <img
@@ -131,7 +131,7 @@ onUnmounted(() => {
           <div class="mt-5 flex gap-3">
             <button
               type="button"
-              class="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+              class="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light"
               @click="downloadPng"
             >
               <Download class="h-4 w-4" aria-hidden="true" />

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Moon,
+  Palette,
   QrCode,
   ReceiptText,
   RefreshCw,
@@ -52,6 +53,7 @@ const iconMap = {
   UtensilsCrossed,
   Armchair,
   Users,
+  Palette,
 } as const;
 
 function resolveIcon(name: string) {

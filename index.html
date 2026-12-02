@@ -15,8 +15,69 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('gf:branding:v1');
+          var themeMode = localStorage.getItem('golden_snack_theme');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.name && typeof parsed.name === 'string') {
+            document.title = parsed.name + (parsed.tagline ? ' — ' + parsed.tagline : '');
+          }
+          var colors = parsed.theme && parsed.theme.colors;
+          if (!colors || typeof colors !== 'object') return;
+          var root = document.documentElement;
+          var hexToRgb = function (hex) {
+            if (typeof hex !== 'string') return null;
+            var h = hex.trim().replace(/^#/, '');
+            if (/^[0-9a-f]{3}$/i.test(h)) {
+              h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+            }
+            if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+            return (
+              parseInt(h.slice(0, 2), 16) +
+              ' ' +
+              parseInt(h.slice(2, 4), 16) +
+              ' ' +
+              parseInt(h.slice(4, 6), 16)
+            );
+          };
+          var map = {
+            primary: '--color-primary',
+            primaryVivid: '--color-primary-vivid',
+            primaryLight: '--color-primary-light',
+            primaryGlow: '--color-primary-glow',
+            accentWarm: '--color-accent-warm',
+            accentOrange: '--color-accent-orange',
+          };
+          for (var k in map) {
+            var ch = hexToRgb(colors[k]);
+            if (ch) root.style.setProperty(map[k], ch);
+          }
+          if (themeMode === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          } else {
+            var deepCh = hexToRgb(colors.blackDeep);
+            var secCh = hexToRgb(colors.blackSecondary);
+            var elevCh = hexToRgb(colors.blackElevated);
+            var lightCh = hexToRgb(colors.blackLight);
+            var textCh = hexToRgb(colors.text);
+            var mutedCh = hexToRgb(colors.textMuted);
+            if (deepCh) root.style.setProperty('--color-bg-deep', deepCh);
+            if (secCh) root.style.setProperty('--color-bg-secondary', secCh);
+            if (elevCh) root.style.setProperty('--color-bg-elevated', elevCh);
+            if (lightCh) root.style.setProperty('--color-bg-light', lightCh);
+            if (textCh) root.style.setProperty('--color-text', textCh);
+            if (mutedCh) root.style.setProperty('--color-text-muted', mutedCh);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-surface-page text-ink-main antialiased selection:bg-[#D4AF37]/30 selection:text-ink-strong">
+  <body class="bg-surface-page text-ink-main antialiased selection:bg-primary-vivid/30 selection:text-ink-strong">
     <div id="root"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

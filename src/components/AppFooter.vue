@@ -1,49 +1,64 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
-import { UtensilsCrossed } from 'lucide-vue-next';
-import { GOLDEN_RESTAURANT } from '@/utils/constants';
+import BrandLogo from '@/components/BrandLogo.vue';
+import { useBranding } from '@/composables/useBranding';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
+import { DEFAULT_BRANDING } from '@/utils/themePresets';
 
 const auth = useAuthStore();
 const ui = useUiStore();
+const { activeConfig, logoSrc } = useBranding();
 const currentYear = new Date().getFullYear();
+
+const splitTitle = computed(() => {
+  if (activeConfig.value.name === DEFAULT_BRANDING.name) {
+    return {
+      first: activeConfig.value.heroTitleLine1 || 'GOLDEN',
+      second: activeConfig.value.heroTitleLine2 || 'SNACK',
+    };
+  }
+  const parts = activeConfig.value.name.trim().split(/\s+/);
+  if (parts.length <= 1) {
+    return { first: parts[0] || activeConfig.value.name, second: '' };
+  }
+  const second = parts.pop() ?? '';
+  return { first: parts.join(' '), second };
+});
+
+const vatPercentage = computed(() => Math.round((activeConfig.value.vatRate ?? 0.2) * 100));
 </script>
 
 <template>
-  <footer class="border-t border-[#C9A227]/20 bg-surface-section text-ink-muted transition-colors duration-200">
+  <footer class="border-t border-primary/20 bg-surface-section text-ink-muted transition-colors duration-300">
     <div class="w-full px-4 py-12 sm:px-8 lg:px-12">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
         <div>
           <div class="flex items-center gap-3">
-            <span
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#E8C04A] to-[#C9A227] text-[#0A0A0A]"
-            >
-              <UtensilsCrossed class="h-5 w-5" aria-hidden="true" />
-            </span>
+            <BrandLogo :src="logoSrc" :alt="activeConfig.name" size="md" />
             <div>
               <p class="font-display text-2xl tracking-[0.08em]">
-                <span class="text-ink-strong">{{ GOLDEN_RESTAURANT.brandFirst }}</span>
-                <span class="ml-1.5 text-[#C9A227]">{{ GOLDEN_RESTAURANT.brandSecond }}</span>
+                <span class="text-ink-strong">{{ splitTitle.first }}</span>
+                <span v-if="splitTitle.second" class="ml-1.5 text-primary">{{ splitTitle.second }}</span>
               </p>
               <p class="text-xs tracking-widest text-gold-text/85 uppercase">
-                {{ GOLDEN_RESTAURANT.legalName }}
+                {{ activeConfig.tagline || activeConfig.name }}
               </p>
             </div>
           </div>
           <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted/75">
-            Une cuisine snack-bar gastronomique servie à votre table, alliant produits frais, cuisson
-            minute et facturation numérique instantanée.
+            {{ activeConfig.heroSubtitle }}
           </p>
         </div>
 
         <div>
           <h3 class="font-display text-lg tracking-wider text-gold-text">Coordonnées</h3>
           <ul class="mt-3 space-y-2 text-sm text-ink-muted/80">
-            <li>{{ GOLDEN_RESTAURANT.address }}</li>
-            <li>Tél : {{ GOLDEN_RESTAURANT.phone }}</li>
-            <li>E-mail : {{ GOLDEN_RESTAURANT.email }}</li>
-            <li>Ouvert tous les jours · 10h00 – 23h30</li>
+            <li v-if="activeConfig.address">{{ activeConfig.address }}</li>
+            <li v-if="activeConfig.phone">Tél : {{ activeConfig.phone }}</li>
+            <li v-if="activeConfig.email">E-mail : {{ activeConfig.email }}</li>
+            <li v-if="activeConfig.hours">{{ activeConfig.hours }}</li>
           </ul>
         </div>
 
@@ -84,8 +99,12 @@ const currentYear = new Date().getFullYear();
       <div
         class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line-subtle pt-6 text-xs text-ink-muted/65 sm:flex-row"
       >
-        <p>© {{ currentYear }} {{ GOLDEN_RESTAURANT.legalName }}. Tous droits réservés.</p>
-        <p>TVA 20 % incluse sur l’ensemble des tarifs affichés en Ariary (Ar).</p>
+        <p>© {{ currentYear }} {{ activeConfig.name }}. Tous droits réservés.</p>
+        <p>
+          TVA {{ vatPercentage }} % incluse sur l’ensemble des tarifs affichés ({{
+            activeConfig.currency
+          }}).
+        </p>
       </div>
     </div>
   </footer>

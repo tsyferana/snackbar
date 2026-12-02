@@ -38,7 +38,7 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 shadow-sm sm:p-6">
+  <div class="rounded-2xl border border-primary/25 bg-surface-card p-4 shadow-sm sm:p-6">
     <div
       v-if="isCancelled"
       class="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-200 light:bg-rose-50 light:text-rose-800"
@@ -68,7 +68,7 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
           class="pointer-events-none absolute top-5 left-1/2 hidden h-[2px] w-full sm:block"
           :class="
             stepState(idx) === 'done'
-              ? 'bg-[#D4AF37]'
+              ? 'bg-primary-vivid'
               : 'bg-line-subtle'
           "
           aria-hidden="true"
@@ -77,9 +77,9 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
         <div
           class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300"
           :class="{
-            'border-[#D4AF37] bg-[#D4AF37] text-[#0A0A0A] shadow-[0_0_16px_rgba(212,175,55,0.45)]':
+            'border-primary-vivid bg-primary-vivid text-on-primary shadow-[0_0_16px_rgb(var(--color-primary-vivid)/0.45)]':
               stepState(idx) === 'done',
-            'border-[#E8C04A] bg-[#D4AF37]/20 text-gold-text ring-4 ring-[#D4AF37]/15':
+            'border-primary-light bg-primary-vivid/20 text-gold-text ring-4 ring-primary-vivid/15':
               stepState(idx) === 'active',
             'border-line-strong bg-surface-elevated text-ink-muted/50':
               stepState(idx) === 'upcoming',

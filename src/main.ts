@@ -12,6 +12,7 @@ import { vReveal } from './directives/reveal';
 import router from './router';
 import { registerApiHooks } from './services/api';
 import { useAuthStore } from './stores/auth.store';
+import { useBrandingStore } from './stores/branding.store';
 import { useUiStore } from './stores/ui.store';
 import './style.css';
 
@@ -24,8 +25,11 @@ app.directive('reveal', vReveal);
 
 const uiStore = useUiStore(pinia);
 const authStore = useAuthStore(pinia);
+const brandingStore = useBrandingStore(pinia);
 
 uiStore.applyTheme(uiStore.theme);
+brandingStore.applyCurrentBranding();
+void brandingStore.load();
 
 registerApiHooks({
   onLoadingChange: (delta) => {

@@ -72,7 +72,7 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-primary/30 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -81,7 +81,7 @@ onUnmounted(() => {
                 :class="
                   destructive
                     ? 'border-rose-500/40 bg-rose-500/15 text-rose-300 light:text-rose-600'
-                    : 'border-[#C9A227]/35 bg-[#C9A227]/15 text-gold-text'
+                    : 'border-primary/35 bg-primary/15 text-gold-text'
                 "
               >
                 <AlertTriangle class="h-5 w-5" />
@@ -109,7 +109,7 @@ onUnmounted(() => {
             <button
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted transition hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-[#D4AF37] disabled:opacity-50"
+              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted transition hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-primary-vivid disabled:opacity-50"
               @click="emit('cancel')"
             >
               {{ cancelLabel }}
@@ -118,11 +118,11 @@ onUnmounted(() => {
               ref="confirmBtn"
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl px-5 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:opacity-50"
+              class="min-h-[44px] rounded-xl px-5 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-vivid disabled:opacity-50"
               :class="
                 destructive
                   ? 'bg-rose-600 text-white hover:bg-rose-500'
-                  : 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
+                  : 'bg-primary-vivid text-on-primary hover:bg-primary-light'
               "
               @click="emit('confirm')"
             >

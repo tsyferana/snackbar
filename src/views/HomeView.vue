@@ -11,19 +11,17 @@ import {
   UtensilsCrossed,
 } from 'lucide-vue-next';
 import AnimatedCounter from '@/components/AnimatedCounter.vue';
+import { useBranding } from '@/composables/useBranding';
 import { useReducedMotion } from '@/composables/useReducedMotion';
 import { useAuthStore } from '@/stores/auth.store';
 import { useUiStore } from '@/stores/ui.store';
-import {
-  GOLDEN_RESTAURANT,
-  HERO_SLIDES,
-  SIGNATURE_SHOWCASE_IMAGES,
-} from '@/utils/constants';
+import { HERO_SLIDES, SIGNATURE_SHOWCASE_IMAGES } from '@/utils/constants';
 
 const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 const ui = useUiStore();
+const { activeConfig, displayName } = useBranding();
 const { reducedMotion } = useReducedMotion();
 
 const currentSlideIndex = ref(0);
@@ -32,7 +30,17 @@ const heroSectionRef = ref<HTMLElement | null>(null);
 let carouselTimer: ReturnType<typeof setInterval> | null = null;
 let rafId: number | null = null;
 
-const activeSlide = computed(() => HERO_SLIDES[currentSlideIndex.value] ?? HERO_SLIDES[0]);
+const activeSlide = computed(() => {
+  const base = HERO_SLIDES[currentSlideIndex.value] ?? HERO_SLIDES[0];
+  if (currentSlideIndex.value === 0) {
+    return {
+      ...base,
+      kicker: activeConfig.value.badgeText || base.kicker,
+      subtitle: activeConfig.value.heroSubtitle || base.subtitle,
+    };
+  }
+  return base;
+});
 
 function nextSlide(): void {
   currentSlideIndex.value = (currentSlideIndex.value + 1) % HERO_SLIDES.length;
@@ -167,8 +175,8 @@ onUnmounted(() => {
     <section
       ref="heroSectionRef"
       tabindex="0"
-      aria-label="Présentation Golden Snack"
-      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0A0A0A] pt-16 outline-none"
+      :aria-label="`Présentation ${displayName}`"
+      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-black pt-16 outline-none"
       @keydown="handleHeroKeydown"
     >
       <!-- Carousel Background Slides with Parallax & Ken Burns -->
@@ -208,7 +216,7 @@ onUnmounted(() => {
       <!-- Hero Content -->
       <div class="relative z-10 mx-auto max-w-5xl px-6 text-center sm:px-12">
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/45 bg-[#111111]/75 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-[#E8C04A] uppercase backdrop-blur-md"
+          class="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-black/70 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-primary-light uppercase backdrop-blur-md"
         >
           <UtensilsCrossed class="h-3.5 w-3.5" aria-hidden="true" />
           {{ activeSlide.kicker }}
@@ -217,12 +225,14 @@ onUnmounted(() => {
         <h1
           class="mt-6 font-display text-6xl tracking-[0.06em] text-balance drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] sm:text-8xl md:text-9xl"
         >
-          <span class="text-white">{{ GOLDEN_RESTAURANT.brandFirst }}</span>
-          <span class="ml-3 text-[#C9A227]">{{ GOLDEN_RESTAURANT.brandSecond }}</span>
+          <span class="text-white">{{ activeConfig.heroTitleLine1 }}</span>
+          <span v-if="activeConfig.heroTitleLine2" class="ml-3 text-primary-light">
+            {{ activeConfig.heroTitleLine2 }}
+          </span>
         </h1>
 
         <p
-          class="mx-auto mt-4 max-w-2xl font-serif text-xl italic leading-relaxed text-[#F5E6D3]/95 sm:text-2xl"
+          class="mx-auto mt-4 max-w-2xl font-serif text-xl italic leading-relaxed text-white/95 sm:text-2xl"
         >
           {{ activeSlide.subtitle }}
         </p>
@@ -230,7 +240,7 @@ onUnmounted(() => {
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            class="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[#D4AF37] px-7 py-3.5 text-sm font-bold tracking-wide text-[#0A0A0A] shadow-[0_10px_30px_rgba(212,175,55,0.35)] transition hover:-translate-y-0.5 hover:bg-[#E8C04A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]"
+            class="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-primary-vivid px-7 py-3.5 text-sm font-bold tracking-wide text-on-primary shadow-[0_10px_30px_rgb(var(--color-primary-vivid)/0.35)] transition hover:-translate-y-0.5 hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-vivid"
             @click="handlePrimaryCta"
           >
             <span>
@@ -245,7 +255,7 @@ onUnmounted(() => {
 
           <a
             href="#signatures"
-            class="inline-flex min-h-[50px] items-center rounded-xl border border-[#C9A227]/40 bg-[#111111]/70 px-6 py-3.5 text-sm font-semibold text-[#F5E6D3] backdrop-blur-md transition hover:border-[#E8C04A] hover:text-[#E8C04A]"
+            class="inline-flex min-h-[50px] items-center rounded-xl border border-primary/40 bg-black/65 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-primary-light hover:text-primary-light"
           >
             Découvrir nos signatures
           </a>
@@ -256,7 +266,7 @@ onUnmounted(() => {
       <button
         type="button"
         aria-label="Diapositive précédente"
-        class="absolute top-1/2 left-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C9A227]/35 bg-[#111111]/75 text-[#F5E6D3] backdrop-blur-md transition hover:border-[#E8C04A] hover:bg-[#D4AF37] hover:text-[#0A0A0A] sm:left-8"
+        class="absolute top-1/2 left-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/35 bg-black/70 text-white backdrop-blur-md transition hover:border-primary-light hover:bg-primary-vivid hover:text-on-primary sm:left-8"
         @click="prevSlide(); restartAutoplay()"
       >
         <ChevronLeft class="h-5 w-5" aria-hidden="true" />
@@ -265,7 +275,7 @@ onUnmounted(() => {
       <button
         type="button"
         aria-label="Diapositive suivante"
-        class="absolute top-1/2 right-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C9A227]/35 bg-[#111111]/75 text-[#F5E6D3] backdrop-blur-md transition hover:border-[#E8C04A] hover:bg-[#D4AF37] hover:text-[#0A0A0A] sm:right-8"
+        class="absolute top-1/2 right-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/35 bg-black/70 text-white backdrop-blur-md transition hover:border-primary-light hover:bg-primary-vivid hover:text-on-primary sm:right-8"
         @click="nextSlide(); restartAutoplay()"
       >
         <ChevronRight class="h-5 w-5" aria-hidden="true" />
@@ -287,7 +297,7 @@ onUnmounted(() => {
           class="h-2.5 rounded-full transition-all duration-300"
           :class="
             idx === currentSlideIndex
-              ? 'w-8 bg-[#D4AF37]'
+              ? 'w-8 bg-primary-vivid'
               : 'w-2.5 bg-white/35 hover:bg-white/60'
           "
           @click="goToSlide(idx)"
@@ -300,10 +310,10 @@ onUnmounted(() => {
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div v-reveal="{ variant: 'fade-up' }" class="max-w-2xl">
           <p class="text-xs font-semibold tracking-[0.2em] text-gold-text uppercase">
-            Savoir-faire Golden Food
+            Savoir-faire {{ displayName }}
           </p>
           <h2 class="mt-2 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
-            NOS CRÉATIONS <span class="text-[#C9A227]">SIGNATURES</span>
+            NOS CRÉATIONS <span class="text-primary">SIGNATURES</span>
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted/80 sm:text-base">
             Chaque assiette est préparée à la commande dans notre cuisine ouverte avec des
@@ -316,7 +326,7 @@ onUnmounted(() => {
             v-for="(item, idx) in signatures"
             :key="item.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="group overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card transition-all duration-200 hover:-translate-y-1 hover:border-[#D4AF37]/60 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+            class="group overflow-hidden rounded-2xl border border-primary/25 bg-surface-card transition-all duration-200 hover:-translate-y-1 hover:border-primary-vivid/60 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
           >
             <div class="aspect-[4/3] overflow-hidden bg-surface-elevated">
               <img
@@ -347,7 +357,7 @@ onUnmounted(() => {
             Expérience fluide
           </p>
           <h2 class="mt-2 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
-            POURQUOI CHOISIR <span class="text-[#C9A227]">GOLDEN SNACK</span>
+            POURQUOI CHOISIR <span class="text-primary">{{ displayName.toUpperCase() }}</span>
           </h2>
         </div>
 
@@ -356,10 +366,10 @@ onUnmounted(() => {
             v-for="(adv, idx) in advantages"
             :key="adv.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-7 transition hover:border-[#D4AF37]/50 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+            class="rounded-2xl border border-primary/25 bg-surface-card p-7 transition hover:border-primary-vivid/50 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
           >
             <div
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/12 text-gold-text"
+              class="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/12 text-gold-text"
             >
               <component :is="adv.icon" class="h-6 w-6" aria-hidden="true" />
             </div>
@@ -371,14 +381,14 @@ onUnmounted(() => {
     </section>
 
     <!-- Restaurant Stats with Animated Counters -->
-    <section class="border-t border-[#C9A227]/20 bg-surface-section py-16 transition-colors duration-200">
+    <section class="border-t border-primary/20 bg-surface-section py-16 transition-colors duration-200">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
           <div
             v-for="(stat, idx) in stats"
             :key="stat.label"
             v-reveal="{ variant: 'zoom-in', delay: idx * 70 }"
-            class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-6 text-center light:shadow-[0_6px_22px_rgba(28,23,18,0.06)]"
+            class="rounded-2xl border border-primary/25 bg-surface-card p-6 text-center light:shadow-[0_6px_22px_rgba(28,23,18,0.06)]"
           >
             <p class="font-display text-4xl tracking-wide text-gold-text sm:text-5xl">
               <AnimatedCounter :value="stat.value" :suffix="stat.suffix" />
