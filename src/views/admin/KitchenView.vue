@@ -68,17 +68,17 @@ onMounted(() => {
   <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
-          ÉCRAN <span class="text-[#C9A227]">CUISINE</span>
+        <h1 class="font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
+          ÉCRAN <span class="text-gold-text">CUISINE</span>
         </h1>
-        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1 text-sm text-ink-muted/75">
           Commandes confirmées à lancer et préparations en cours (actualisation auto 4 s).
         </p>
       </div>
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A]"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
         @click="loadKitchen(false)"
       >
         <RefreshCw
@@ -97,11 +97,11 @@ onMounted(() => {
 
     <div
       v-else-if="confirmedToStart.length === 0 && preparingOrders.length === 0"
-      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-20 text-center"
+      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-20 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <Flame class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
-      <h2 class="mt-4 text-lg font-semibold text-[#F5E6D3]">Aucune commande en cuisine</h2>
-      <p class="mt-1 text-xs text-[#E8E6E4]/65">
+      <Flame class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <h2 class="mt-4 text-lg font-semibold text-ink-main">Aucune commande en cuisine</h2>
+      <p class="mt-1 text-xs text-ink-muted/70">
         Toutes les préparations ont été servies.
       </p>
     </div>
@@ -109,7 +109,7 @@ onMounted(() => {
     <div v-else class="space-y-8">
       <!-- PREPARING Section -->
       <div v-if="preparingOrders.length > 0">
-        <h2 class="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-[#F5C596] uppercase">
+        <h2 class="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-[#F5C596] uppercase light:text-[#A35416]">
           <Flame class="h-4 w-4 text-[#D98C4A]" aria-hidden="true" />
           En cours de préparation ({{ preparingOrders.length }})
         </h2>
@@ -118,15 +118,15 @@ onMounted(() => {
           <article
             v-for="order in preparingOrders"
             :key="order.id"
-            class="flex flex-col justify-between rounded-2xl border border-[#D98C4A]/40 bg-[#111111] p-5 shadow-lg"
+            class="flex flex-col justify-between rounded-2xl border border-[#D98C4A]/45 bg-surface-card p-5 shadow-lg light:shadow-[0_6px_20px_rgba(28,23,18,0.06)]"
           >
             <div>
-              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+              <div class="flex items-start justify-between gap-3 border-b border-line-subtle pb-3">
                 <div>
-                  <p class="font-display text-3xl tracking-wider text-white">
+                  <p class="font-display text-3xl tracking-wider text-ink-strong">
                     #{{ order.id }} · Table {{ order.tableId }}
                   </p>
-                  <p class="text-xs text-[#E8E6E4]/65 tabular-nums">
+                  <p class="text-xs text-ink-muted/70 tabular-nums">
                     Reçue à {{ formatTime(order.createdAt) }}
                   </p>
                 </div>
@@ -137,11 +137,11 @@ onMounted(() => {
                 <li
                   v-for="item in order.items"
                   :key="item.productId"
-                  class="flex items-center justify-between rounded-xl bg-[#1A1A1A] px-3.5 py-2.5 text-sm"
+                  class="flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
                 >
-                  <span class="font-medium text-[#F5E6D3]">{{ item.productName }}</span>
+                  <span class="font-medium text-ink-main">{{ item.productName }}</span>
                   <span
-                    class="rounded-lg bg-[#D4AF37]/20 px-2.5 py-0.5 text-xs font-bold text-[#E8C04A] tabular-nums"
+                    class="rounded-lg bg-[#D4AF37]/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums"
                   >
                     × {{ item.quantity }}
                   </span>
@@ -164,7 +164,7 @@ onMounted(() => {
 
       <!-- CONFIRMED Section -->
       <div v-if="confirmedToStart.length > 0">
-        <h2 class="mb-4 text-sm font-semibold tracking-wider text-sky-200 uppercase">
+        <h2 class="mb-4 text-sm font-semibold tracking-wider text-sky-200 uppercase light:text-sky-800">
           Confirmées à lancer ({{ confirmedToStart.length }})
         </h2>
 
@@ -172,15 +172,15 @@ onMounted(() => {
           <article
             v-for="order in confirmedToStart"
             :key="order.id"
-            class="flex flex-col justify-between rounded-2xl border border-sky-400/35 bg-[#111111] p-5"
+            class="flex flex-col justify-between rounded-2xl border border-sky-400/35 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.06)]"
           >
             <div>
-              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+              <div class="flex items-start justify-between gap-3 border-b border-line-subtle pb-3">
                 <div>
-                  <p class="font-display text-3xl tracking-wider text-white">
+                  <p class="font-display text-3xl tracking-wider text-ink-strong">
                     #{{ order.id }} · Table {{ order.tableId }}
                   </p>
-                  <p class="text-xs text-[#E8E6E4]/65 tabular-nums">
+                  <p class="text-xs text-ink-muted/70 tabular-nums">
                     Confirmée · {{ formatTime(order.createdAt) }}
                   </p>
                 </div>
@@ -191,10 +191,10 @@ onMounted(() => {
                 <li
                   v-for="item in order.items"
                   :key="item.productId"
-                  class="flex items-center justify-between rounded-xl bg-[#1A1A1A] px-3.5 py-2.5 text-sm"
+                  class="flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
                 >
-                  <span class="font-medium text-[#F5E6D3]">{{ item.productName }}</span>
-                  <span class="text-xs font-bold text-[#E8C04A] tabular-nums">
+                  <span class="font-medium text-ink-main">{{ item.productName }}</span>
+                  <span class="text-xs font-bold text-gold-text tabular-nums">
                     × {{ item.quantity }}
                   </span>
                 </li>

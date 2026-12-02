@@ -115,45 +115,45 @@ onUnmounted(() => {
         @click.self="emit('close')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <QrCode class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
-              <h2 id="qr-scanner-title" class="text-lg font-semibold text-white">
+              <h2 id="qr-scanner-title" class="text-lg font-semibold text-ink-strong">
                 Scanner le QR de paiement
               </h2>
             </div>
             <button
               type="button"
               aria-label="Fermer le scanner"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/65 hover:bg-white/10 hover:text-white"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/70 hover:bg-surface-elevated hover:text-ink-strong"
               @click="emit('close')"
             >
               <X class="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <p class="mt-2 text-xs text-[#E8E6E4]/70">
+          <p class="mt-2 text-xs text-ink-muted/75">
             Pointez la caméra vers le QR code figurant sur la facture du client pour valider
             l’encaissement.
           </p>
 
           <div
-            class="mt-4 overflow-hidden rounded-xl border border-[#C9A227]/25 bg-[#0A0A0A] p-2"
+            class="mt-4 overflow-hidden rounded-xl border border-[#C9A227]/25 bg-surface-page p-2"
           >
             <div :id="scannerContainerId" class="min-h-[220px] w-full" />
             <div
               v-if="cameraError"
-              class="flex flex-col items-center gap-2 px-4 py-6 text-center text-xs text-amber-200"
+              class="flex flex-col items-center gap-2 px-4 py-6 text-center text-xs text-amber-200 light:text-amber-800"
             >
-              <Camera class="h-6 w-6 text-amber-400" aria-hidden="true" />
+              <Camera class="h-6 w-6 text-amber-400 light:text-amber-600" aria-hidden="true" />
               <p>{{ cameraError }}</p>
             </div>
           </div>
 
           <form class="mt-4 space-y-2" @submit.prevent="submitManual">
-            <label for="manual-qr-input" class="block text-xs font-medium text-[#E8E6E4]/80">
+            <label for="manual-qr-input" class="block text-xs font-medium text-ink-muted/85">
               Ou saisir le numéro de commande / code QR :
             </label>
             <div class="flex gap-2">
@@ -162,7 +162,7 @@ onUnmounted(() => {
                 v-model="manualCode"
                 type="text"
                 placeholder="Ex : 42 ou code QR complet"
-                class="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white placeholder:text-white/35 focus:border-[#D4AF37] focus:outline-none"
+                class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
               />
               <button
                 type="submit"

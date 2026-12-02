@@ -94,15 +94,15 @@ onUnmounted(() => {
         @click.self="!selectingTable && ui.closeTableModal()"
       >
         <div
-          class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-[#111111] text-[#F5E6D3] shadow-2xl"
+          class="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-surface-card text-ink-main shadow-2xl"
         >
           <!-- Header -->
-          <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+          <div class="flex items-center justify-between border-b border-line-subtle px-6 py-5">
             <div>
-              <h2 id="table-selector-title" class="font-display text-3xl tracking-wider text-white">
+              <h2 id="table-selector-title" class="font-display text-3xl tracking-wider text-ink-strong">
                 SÉLECTIONNER <span class="text-[#C9A227]">VOTRE TABLE</span>
               </h2>
-              <p class="mt-1 text-xs text-[#E8E6E4]/70">
+              <p class="mt-1 text-xs text-ink-muted/75">
                 {{ availableCount }} table{{ availableCount > 1 ? 's' : '' }} disponible{{
                   availableCount > 1 ? 's' : ''
                 }}
@@ -114,7 +114,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 aria-label="Rafraîchir la liste des tables"
-                class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A1A] text-[#E8E6E4]/75 transition hover:border-[#C9A227]/40 hover:text-[#E8C04A]"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 transition hover:border-[#C9A227]/45 hover:text-gold-text"
                 @click="loadTables"
               >
                 <RefreshCw
@@ -126,7 +126,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 aria-label="Fermer le sélecteur de table"
-                class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A1A] text-[#E8E6E4]/75 transition hover:bg-white/10 hover:text-white"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 transition hover:text-ink-strong"
                 @click="ui.closeTableModal()"
               >
                 <X class="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ onUnmounted(() => {
             <div
               v-if="localError"
               role="alert"
-              class="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+              class="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
             >
               {{ localError }}
             </div>
@@ -148,19 +148,19 @@ onUnmounted(() => {
               <div
                 v-for="n in 6"
                 :key="n"
-                class="h-28 animate-pulse rounded-xl border border-white/10 bg-[#1A1A1A]"
+                class="h-28 animate-pulse rounded-xl border border-line-subtle bg-surface-elevated"
               />
             </div>
 
             <div
               v-else-if="sortedTables.length === 0"
-              class="rounded-xl border border-white/10 bg-[#1A1A1A]/60 py-10 text-center"
+              class="rounded-xl border border-line-subtle bg-surface-elevated/70 py-10 text-center"
             >
-              <Armchair class="mx-auto h-8 w-8 text-[#C9A227]/60" aria-hidden="true" />
-              <p class="mt-3 text-sm font-medium text-[#F5E6D3]">
+              <Armchair class="mx-auto h-8 w-8 text-[#C9A227]/65" aria-hidden="true" />
+              <p class="mt-3 text-sm font-medium text-ink-main">
                 Aucune table configurée pour le moment.
               </p>
-              <p class="mt-1 text-xs text-[#E8E6E4]/60">
+              <p class="mt-1 text-xs text-ink-muted/65">
                 Demandez à un agent d’ajouter ou d’ouvrir une table.
               </p>
             </div>
@@ -174,8 +174,8 @@ onUnmounted(() => {
                 class="group relative flex min-h-[108px] flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
                 :class="
                   table.status === 'AVAILABLE'
-                    ? 'cursor-pointer border-[#C9A227]/35 bg-[#1A1A1A] hover:-translate-y-0.5 hover:border-[#E8C04A] hover:bg-[#1A1A1A]/90 hover:shadow-[0_8px_24px_rgba(201,162,39,0.18)]'
-                    : 'cursor-not-allowed border-white/10 bg-[#0D0D0D] opacity-50'
+                    ? 'cursor-pointer border-[#C9A227]/40 bg-surface-elevated hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-[0_8px_24px_rgba(201,162,39,0.18)]'
+                    : 'cursor-not-allowed border-line-subtle bg-surface-section opacity-55'
                 "
                 @click="selectTable(table)"
               >
@@ -183,17 +183,21 @@ onUnmounted(() => {
                   class="h-6 w-6 transition-colors"
                   :class="
                     table.status === 'AVAILABLE'
-                      ? 'text-[#D4AF37] group-hover:text-[#E8C04A]'
-                      : 'text-white/35'
+                      ? 'text-[#D4AF37] group-hover:text-gold-text'
+                      : 'text-ink-muted/40'
                   "
                   aria-hidden="true"
                 />
-                <span class="font-display text-2xl tracking-wider text-white">
+                <span class="font-display text-2xl tracking-wider text-ink-strong">
                   Table {{ table.number }}
                 </span>
                 <span
-                  class="text-xs font-medium"
-                  :class="table.status === 'AVAILABLE' ? 'text-emerald-300' : 'text-amber-300/80'"
+                  class="text-xs font-semibold"
+                  :class="
+                    table.status === 'AVAILABLE'
+                      ? 'text-emerald-300 light:text-emerald-700'
+                      : 'text-amber-300/90 light:text-amber-700'
+                  "
                 >
                   {{
                     selectingTable === table.number

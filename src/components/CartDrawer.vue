@@ -49,19 +49,19 @@ onUnmounted(() => {
         @click.self="ui.closeCartDrawer()"
       >
         <div
-          class="flex h-full w-full max-w-md flex-col border-l border-[#C9A227]/25 bg-[#111111] text-[#F5E6D3] shadow-2xl"
+          class="flex h-full w-full max-w-md flex-col border-l border-[#C9A227]/30 bg-surface-card text-ink-main shadow-2xl"
         >
-          <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+          <div class="flex items-center justify-between border-b border-line-subtle px-6 py-5">
             <div class="flex items-center gap-3">
               <ShoppingBag class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
-              <h2 id="cart-drawer-title" class="font-display text-2xl tracking-wider text-white">
+              <h2 id="cart-drawer-title" class="font-display text-2xl tracking-wider text-ink-strong">
                 VOTRE <span class="text-[#C9A227]">PANIER</span>
               </h2>
             </div>
             <button
               type="button"
               aria-label="Fermer le panier"
-              class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A1A] text-[#E8E6E4]/80 hover:text-white"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 hover:text-ink-strong"
               @click="ui.closeCartDrawer()"
             >
               <X class="h-4 w-4" aria-hidden="true" />
@@ -70,9 +70,9 @@ onUnmounted(() => {
 
           <div class="flex-1 overflow-y-auto p-6">
             <div v-if="cart.items.length === 0" class="py-16 text-center">
-              <ShoppingBag class="mx-auto h-10 w-10 text-[#C9A227]/45" aria-hidden="true" />
-              <p class="mt-4 text-base font-medium text-[#F5E6D3]">Votre panier est vide</p>
-              <p class="mt-1 text-xs text-[#E8E6E4]/65">
+              <ShoppingBag class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
+              <p class="mt-4 text-base font-medium text-ink-main">Votre panier est vide</p>
+              <p class="mt-1 text-xs text-ink-muted/70">
                 Ajoutez des plats depuis la carte pour passer votre commande.
               </p>
             </div>
@@ -81,13 +81,13 @@ onUnmounted(() => {
               <li
                 v-for="entry in cart.items"
                 :key="entry.product.id"
-                class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#1A1A1A] p-3.5"
+                class="flex items-center justify-between gap-3 rounded-xl border border-line-subtle bg-surface-elevated p-3.5"
               >
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm font-semibold text-[#F5E6D3]">
+                  <p class="truncate text-sm font-semibold text-ink-main">
                     {{ entry.product.name }}
                   </p>
-                  <p class="mt-0.5 text-xs text-[#E8C04A] tabular-nums">
+                  <p class="mt-0.5 text-xs font-medium text-gold-text tabular-nums">
                     {{ formatPrice(entry.product.price) }} × {{ entry.quantity }} =
                     {{ formatPrice(entry.product.price * entry.quantity) }}
                   </p>
@@ -98,19 +98,19 @@ onUnmounted(() => {
                     type="button"
                     aria-label="Diminuer la quantité"
                     :disabled="entry.quantity <= 1"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111111] text-[#E8E6E4] disabled:opacity-35"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-subtle bg-surface-card text-ink-muted disabled:opacity-35"
                     @click="cart.decrementOrKeepMin(entry.product.id)"
                   >
                     <Minus class="h-3.5 w-3.5" />
                   </button>
-                  <span class="w-6 text-center text-xs font-semibold tabular-nums">
+                  <span class="w-6 text-center text-xs font-semibold text-ink-strong tabular-nums">
                     {{ entry.quantity }}
                   </span>
                   <button
                     type="button"
                     aria-label="Augmenter la quantité"
                     :disabled="entry.quantity >= entry.product.stock"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111111] text-[#E8E6E4] disabled:opacity-35"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-subtle bg-surface-card text-ink-muted disabled:opacity-35"
                     @click="cart.updateQuantity(entry.product.id, entry.quantity + 1)"
                   >
                     <Plus class="h-3.5 w-3.5" />
@@ -118,7 +118,7 @@ onUnmounted(() => {
                   <button
                     type="button"
                     aria-label="Retirer du panier"
-                    class="ml-1 flex h-9 w-9 items-center justify-center rounded-lg text-rose-300/75 hover:bg-rose-500/15 hover:text-rose-200"
+                    class="ml-1 flex h-9 w-9 items-center justify-center rounded-lg text-rose-400 light:text-rose-600 hover:bg-rose-500/15"
                     @click="cart.removeItem(entry.product.id)"
                   >
                     <Trash2 class="h-4 w-4" />
@@ -128,8 +128,8 @@ onUnmounted(() => {
             </ul>
           </div>
 
-          <div v-if="cart.items.length > 0" class="border-t border-white/10 bg-[#0D0D0D] p-6">
-            <div class="space-y-1.5 text-xs text-[#E8E6E4]/75 tabular-nums">
+          <div v-if="cart.items.length > 0" class="border-t border-line-subtle bg-surface-section p-6">
+            <div class="space-y-1.5 text-xs text-ink-muted/80 tabular-nums">
               <div class="flex justify-between">
                 <span>Sous-total HT</span>
                 <span>{{ formatPrice(cart.totalHT) }}</span>
@@ -138,7 +138,7 @@ onUnmounted(() => {
                 <span>TVA (20%)</span>
                 <span>{{ formatPrice(cart.vatAmount) }}</span>
               </div>
-              <div class="flex justify-between pt-2 text-base font-bold text-[#E8C04A]">
+              <div class="flex justify-between pt-2 text-base font-bold text-gold-text">
                 <span>Total TTC</span>
                 <span>{{ formatPrice(cart.totalTTC) }}</span>
               </div>

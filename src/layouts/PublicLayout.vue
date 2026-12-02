@@ -6,7 +6,7 @@ import ScrollProgressBar from '@/components/ScrollProgressBar.vue';
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-[#0A0A0A] text-[#F5E6D3]">
+  <div class="flex min-h-screen flex-col bg-surface-page text-ink-main transition-colors duration-200">
     <ScrollProgressBar />
     <AppNavbar />
     <main class="flex-1">

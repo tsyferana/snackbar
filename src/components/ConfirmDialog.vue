@@ -72,7 +72,7 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/25 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -80,13 +80,13 @@ onUnmounted(() => {
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
                 :class="
                   destructive
-                    ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
-                    : 'border-[#C9A227]/35 bg-[#C9A227]/15 text-[#E8C04A]'
+                    ? 'border-rose-500/40 bg-rose-500/15 text-rose-300 light:text-rose-600'
+                    : 'border-[#C9A227]/35 bg-[#C9A227]/15 text-gold-text'
                 "
               >
                 <AlertTriangle class="h-5 w-5" />
               </div>
-              <h2 id="confirm-dialog-title" class="text-lg font-semibold text-[#F5E6D3]">
+              <h2 id="confirm-dialog-title" class="text-lg font-semibold text-ink-strong">
                 {{ title }}
               </h2>
             </div>
@@ -94,14 +94,14 @@ onUnmounted(() => {
               type="button"
               :disabled="loading"
               aria-label="Fermer la boîte de dialogue"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/60 transition hover:bg-white/10 hover:text-white disabled:opacity-40"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/65 transition hover:bg-surface-elevated hover:text-ink-strong disabled:opacity-40"
               @click="emit('cancel')"
             >
               <X class="h-4 w-4" />
             </button>
           </div>
 
-          <p class="mt-4 text-sm leading-relaxed text-[#E8E6E4]/80">
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted/85">
             {{ message }}
           </p>
 
@@ -109,7 +109,7 @@ onUnmounted(() => {
             <button
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 py-2 text-sm font-medium text-[#E8E6E4] transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#D4AF37] disabled:opacity-50"
+              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted transition hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-[#D4AF37] disabled:opacity-50"
               @click="emit('cancel')"
             >
               {{ cancelLabel }}

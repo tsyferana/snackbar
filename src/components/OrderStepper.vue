@@ -38,15 +38,15 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 sm:p-6">
+  <div class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 shadow-sm sm:p-6">
     <div
       v-if="isCancelled"
-      class="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-200"
+      class="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-200 light:bg-rose-50 light:text-rose-800"
     >
-      <XCircle class="h-6 w-6 shrink-0 text-rose-400" />
+      <XCircle class="h-6 w-6 shrink-0 text-rose-400 light:text-rose-600" />
       <div>
         <p class="font-semibold">Commande annulée</p>
-        <p class="text-xs text-rose-200/80">
+        <p class="text-xs opacity-80">
           Cette commande a été annulée et ne peut plus évoluer.
         </p>
       </div>
@@ -69,7 +69,7 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
           :class="
             stepState(idx) === 'done'
               ? 'bg-[#D4AF37]'
-              : 'bg-white/10'
+              : 'bg-line-subtle'
           "
           aria-hidden="true"
         />
@@ -79,9 +79,9 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
           :class="{
             'border-[#D4AF37] bg-[#D4AF37] text-[#0A0A0A] shadow-[0_0_16px_rgba(212,175,55,0.45)]':
               stepState(idx) === 'done',
-            'border-[#E8C04A] bg-[#D4AF37]/20 text-[#E8C04A] ring-4 ring-[#D4AF37]/15':
+            'border-[#E8C04A] bg-[#D4AF37]/20 text-gold-text ring-4 ring-[#D4AF37]/15':
               stepState(idx) === 'active',
-            'border-white/15 bg-[#1A1A1A] text-[#E8E6E4]/45':
+            'border-line-strong bg-surface-elevated text-ink-muted/50':
               stepState(idx) === 'upcoming',
           }"
         >
@@ -91,8 +91,8 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
         <span
           class="mt-2 text-xs font-semibold tracking-wide"
           :class="{
-            'text-[#E8C04A]': stepState(idx) === 'active' || stepState(idx) === 'done',
-            'text-[#E8E6E4]/50': stepState(idx) === 'upcoming',
+            'text-gold-text': stepState(idx) === 'active' || stepState(idx) === 'done',
+            'text-ink-muted/55': stepState(idx) === 'upcoming',
           }"
         >
           {{ ORDER_STATUS_META[step].label }}

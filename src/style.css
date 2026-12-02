@@ -2,6 +2,7 @@
 @config "../tailwind.config.js";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
 @theme {
   --color-black-deep: #0A0A0A;
@@ -16,6 +17,17 @@
   --color-gray-light: #E8E6E4;
   --color-brown: #4A2F1D;
   --color-orange: #D98C4A;
+
+  --color-surface-page: var(--surface-page);
+  --color-surface-section: var(--surface-section);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink-main: var(--ink-main);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-gold-text: var(--gold-text);
+  --color-line-subtle: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
 
   --font-display: "Bebas Neue", sans-serif;
   --font-sans: "DM Sans", sans-serif;
@@ -35,6 +47,18 @@
   --gray-light: #E8E6E4;
   --brown: #4A2F1D;
   --orange: #D98C4A;
+
+  --surface-page: #0A0A0A;
+  --surface-section: #0D0D0D;
+  --surface-card: #111111;
+  --surface-elevated: #1A1A1A;
+  --ink-main: #F5E6D3;
+  --ink-strong: #FFFFFF;
+  --ink-muted: #E8E6E4;
+  --gold-text: #E8C04A;
+  --line-subtle: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
   --font-display: "Bebas Neue", sans-serif;
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -44,23 +68,46 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--black-deep);
-  color: var(--cream);
+  background-color: var(--surface-page);
+  color: var(--ink-main);
 }
 
 html.light {
-  --black-deep: #F8F6F2;
-  --black-secondary: #EFECE6;
+  --black-deep: #F6F2EA;
+  --black-secondary: #EDE7DC;
   --black-elevated: #FFFFFF;
-  --black-light: #F3EFE7;
-  --cream: #181410;
-  --gray-light: #4A443E;
+  --black-light: #F3EEE4;
+  --cream: #1C1712;
+  --gray-light: #4A4239;
+
+  --surface-page: #F6F2EA;
+  --surface-section: #EDE7DC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #F3EEE4;
+  --ink-main: #1C1712;
+  --ink-strong: #120E0A;
+  --ink-muted: #4A4239;
+  --gold-text: #9A7210;
+  --line-subtle: rgba(28, 23, 18, 0.1);
+  --line-strong: rgba(28, 23, 18, 0.18);
+
+  --color-surface-page: #F6F2EA;
+  --color-surface-section: #EDE7DC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-elevated: #F3EEE4;
+  --color-ink-main: #1C1712;
+  --color-ink-strong: #120E0A;
+  --color-ink-muted: #4A4239;
+  --color-gold-text: #9A7210;
+  --color-line-subtle: rgba(28, 23, 18, 0.1);
+  --color-line-strong: rgba(28, 23, 18, 0.18);
+
   color-scheme: light;
 }
 
 body {
-  background-color: var(--black-deep);
-  color: var(--cream);
+  background-color: var(--surface-page);
+  color: var(--ink-main);
   font-family: var(--font-sans);
   overflow-x: hidden;
   transition: background-color 220ms ease, color 220ms ease;

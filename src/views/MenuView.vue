@@ -67,21 +67,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="min-h-screen bg-[#0A0A0A] pt-24 pb-24">
+  <section class="min-h-screen bg-surface-page pt-24 pb-24 transition-colors duration-200">
     <div class="w-full px-4 sm:px-8 lg:px-12">
       <!-- Page Header -->
       <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
         <div>
-          <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
+          <p class="text-xs font-semibold tracking-[0.2em] text-gold-text uppercase">
             Table {{ auth.tableId || '—' }} · Commande en direct
           </p>
-          <h1 class="mt-1 font-display text-4xl tracking-wider text-white sm:text-5xl">
+          <h1 class="mt-1 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
             NOTRE <span class="text-[#C9A227]">CARTE</span>
           </h1>
         </div>
 
         <div class="flex items-center gap-3">
-          <span class="text-xs text-[#E8E6E4]/70 tabular-nums">
+          <span class="text-xs text-ink-muted/75 tabular-nums">
             {{ productStore.filteredProducts.length }} produit{{
               productStore.filteredProducts.length > 1 ? 's' : ''
             }}
@@ -89,7 +89,7 @@ onMounted(() => {
 
           <button
             type="button"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] transition hover:border-[#E8C04A] hover:text-[#E8C04A]"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main transition hover:border-[#D4AF37] hover:text-gold-text"
             @click="loadCatalog(false)"
           >
             <RefreshCw
@@ -116,14 +116,14 @@ onMounted(() => {
         class="sticky top-16 z-30 -mx-4 mb-8 px-4 py-3 transition-shadow duration-200 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12"
         :class="
           isScrolled
-            ? 'border-y border-[#C9A227]/20 bg-[#0A0A0A]/92 shadow-[0_12px_30px_rgba(0,0,0,0.65)] backdrop-blur-xl'
-            : 'bg-[#0A0A0A]/85'
+            ? 'border-y border-[#C9A227]/20 bg-surface-page/92 shadow-[0_12px_30px_rgba(0,0,0,0.45)] light:shadow-[0_10px_24px_rgba(28,23,18,0.08)] backdrop-blur-xl'
+            : 'bg-surface-page/85'
         "
       >
         <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div class="relative w-full md:max-w-md">
             <Search
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/80"
+              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
               aria-hidden="true"
             />
             <input
@@ -131,7 +131,7 @@ onMounted(() => {
               type="search"
               placeholder="Rechercher un plat, burger, boisson..."
               aria-label="Rechercher dans la carte"
-              class="min-h-[44px] w-full rounded-xl border border-[#C9A227]/25 bg-[#111111] pr-4 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+              class="min-h-[44px] w-full rounded-xl border border-[#C9A227]/30 bg-surface-card pr-4 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
             />
           </div>
 
@@ -150,7 +150,7 @@ onMounted(() => {
               :class="
                 productStore.selectedCategory === cat
                   ? 'bg-[#D4AF37] text-[#0A0A0A] shadow-[0_4px_14px_rgba(212,175,55,0.3)]'
-                  : 'border border-white/10 bg-[#111111] text-[#E8E6E4]/80 hover:border-[#C9A227]/40 hover:text-[#E8C04A]'
+                  : 'border border-line-subtle bg-surface-card text-ink-muted/85 hover:border-[#C9A227]/45 hover:text-gold-text'
               "
               @click="productStore.selectedCategory = cat"
             >
@@ -166,7 +166,7 @@ onMounted(() => {
         role="alert"
         class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-8 text-center"
       >
-        <p class="text-base font-semibold text-rose-200">{{ productStore.error }}</p>
+        <p class="text-base font-semibold text-rose-200 light:text-rose-800">{{ productStore.error }}</p>
         <button
           type="button"
           class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2 text-xs font-bold text-[#0A0A0A]"
@@ -182,11 +182,11 @@ onMounted(() => {
       <!-- Empty State -->
       <div
         v-else-if="productStore.filteredProducts.length === 0"
-        class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] px-6 py-16 text-center"
+        class="rounded-2xl border border-[#C9A227]/25 bg-surface-card px-6 py-16 text-center"
       >
         <UtensilsCrossed class="mx-auto h-10 w-10 text-[#C9A227]/60" aria-hidden="true" />
-        <h2 class="mt-4 text-lg font-semibold text-[#F5E6D3]">Aucun plat trouvé</h2>
-        <p class="mt-1 text-sm text-[#E8E6E4]/65">
+        <h2 class="mt-4 text-lg font-semibold text-ink-main">Aucun plat trouvé</h2>
+        <p class="mt-1 text-sm text-ink-muted/70">
           Essayez un autre mot-clé ou réinitialisez les filtres de catégorie.
         </p>
         <button

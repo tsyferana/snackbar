@@ -196,7 +196,7 @@ onUnmounted(() => {
 
         <!-- Dark luxury scrim & grain texture -->
         <div
-          class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-[#0A0A0A]"
+          class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-surface-page"
           aria-hidden="true"
         />
         <div
@@ -296,16 +296,16 @@ onUnmounted(() => {
     </section>
 
     <!-- Signatures Gastronomiques -->
-    <section id="signatures" class="bg-[#0D0D0D] py-20">
+    <section id="signatures" class="bg-surface-section py-20 transition-colors duration-200">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div v-reveal="{ variant: 'fade-up' }" class="max-w-2xl">
-          <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
+          <p class="text-xs font-semibold tracking-[0.2em] text-gold-text uppercase">
             Savoir-faire Golden Food
           </p>
-          <h2 class="mt-2 font-display text-4xl tracking-wider text-white sm:text-5xl">
+          <h2 class="mt-2 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
             NOS CRÉATIONS <span class="text-[#C9A227]">SIGNATURES</span>
           </h2>
-          <p class="mt-3 text-sm leading-relaxed text-[#E8E6E4]/75 sm:text-base">
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted/80 sm:text-base">
             Chaque assiette est préparée à la commande dans notre cuisine ouverte avec des
             ingrédients frais et un souci du détail constant.
           </p>
@@ -316,9 +316,9 @@ onUnmounted(() => {
             v-for="(item, idx) in signatures"
             :key="item.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="group overflow-hidden rounded-2xl border border-[#C9A227]/20 bg-[#111111] transition-all duration-200 hover:-translate-y-1 hover:border-[#D4AF37]/55"
+            class="group overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card transition-all duration-200 hover:-translate-y-1 hover:border-[#D4AF37]/60 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
           >
-            <div class="aspect-[4/3] overflow-hidden bg-[#1A1A1A]">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-elevated">
               <img
                 :src="item.image"
                 :alt="item.title"
@@ -328,11 +328,11 @@ onUnmounted(() => {
               />
             </div>
             <div class="p-6">
-              <p class="text-xs font-medium tracking-wider text-[#E8C04A] uppercase">
+              <p class="text-xs font-medium tracking-wider text-gold-text uppercase">
                 {{ item.category }}
               </p>
-              <h3 class="mt-2 text-xl font-semibold text-[#F5E6D3]">{{ item.title }}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#E8E6E4]/70">{{ item.caption }}</p>
+              <h3 class="mt-2 text-xl font-semibold text-ink-main">{{ item.title }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted/75">{{ item.caption }}</p>
             </div>
           </article>
         </div>
@@ -340,13 +340,13 @@ onUnmounted(() => {
     </section>
 
     <!-- Advantages Section -->
-    <section class="bg-[#0A0A0A] py-20">
+    <section class="bg-surface-page py-20 transition-colors duration-200">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div v-reveal="{ variant: 'fade-up' }" class="text-center">
-          <p class="text-xs font-semibold tracking-[0.2em] text-[#C9A227] uppercase">
+          <p class="text-xs font-semibold tracking-[0.2em] text-gold-text uppercase">
             Expérience fluide
           </p>
-          <h2 class="mt-2 font-display text-4xl tracking-wider text-white sm:text-5xl">
+          <h2 class="mt-2 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
             POURQUOI CHOISIR <span class="text-[#C9A227]">GOLDEN SNACK</span>
           </h2>
         </div>
@@ -356,34 +356,34 @@ onUnmounted(() => {
             v-for="(adv, idx) in advantages"
             :key="adv.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-7 transition hover:border-[#D4AF37]/45"
+            class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-7 transition hover:border-[#D4AF37]/50 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
           >
             <div
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C9A227]/30 bg-[#C9A227]/10 text-[#E8C04A]"
+              class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/12 text-gold-text"
             >
               <component :is="adv.icon" class="h-6 w-6" aria-hidden="true" />
             </div>
-            <h3 class="mt-5 text-lg font-semibold text-[#F5E6D3]">{{ adv.title }}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#E8E6E4]/70">{{ adv.description }}</p>
+            <h3 class="mt-5 text-lg font-semibold text-ink-main">{{ adv.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted/75">{{ adv.description }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Restaurant Stats with Animated Counters -->
-    <section class="border-t border-[#C9A227]/15 bg-[#0D0D0D] py-16">
+    <section class="border-t border-[#C9A227]/20 bg-surface-section py-16 transition-colors duration-200">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
           <div
             v-for="(stat, idx) in stats"
             :key="stat.label"
             v-reveal="{ variant: 'zoom-in', delay: idx * 70 }"
-            class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-6 text-center"
+            class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-6 text-center light:shadow-[0_6px_22px_rgba(28,23,18,0.06)]"
           >
-            <p class="font-display text-4xl tracking-wide text-[#E8C04A] sm:text-5xl">
+            <p class="font-display text-4xl tracking-wide text-gold-text sm:text-5xl">
               <AnimatedCounter :value="stat.value" :suffix="stat.suffix" />
             </p>
-            <p class="mt-2 text-xs font-medium text-[#E8E6E4]/75 sm:text-sm">
+            <p class="mt-2 text-xs font-medium text-ink-muted/80 sm:text-sm">
               {{ stat.label }}
             </p>
           </div>

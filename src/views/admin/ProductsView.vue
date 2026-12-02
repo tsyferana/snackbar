@@ -217,10 +217,10 @@ onMounted(() => {
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
-          GESTION DES <span class="text-[#C9A227]">PRODUITS</span>
+        <h1 class="font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
+          GESTION DES <span class="text-gold-text">PRODUITS</span>
         </h1>
-        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1 text-sm text-ink-muted/75">
           Gérez le menu, les stocks, les catégories et les visuels (upload ou URL).
         </p>
       </div>
@@ -228,7 +228,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
           @click="productStore.fetchProducts(false)"
         >
           <RefreshCw
@@ -251,10 +251,10 @@ onMounted(() => {
     </div>
 
     <!-- Search & Category Filter -->
-    <div class="flex flex-col gap-3 rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 sm:flex-row">
+    <div class="flex flex-col gap-3 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 sm:flex-row light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <div class="relative flex-1">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
           aria-hidden="true"
         />
         <input
@@ -262,14 +262,14 @@ onMounted(() => {
           type="search"
           placeholder="Rechercher un produit..."
           aria-label="Rechercher un produit"
-          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
         />
       </div>
 
       <select
         v-model="categoryFilter"
         aria-label="Filtrer par catégorie"
-        class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
       >
         <option value="Tous">Toutes les catégories</option>
         <option v-for="cat in productStore.adminCategories" :key="cat" :value="cat">
@@ -281,7 +281,7 @@ onMounted(() => {
     <div
       v-if="productStore.error && productStore.products.length === 0"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
     >
       {{ productStore.error }}
     </div>
@@ -290,10 +290,10 @@ onMounted(() => {
 
     <div
       v-else-if="filteredList.length === 0"
-      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-16 text-center"
+      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <UtensilsCrossed class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
-      <p class="mt-3 text-base font-semibold text-[#F5E6D3]">Aucun produit trouvé</p>
+      <UtensilsCrossed class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <p class="mt-3 text-base font-semibold text-ink-main">Aucun produit trouvé</p>
       <button
         type="button"
         class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D4AF37] px-5 text-xs font-bold text-[#0A0A0A]"
@@ -309,9 +309,9 @@ onMounted(() => {
         <article
           v-for="product in paginatedProducts"
           :key="product.id"
-          class="flex flex-col overflow-hidden rounded-2xl border border-[#C9A227]/20 bg-[#111111]"
+          class="flex flex-col overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
         >
-          <div class="relative aspect-[4/3] bg-[#1A1A1A]">
+          <div class="relative aspect-[4/3] bg-surface-elevated">
             <img
               v-if="product.image"
               :src="product.image"
@@ -327,38 +327,38 @@ onMounted(() => {
           <div class="flex flex-1 flex-col justify-between p-5">
             <div>
               <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[#E8C04A]">{{ product.category }}</span>
+                <span class="font-medium text-gold-text">{{ product.category }}</span>
                 <span
-                  class="tabular-nums"
+                  class="font-semibold tabular-nums"
                   :class="
                     product.stock <= 0
-                      ? 'text-rose-300'
+                      ? 'text-rose-300 light:text-rose-700'
                       : product.stock <= 5
-                        ? 'text-amber-300'
-                        : 'text-emerald-300'
+                        ? 'text-amber-300 light:text-amber-700'
+                        : 'text-emerald-300 light:text-emerald-700'
                   "
                 >
                   Stock : {{ product.stock }}
                 </span>
               </div>
 
-              <h2 class="mt-1.5 text-lg font-semibold text-[#F5E6D3]">{{ product.name }}</h2>
-              <p v-if="product.description" class="mt-1 line-clamp-2 text-xs text-[#E8E6E4]/65">
+              <h2 class="mt-1.5 text-lg font-semibold text-ink-main">{{ product.name }}</h2>
+              <p v-if="product.description" class="mt-1 line-clamp-2 text-xs text-ink-muted/70">
                 {{ product.description }}
               </p>
-              <p class="mt-3 text-base font-bold text-[#E8C04A] tabular-nums">
+              <p class="mt-3 text-base font-bold text-gold-text tabular-nums">
                 {{ formatPrice(product.price) }}
               </p>
             </div>
 
-            <div class="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-line-subtle pt-4">
               <button
                 type="button"
                 class="min-h-[38px] rounded-lg border px-3 text-xs font-semibold transition"
                 :class="
                   product.available
-                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-                    : 'border-white/15 bg-[#1A1A1A] text-[#E8E6E4]/65 hover:text-white'
+                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 light:border-emerald-600/35 light:bg-emerald-500/12 light:text-emerald-800'
+                    : 'border-line-strong bg-surface-elevated text-ink-muted/70 hover:text-ink-strong'
                 "
                 @click="toggleAvailability(product)"
               >
@@ -369,7 +369,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Modifier le produit"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#1A1A1A] text-[#E8E6E4] hover:border-[#D4AF37] hover:text-[#E8C04A]"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-[#D4AF37] hover:text-gold-text"
                   @click="openEditModal(product)"
                 >
                   <Edit3 class="h-4 w-4" aria-hidden="true" />
@@ -377,7 +377,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Supprimer le produit"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100"
                   @click="deleteTarget = product"
                 >
                   <Trash2 class="h-4 w-4" aria-hidden="true" />
@@ -396,18 +396,18 @@ onMounted(() => {
         <button
           type="button"
           :disabled="currentPage <= 1"
-          class="min-h-[40px] rounded-xl border border-white/15 bg-[#111111] px-4 text-xs font-semibold text-[#F5E6D3] disabled:opacity-40"
+          class="min-h-[40px] rounded-xl border border-line-strong bg-surface-card px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
           @click="currentPage -= 1"
         >
           Précédent
         </button>
-        <span class="px-3 text-xs text-[#E8E6E4]/75 tabular-nums">
+        <span class="px-3 text-xs text-ink-muted/75 tabular-nums">
           Page {{ currentPage }} / {{ totalPages }}
         </span>
         <button
           type="button"
           :disabled="currentPage >= totalPages"
-          class="min-h-[40px] rounded-xl border border-white/15 bg-[#111111] px-4 text-xs font-semibold text-[#F5E6D3] disabled:opacity-40"
+          class="min-h-[40px] rounded-xl border border-line-strong bg-surface-card px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
           @click="currentPage += 1"
         >
           Suivant
@@ -419,22 +419,22 @@ onMounted(() => {
     <Teleport to="body">
       <div
         v-if="formOpen"
-        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm light:bg-[#1C1712]/45"
         role="dialog"
         aria-modal="true"
         @click.self="!saving && (formOpen = false)"
       >
         <div
-          class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#C9A227]/35 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <h2 class="font-display text-2xl text-white">
+          <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+            <h2 class="font-display text-2xl text-ink-strong">
               {{ editingProduct ? 'MODIFIER LE PRODUIT' : 'NOUVEAU PRODUIT' }}
             </h2>
             <button
               type="button"
               aria-label="Fermer"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/70 hover:bg-white/10"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
               @click="formOpen = false"
             >
               <X class="h-4 w-4" />
@@ -444,14 +444,14 @@ onMounted(() => {
           <div
             v-if="formError"
             role="alert"
-            class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200"
+            class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 light:bg-rose-50 light:text-rose-800"
           >
             {{ formError }}
           </div>
 
           <form class="mt-4 space-y-4" @submit.prevent="saveProduct">
             <div>
-              <label for="prod-name" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="prod-name" class="block text-xs font-semibold text-ink-main">
                 Nom du produit
               </label>
               <input
@@ -459,25 +459,25 @@ onMounted(() => {
                 v-model="form.name"
                 type="text"
                 required
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="prod-desc" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="prod-desc" class="block text-xs font-semibold text-ink-main">
                 Description
               </label>
               <textarea
                 id="prod-desc"
                 v-model="form.description"
                 rows="2"
-                class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#1A1A1A] p-3 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 w-full rounded-xl border border-line-strong bg-surface-elevated p-3 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="prod-price" class="block text-xs font-semibold text-[#F5E6D3]">
+                <label for="prod-price" class="block text-xs font-semibold text-ink-main">
                   Prix (Ar)
                 </label>
                 <input
@@ -486,12 +486,12 @@ onMounted(() => {
                   type="number"
                   min="1"
                   required
-                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white tabular-nums focus:border-[#D4AF37] focus:outline-none"
+                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong tabular-nums focus:border-[#D4AF37] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label for="prod-stock" class="block text-xs font-semibold text-[#F5E6D3]">
+                <label for="prod-stock" class="block text-xs font-semibold text-ink-main">
                   Stock
                 </label>
                 <input
@@ -500,19 +500,19 @@ onMounted(() => {
                   type="number"
                   min="0"
                   required
-                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white tabular-nums focus:border-[#D4AF37] focus:outline-none"
+                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong tabular-nums focus:border-[#D4AF37] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label for="prod-cat" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="prod-cat" class="block text-xs font-semibold text-ink-main">
                 Catégorie
               </label>
               <select
                 id="prod-cat"
                 v-model="form.category"
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               >
                 <option v-for="cat in productStore.adminCategories" :key="cat" :value="cat">
                   {{ cat }}
@@ -524,11 +524,11 @@ onMounted(() => {
                   v-model="newCategoryInput"
                   type="text"
                   placeholder="Nouvelle catégorie..."
-                  class="min-h-[38px] flex-1 rounded-xl border border-white/10 bg-[#1A1A1A] px-3 text-xs text-white placeholder:text-white/35 focus:border-[#D4AF37] focus:outline-none"
+                  class="min-h-[38px] flex-1 rounded-xl border border-line-subtle bg-surface-elevated px-3 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
                 />
                 <button
                   type="button"
-                  class="min-h-[38px] rounded-xl border border-[#C9A227]/35 bg-[#1A1A1A] px-3 text-xs font-semibold text-[#E8C04A]"
+                  class="min-h-[38px] rounded-xl border border-[#C9A227]/35 bg-surface-elevated px-3 text-xs font-semibold text-gold-text"
                   @click="handleAddCategory"
                 >
                   Ajouter
@@ -537,10 +537,10 @@ onMounted(() => {
             </div>
 
             <!-- Image Upload OR URL -->
-            <div class="space-y-2 rounded-xl border border-white/10 bg-[#1A1A1A]/60 p-3.5">
-              <p class="text-xs font-semibold text-[#F5E6D3]">Image (upload ou URL)</p>
+            <div class="space-y-2 rounded-xl border border-line-subtle bg-surface-elevated/70 p-3.5">
+              <p class="text-xs font-semibold text-ink-main">Image (upload ou URL)</p>
               <label
-                class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#C9A227]/40 bg-[#111111] px-4 py-2 text-xs font-medium text-[#E8C04A] hover:border-[#E8C04A]"
+                class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#C9A227]/45 bg-surface-card px-4 py-2 text-xs font-medium text-gold-text hover:border-[#E8C04A]"
               >
                 <Upload class="h-4 w-4" aria-hidden="true" />
                 <span>{{ form.imageFile ? form.imageFile.name : 'Téléverser une image' }}</span>
@@ -556,12 +556,12 @@ onMounted(() => {
                 v-model="form.image"
                 type="text"
                 placeholder="Ou coller une URL d'image (https://... ou /uploads/...)"
-                class="min-h-[42px] w-full rounded-xl border border-white/15 bg-[#111111] px-3 text-xs text-white placeholder:text-white/35 focus:border-[#D4AF37] focus:outline-none"
+                class="min-h-[42px] w-full rounded-xl border border-line-strong bg-surface-card px-3 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
               />
 
               <div
                 v-if="filePreviewUrl || form.image"
-                class="mt-2 h-28 w-full overflow-hidden rounded-xl bg-[#0A0A0A]"
+                class="mt-2 h-28 w-full overflow-hidden rounded-xl bg-surface-page"
               >
                 <img
                   :src="filePreviewUrl || form.image"
@@ -571,7 +571,7 @@ onMounted(() => {
               </div>
             </div>
 
-            <label class="flex items-center gap-2.5 text-sm text-[#F5E6D3]">
+            <label class="flex items-center gap-2.5 text-sm text-ink-main">
               <input
                 v-model="form.available"
                 type="checkbox"
@@ -584,7 +584,7 @@ onMounted(() => {
               <button
                 type="button"
                 :disabled="saving"
-                class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 text-xs font-medium text-[#E8E6E4]"
+                class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
                 @click="formOpen = false"
               >
                 Annuler

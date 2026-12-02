@@ -104,17 +104,17 @@ onMounted(() => {
   <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
-          HISTORIQUE DES <span class="text-[#C9A227]">FACTURES</span>
+        <h1 class="font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
+          HISTORIQUE DES <span class="text-gold-text">FACTURES</span>
         </h1>
-        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1 text-sm text-ink-muted/75">
           Consultez et téléchargez les factures générées dès la mise en cuisine.
         </p>
       </div>
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A]"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
         @click="loadInvoices"
       >
         <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
@@ -123,10 +123,10 @@ onMounted(() => {
     </div>
 
     <!-- Search & Date Filter -->
-    <div class="flex flex-col gap-3 rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 sm:flex-row">
+    <div class="flex flex-col gap-3 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 sm:flex-row light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <div class="relative flex-1">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
           aria-hidden="true"
         />
         <input
@@ -134,7 +134,7 @@ onMounted(() => {
           type="search"
           placeholder="Rechercher par n° facture, commande ou table..."
           aria-label="Rechercher une facture"
-          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
         />
       </div>
 
@@ -142,14 +142,14 @@ onMounted(() => {
         v-model="dateFilter"
         type="date"
         aria-label="Filtrer par date"
-        class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
       />
     </div>
 
     <div
       v-if="error"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
     >
       {{ error }}
     </div>
@@ -158,18 +158,18 @@ onMounted(() => {
 
     <div
       v-else-if="filteredInvoices.length === 0"
-      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-16 text-center"
+      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <ReceiptText class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
-      <p class="mt-3 text-base font-semibold text-[#F5E6D3]">Aucune facture trouvée</p>
-      <p class="mt-1 text-xs text-[#E8E6E4]/65">
+      <ReceiptText class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <p class="mt-3 text-base font-semibold text-ink-main">Aucune facture trouvée</p>
+      <p class="mt-1 text-xs text-ink-muted/70">
         Les factures apparaissent dès qu’une commande passe au statut « En cuisine ».
       </p>
     </div>
 
-    <div v-else class="overflow-hidden rounded-2xl border border-[#C9A227]/20 bg-[#111111]">
+    <div v-else class="overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <table class="w-full text-left text-sm">
-        <thead class="border-b border-white/10 bg-[#1A1A1A] text-xs text-[#E8C04A] uppercase">
+        <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
           <tr>
             <th class="px-5 py-3.5">Facture</th>
             <th class="px-5 py-3.5">Table</th>
@@ -179,23 +179,23 @@ onMounted(() => {
             <th class="px-5 py-3.5 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/5">
+        <tbody class="divide-y divide-line-subtle">
           <tr
             v-for="inv in filteredInvoices"
             :key="inv.id"
-            class="transition hover:bg-white/[0.03]"
+            class="transition hover:bg-ink-muted/[0.04]"
           >
-            <td class="px-5 py-4 font-bold text-white tabular-nums">
+            <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">
               GF-{{ String(inv.orderId).padStart(4, '0') }}
             </td>
-            <td class="px-5 py-4 text-[#F5E6D3]">Table {{ inv.tableId || '—' }}</td>
-            <td class="hidden px-5 py-4 text-xs text-[#E8E6E4]/70 tabular-nums sm:table-cell">
+            <td class="px-5 py-4 text-ink-main">Table {{ inv.tableId || '—' }}</td>
+            <td class="hidden px-5 py-4 text-xs text-ink-muted/75 tabular-nums sm:table-cell">
               {{ formatDateTime(inv.createdAt) }}
             </td>
             <td class="hidden px-5 py-4 md:table-cell">
               <OrderStatusBadge v-if="inv.status" :status="inv.status" compact />
             </td>
-            <td class="px-5 py-4 font-bold text-[#E8C04A] tabular-nums">
+            <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
               {{ formatPrice(inv.total) }}
             </td>
             <td class="px-5 py-4">
@@ -203,7 +203,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Consulter la facture"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#1A1A1A] text-[#E8E6E4] hover:border-[#D4AF37] hover:text-[#E8C04A]"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-[#D4AF37] hover:text-gold-text"
                   @click="previewInvoice = inv"
                 >
                   <Eye class="h-4 w-4" aria-hidden="true" />
@@ -227,20 +227,20 @@ onMounted(() => {
     <Teleport to="body">
       <div
         v-if="previewInvoice"
-        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm light:bg-[#1C1712]/45"
         role="dialog"
         aria-modal="true"
         @click.self="previewInvoice = null"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-[#C9A227]/35 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center justify-between border-b border-line-subtle pb-3">
             <div>
-              <h2 class="font-display text-2xl text-[#E8C04A]">
+              <h2 class="font-display text-2xl text-gold-text">
                 FACTURE GF-{{ String(previewInvoice.orderId).padStart(4, '0') }}
               </h2>
-              <p class="text-xs text-[#E8E6E4]/65">
+              <p class="text-xs text-ink-muted/70">
                 Table {{ previewInvoice.tableId || '—' }} ·
                 {{ formatDateTime(previewInvoice.createdAt) }}
               </p>
@@ -248,14 +248,14 @@ onMounted(() => {
             <button
               type="button"
               aria-label="Fermer l'aperçu"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/70 hover:bg-white/10"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
               @click="previewInvoice = null"
             >
               <X class="h-4 w-4" />
             </button>
           </div>
 
-          <ul class="mt-4 max-h-52 space-y-2 overflow-y-auto border-b border-white/10 pb-4 text-sm">
+          <ul class="mt-4 max-h-52 space-y-2 overflow-y-auto border-b border-line-subtle pb-4 text-sm">
             <li
               v-for="item in previewInvoice.items ?? []"
               :key="item.productId"
@@ -266,7 +266,7 @@ onMounted(() => {
             </li>
           </ul>
 
-          <div class="mt-4 space-y-1 text-xs text-[#E8E6E4]/75 tabular-nums">
+          <div class="mt-4 space-y-1 text-xs text-ink-muted/80 tabular-nums">
             <div class="flex justify-between">
               <span>Total HT</span>
               <span>{{ formatPrice(computeVATBreakdown(previewInvoice.total).totalHT) }}</span>
@@ -275,7 +275,7 @@ onMounted(() => {
               <span>TVA (20%)</span>
               <span>{{ formatPrice(computeVATBreakdown(previewInvoice.total).vatAmount) }}</span>
             </div>
-            <div class="flex justify-between pt-1.5 text-base font-bold text-[#E8C04A]">
+            <div class="flex justify-between pt-1.5 text-base font-bold text-gold-text">
               <span>Total TTC</span>
               <span>{{ formatPrice(previewInvoice.total) }}</span>
             </div>
@@ -284,7 +284,7 @@ onMounted(() => {
           <div class="mt-6 flex justify-end gap-3">
             <button
               type="button"
-              class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 text-xs font-medium text-[#E8E6E4]"
+              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
               @click="previewInvoice = null"
             >
               Fermer

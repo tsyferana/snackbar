@@ -14,11 +14,11 @@ withDefaults(
     <div
       v-for="n in count"
       :key="n"
-      class="rounded-2xl border border-[#C9A227]/15 bg-[#111111] p-5"
+      class="rounded-2xl border border-[#C9A227]/15 bg-surface-card p-5"
     >
-      <div class="h-3 w-28 animate-pulse rounded bg-white/10" />
+      <div class="h-3 w-28 animate-pulse rounded bg-ink-muted/15" />
       <div class="mt-4 h-8 w-36 animate-pulse rounded bg-[#C9A227]/20" />
-      <div class="mt-3 h-3 w-20 animate-pulse rounded bg-white/5" />
+      <div class="mt-3 h-3 w-20 animate-pulse rounded bg-ink-muted/10" />
     </div>
   </div>
 </template>

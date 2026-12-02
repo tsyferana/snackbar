@@ -10,9 +10,8 @@ export const useUiStore = defineStore('ui', () => {
   const isTableModalOpen = ref(false);
   const isQuickScannerOpen = ref(false);
   const refreshTrigger = ref(0);
-  const theme = ref<'dark' | 'light'>(
-    (localStorage.getItem(STORAGE_KEYS.THEME) as 'dark' | 'light') || 'dark',
-  );
+  const storedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+  const theme = ref<'dark' | 'light'>(storedTheme === 'light' ? 'light' : 'dark');
 
   const isGlobalLoading = computed(() => activeRequests.value > 0);
 
@@ -20,6 +19,7 @@ export const useUiStore = defineStore('ui', () => {
     theme.value = next;
     localStorage.setItem(STORAGE_KEYS.THEME, next);
     const root = document.documentElement;
+    root.dataset.theme = next;
     if (next === 'light') {
       root.classList.remove('dark');
       root.classList.add('light');

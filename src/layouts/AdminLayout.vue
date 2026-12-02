@@ -23,23 +23,23 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0A0A0A] text-[#F5E6D3]">
+  <div class="min-h-screen bg-surface-page text-ink-main transition-colors duration-200">
     <FloatingNav />
 
     <div class="w-full py-6 pr-4 pl-20 sm:py-8 sm:pr-8 sm:pl-24 lg:pr-10 lg:pl-28">
       <!-- Subtle context header -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A227]/15 pb-4">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A227]/20 pb-4">
         <div>
           <p class="font-display text-2xl tracking-[0.08em]">
-            <span class="text-white">{{ GOLDEN_RESTAURANT.brandFirst }}</span>
+            <span class="text-ink-strong">{{ GOLDEN_RESTAURANT.brandFirst }}</span>
             <span class="ml-1.5 text-[#C9A227]">{{ GOLDEN_RESTAURANT.brandSecond }}</span>
           </p>
-          <p class="text-xs text-[#E8E6E4]/60">
+          <p class="text-xs text-ink-muted/70">
             Espace {{ auth.isAdmin ? 'Administrateur' : 'Agent' }} · {{ auth.user?.name }}
           </p>
         </div>
 
-        <div class="flex items-center gap-4 text-xs text-[#E8E6E4]/70 tabular-nums">
+        <div class="flex items-center gap-4 text-xs text-ink-muted/80 tabular-nums">
           <span>{{ orderStore.pendingCount }} en attente</span>
           <span aria-hidden="true">·</span>
           <span>{{ orderStore.kitchenCount }} en cuisine</span>

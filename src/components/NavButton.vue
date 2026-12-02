@@ -47,8 +47,8 @@ defineExpose({
         active
           ? 'scale-105 bg-[#D4AF37] text-[#0A0A0A] shadow-[0_4px_16px_rgba(212,175,55,0.45)]'
           : danger
-            ? 'text-[#E8E6E4]/70 hover:bg-rose-500/20 hover:text-rose-300'
-            : 'text-[#E8E6E4]/70 hover:bg-[#1A1A1A] hover:text-[#E8C04A]',
+            ? 'text-ink-muted/75 hover:bg-rose-500/20 hover:text-rose-300 light:hover:text-rose-700'
+            : 'text-ink-muted/75 hover:bg-surface-elevated hover:text-gold-text',
       ]"
       @focus="showTooltip = true"
       @blur="showTooltip = false"
@@ -81,7 +81,7 @@ defineExpose({
       <span
         v-if="showTooltip"
         role="tooltip"
-        class="pointer-events-none absolute top-1/2 left-full ml-3 hidden -translate-y-1/2 rounded-lg border border-[#C9A227]/30 bg-[#111111]/95 px-2.5 py-1 text-xs font-medium text-[#F5E6D3] whitespace-nowrap shadow-xl backdrop-blur-md sm:block"
+        class="pointer-events-none absolute top-1/2 left-full ml-3 hidden -translate-y-1/2 rounded-lg border border-[#C9A227]/30 bg-surface-card/95 px-2.5 py-1 text-xs font-medium text-ink-main whitespace-nowrap shadow-xl backdrop-blur-md sm:block"
       >
         {{ props.label }}
       </span>

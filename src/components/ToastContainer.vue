@@ -20,26 +20,26 @@ function iconFor(type: string) {
 function classesFor(type: string): string {
   switch (type) {
     case 'success':
-      return 'border-emerald-500/40 bg-[#111111]/95 text-emerald-100';
+      return 'border-emerald-500/40 bg-[#111111]/95 text-emerald-100 light:bg-emerald-50/95 light:text-emerald-950';
     case 'error':
-      return 'border-rose-500/50 bg-[#111111]/95 text-rose-100';
+      return 'border-rose-500/50 bg-[#111111]/95 text-rose-100 light:bg-rose-50/95 light:text-rose-950';
     case 'warning':
-      return 'border-amber-500/45 bg-[#111111]/95 text-amber-100';
+      return 'border-amber-500/45 bg-[#111111]/95 text-amber-100 light:bg-amber-50/95 light:text-amber-950';
     default:
-      return 'border-[#C9A227]/40 bg-[#111111]/95 text-[#F5E6D3]';
+      return 'border-[#C9A227]/40 bg-surface-card/95 text-ink-main';
   }
 }
 
 function iconColorFor(type: string): string {
   switch (type) {
     case 'success':
-      return 'text-emerald-400';
+      return 'text-emerald-400 light:text-emerald-600';
     case 'error':
-      return 'text-rose-400';
+      return 'text-rose-400 light:text-rose-600';
     case 'warning':
-      return 'text-amber-400';
+      return 'text-amber-400 light:text-amber-600';
     default:
-      return 'text-[#E8C04A]';
+      return 'text-gold-text';
   }
 }
 </script>
@@ -72,13 +72,13 @@ function iconColorFor(type: string): string {
         />
         <div class="min-w-0 flex-1">
           <p class="text-sm font-semibold leading-snug">{{ toast.title }}</p>
-          <p v-if="toast.message" class="mt-0.5 text-xs text-[#E8E6E4]/80">
+          <p v-if="toast.message" class="mt-0.5 text-xs opacity-85">
             {{ toast.message }}
           </p>
         </div>
         <button
           type="button"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#E8E6E4]/60 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-65 transition hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
           aria-label="Fermer la notification"
           @click="ui.dismissToast(toast.id)"
         >

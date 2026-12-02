@@ -60,20 +60,20 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/35 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-[#C9A227]/35 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
               <div
-                class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/15 text-[#E8C04A]"
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C9A227]/35 bg-[#C9A227]/15 text-gold-text"
               >
                 <ReceiptText class="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 id="payment-confirm-title" class="text-lg font-semibold text-white">
+                <h2 id="payment-confirm-title" class="text-lg font-semibold text-ink-strong">
                   Confirmation d’encaissement
                 </h2>
-                <p class="text-xs text-[#E8E6E4]/70">
+                <p class="text-xs text-ink-muted/75">
                   Commande #{{ order.id }} · Table {{ order.tableId }}
                 </p>
               </div>
@@ -82,35 +82,35 @@ onUnmounted(() => {
               type="button"
               :disabled="loading"
               aria-label="Fermer"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/65 hover:bg-white/10 hover:text-white"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/70 hover:bg-surface-elevated hover:text-ink-strong"
               @click="emit('cancel')"
             >
               <X class="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div class="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#1A1A1A] px-4 py-3 text-xs">
-            <span class="text-[#E8E6E4]/75">{{ formatDateTime(order.createdAt) }}</span>
+          <div class="mt-4 flex items-center justify-between rounded-xl border border-line-subtle bg-surface-elevated px-4 py-3 text-xs">
+            <span class="text-ink-muted/80">{{ formatDateTime(order.createdAt) }}</span>
             <OrderStatusBadge :status="order.status" />
           </div>
 
-          <ul class="mt-4 max-h-44 space-y-2 overflow-y-auto border-y border-white/10 py-3 text-sm">
+          <ul class="mt-4 max-h-44 space-y-2 overflow-y-auto border-y border-line-subtle py-3 text-sm">
             <li
               v-for="item in order.items"
               :key="item.productId"
               class="flex items-center justify-between gap-2"
             >
-              <span class="text-[#E8E6E4]">
-                <strong class="text-[#E8C04A] tabular-nums">{{ item.quantity }}×</strong>
+              <span class="text-ink-main">
+                <strong class="text-gold-text tabular-nums">{{ item.quantity }}×</strong>
                 {{ item.productName }}
               </span>
-              <span class="font-medium tabular-nums">
+              <span class="font-medium text-ink-strong tabular-nums">
                 {{ formatPrice(item.price * item.quantity) }}
               </span>
             </li>
           </ul>
 
-          <div class="mt-4 space-y-1 text-xs text-[#E8E6E4]/75 tabular-nums">
+          <div class="mt-4 space-y-1 text-xs text-ink-muted/80 tabular-nums">
             <div class="flex justify-between">
               <span>Total HT</span>
               <span>{{ formatPrice(vat.totalHT) }}</span>
@@ -119,7 +119,7 @@ onUnmounted(() => {
               <span>TVA (20%)</span>
               <span>{{ formatPrice(vat.vatAmount) }}</span>
             </div>
-            <div class="flex justify-between pt-1.5 text-lg font-bold text-[#E8C04A]">
+            <div class="flex justify-between pt-1.5 text-lg font-bold text-gold-text">
               <span>Montant TTC à encaisser</span>
               <span>{{ formatPrice(vat.totalTTC) }}</span>
             </div>
@@ -127,7 +127,7 @@ onUnmounted(() => {
 
           <div
             v-if="!canPay"
-            class="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200"
+            class="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200 light:bg-amber-50 light:text-amber-900"
           >
             Cette commande est déjà {{ order.status === 'PAID' ? 'payée et immuable' : 'annulée' }}.
           </div>
@@ -136,7 +136,7 @@ onUnmounted(() => {
             <button
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 py-2 text-sm font-medium text-[#E8E6E4] hover:bg-white/10"
+              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink-strong"
               @click="emit('cancel')"
             >
               Annuler

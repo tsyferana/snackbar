@@ -217,10 +217,10 @@ onMounted(() => {
     <!-- Header -->
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
-          GESTION DES <span class="text-[#C9A227]">COMMANDES</span>
+        <h1 class="font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
+          GESTION DES <span class="text-gold-text">COMMANDES</span>
         </h1>
-        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1 text-sm text-ink-muted/75">
           Suivi du cycle de vie, facturation PDF et encaissement par QR code.
         </p>
       </div>
@@ -228,7 +228,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A] hover:text-[#E8C04A]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] hover:text-gold-text light:shadow-xs"
           @click="refreshOrders(false)"
         >
           <RefreshCw
@@ -252,37 +252,37 @@ onMounted(() => {
 
     <!-- Quick Stats -->
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="rounded-xl border border-amber-400/25 bg-[#111111] p-4">
-        <p class="text-xs text-[#E8E6E4]/65">En attente</p>
-        <p class="mt-1 font-display text-2xl text-amber-200 tabular-nums">
+      <div class="rounded-xl border border-amber-400/30 bg-surface-card p-4 light:shadow-xs">
+        <p class="text-xs text-ink-muted/70">En attente</p>
+        <p class="mt-1 font-display text-2xl text-amber-200 tabular-nums light:text-amber-700">
           {{ quickCounts.pending }}
         </p>
       </div>
-      <div class="rounded-xl border border-[#D98C4A]/30 bg-[#111111] p-4">
-        <p class="text-xs text-[#E8E6E4]/65">En cuisine</p>
-        <p class="mt-1 font-display text-2xl text-[#F5C596] tabular-nums">
+      <div class="rounded-xl border border-[#D98C4A]/35 bg-surface-card p-4 light:shadow-xs">
+        <p class="text-xs text-ink-muted/70">En cuisine</p>
+        <p class="mt-1 font-display text-2xl text-[#F5C596] tabular-nums light:text-[#A35416]">
           {{ quickCounts.preparing }}
         </p>
       </div>
-      <div class="rounded-xl border border-lime-400/25 bg-[#111111] p-4">
-        <p class="text-xs text-[#E8E6E4]/65">Servies</p>
-        <p class="mt-1 font-display text-2xl text-lime-200 tabular-nums">
+      <div class="rounded-xl border border-lime-400/30 bg-surface-card p-4 light:shadow-xs">
+        <p class="text-xs text-ink-muted/70">Servies</p>
+        <p class="mt-1 font-display text-2xl text-lime-200 tabular-nums light:text-lime-700">
           {{ quickCounts.served }}
         </p>
       </div>
-      <div class="rounded-xl border border-emerald-400/25 bg-[#111111] p-4">
-        <p class="text-xs text-[#E8E6E4]/65">Payées</p>
-        <p class="mt-1 font-display text-2xl text-emerald-300 tabular-nums">
+      <div class="rounded-xl border border-emerald-400/30 bg-surface-card p-4 light:shadow-xs">
+        <p class="text-xs text-ink-muted/70">Payées</p>
+        <p class="mt-1 font-display text-2xl text-emerald-300 tabular-nums light:text-emerald-700">
           {{ quickCounts.paid }}
         </p>
       </div>
     </div>
 
     <!-- Filters Bar -->
-    <div class="grid grid-cols-1 gap-3 rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-3 rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 sm:grid-cols-2 lg:grid-cols-4 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <div class="relative">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
           aria-hidden="true"
         />
         <input
@@ -290,14 +290,14 @@ onMounted(() => {
           type="search"
           placeholder="N°, table ou plat..."
           aria-label="Rechercher une commande"
-          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
         />
       </div>
 
       <select
         v-model="statusFilter"
         aria-label="Filtrer par statut"
-        class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
       >
         <option value="ALL">Tous les statuts</option>
         <option v-for="s in [...ORDER_STATUS_SEQUENCE, 'CANCELLED' as const]" :key="s" :value="s">
@@ -308,7 +308,7 @@ onMounted(() => {
       <select
         v-model="tableFilter"
         aria-label="Filtrer par table"
-        class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
       >
         <option value="ALL">Toutes les tables</option>
         <option v-for="tbl in uniqueTables" :key="tbl" :value="tbl">Table {{ tbl }}</option>
@@ -319,11 +319,11 @@ onMounted(() => {
           v-model="dateFilter"
           type="date"
           aria-label="Filtrer par date"
-          class="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
         />
         <button
           type="button"
-          class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-xs font-medium text-[#E8E6E4] hover:border-[#C9A227]/40"
+          class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-medium text-ink-muted hover:border-[#C9A227]/50"
           @click="resetFilters"
         >
           Réinit.
@@ -335,7 +335,7 @@ onMounted(() => {
     <div
       v-if="orderStore.error && orderStore.orders.length === 0"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
     >
       {{ orderStore.error }}
     </div>
@@ -346,10 +346,10 @@ onMounted(() => {
     <!-- Empty -->
     <div
       v-else-if="filteredOrders.length === 0"
-      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-14 text-center"
+      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-14 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <p class="text-base font-semibold text-[#F5E6D3]">Aucune commande correspondante</p>
-      <p class="mt-1 text-xs text-[#E8E6E4]/65">
+      <p class="text-base font-semibold text-ink-main">Aucune commande correspondante</p>
+      <p class="mt-1 text-xs text-ink-muted/70">
         Modifiez vos filtres ou attendez l’arrivée d’une nouvelle commande.
       </p>
     </div>
@@ -357,9 +357,9 @@ onMounted(() => {
     <!-- Desktop Table + Mobile Cards -->
     <template v-else>
       <!-- Desktop Table -->
-      <div class="hidden overflow-hidden rounded-2xl border border-[#C9A227]/20 bg-[#111111] lg:block">
+      <div class="hidden overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card lg:block light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
         <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/10 bg-[#1A1A1A] text-xs text-[#E8C04A] uppercase">
+          <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
             <tr>
               <th class="px-5 py-3.5">N°</th>
               <th class="px-5 py-3.5">Table</th>
@@ -370,30 +370,30 @@ onMounted(() => {
               <th class="px-5 py-3.5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-white/5">
+          <tbody class="divide-y divide-line-subtle">
             <tr
               v-for="order in filteredOrders"
               :key="order.id"
-              class="transition hover:bg-white/[0.03]"
+              class="transition hover:bg-ink-muted/[0.04]"
             >
-              <td class="px-5 py-4 font-bold text-white tabular-nums">#{{ order.id }}</td>
-              <td class="px-5 py-4 font-medium text-[#F5E6D3]">Table {{ order.tableId }}</td>
-              <td class="px-5 py-4 text-xs text-[#E8E6E4]/80">
+              <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">#{{ order.id }}</td>
+              <td class="px-5 py-4 font-medium text-ink-main">Table {{ order.tableId }}</td>
+              <td class="px-5 py-4 text-xs text-ink-muted/85">
                 <span v-for="(item, i) in order.items.slice(0, 2)" :key="item.productId">
                   {{ item.quantity }}× {{ item.productName
                   }}{{ i < Math.min(order.items.length, 2) - 1 ? ', ' : '' }}
                 </span>
-                <span v-if="order.items.length > 2" class="text-[#E8C04A]">
+                <span v-if="order.items.length > 2" class="text-gold-text">
                   +{{ order.items.length - 2 }}
                 </span>
               </td>
-              <td class="px-5 py-4 font-bold text-[#E8C04A] tabular-nums">
+              <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
                 {{ formatPrice(order.total) }}
               </td>
               <td class="px-5 py-4">
                 <OrderStatusBadge :status="order.status" />
               </td>
-              <td class="px-5 py-4 text-xs text-[#E8E6E4]/65 tabular-nums">
+              <td class="px-5 py-4 text-xs text-ink-muted/70 tabular-nums">
                 {{ formatDateTime(order.createdAt) }}
               </td>
               <td class="px-5 py-4">
@@ -408,7 +408,7 @@ onMounted(() => {
                       class="min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition disabled:opacity-40"
                       :class="
                         next === 'CANCELLED'
-                          ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20'
+                          ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100'
                           : next === 'PAID'
                             ? 'bg-emerald-500 text-[#0A0A0A] hover:bg-emerald-400'
                             : 'bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]'
@@ -427,14 +427,14 @@ onMounted(() => {
                       }}
                     </button>
                   </template>
-                  <span v-else class="text-xs text-[#E8E6E4]/45">Clôturée</span>
+                  <span v-else class="text-xs text-ink-muted/50">Clôturée</span>
 
                   <button
                     v-if="canGenerateInvoice(order.status)"
                     type="button"
                     title="Télécharger facture PDF"
                     aria-label="Télécharger facture PDF"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#1A1A1A] text-[#E8C04A] hover:border-[#D4AF37]"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-gold-text hover:border-[#D4AF37]"
                     @click="downloadInvoice(order)"
                   >
                     <FileDown class="h-4 w-4" aria-hidden="true" />
@@ -445,7 +445,7 @@ onMounted(() => {
                     type="button"
                     title="Afficher QR de paiement"
                     aria-label="Afficher QR de paiement"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#1A1A1A] text-[#E8E6E4] hover:border-[#D4AF37] hover:text-[#E8C04A]"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-[#D4AF37] hover:text-gold-text"
                     @click="qrModalOrder = order"
                   >
                     <QrCode class="h-4 w-4" aria-hidden="true" />
@@ -462,21 +462,21 @@ onMounted(() => {
         <article
           v-for="order in filteredOrders"
           :key="order.id"
-          class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-5"
+          class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="font-display text-2xl tracking-wider text-white">
+              <p class="font-display text-2xl tracking-wider text-ink-strong">
                 Commande #{{ order.id }}
               </p>
-              <p class="text-xs text-[#E8E6E4]/70">
+              <p class="text-xs text-ink-muted/75">
                 Table {{ order.tableId }} · {{ formatDateTime(order.createdAt) }}
               </p>
             </div>
             <OrderStatusBadge :status="order.status" compact />
           </div>
 
-          <ul class="mt-3 space-y-1 border-y border-white/10 py-3 text-xs text-[#E8E6E4]/85">
+          <ul class="mt-3 space-y-1 border-y border-line-subtle py-3 text-xs text-ink-muted/85">
             <li v-for="item in order.items" :key="item.productId" class="flex justify-between">
               <span>{{ item.quantity }}× {{ item.productName }}</span>
               <span class="tabular-nums">{{ formatPrice(item.price * item.quantity) }}</span>
@@ -484,8 +484,8 @@ onMounted(() => {
           </ul>
 
           <div class="mt-3 flex items-center justify-between">
-            <span class="text-xs text-[#E8E6E4]/65">Total TTC</span>
-            <span class="text-base font-bold text-[#E8C04A] tabular-nums">
+            <span class="text-xs text-ink-muted/70">Total TTC</span>
+            <span class="text-base font-bold text-gold-text tabular-nums">
               {{ formatPrice(order.total) }}
             </span>
           </div>
@@ -500,7 +500,7 @@ onMounted(() => {
                 class="min-h-[44px] flex-1 rounded-xl px-3 py-2 text-xs font-bold transition"
                 :class="
                   next === 'CANCELLED'
-                    ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200'
+                    ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 light:bg-rose-50 light:text-rose-700'
                     : next === 'PAID'
                       ? 'bg-emerald-500 text-[#0A0A0A]'
                       : 'bg-[#D4AF37] text-[#0A0A0A]'
@@ -519,7 +519,7 @@ onMounted(() => {
               v-if="canGenerateInvoice(order.status)"
               type="button"
               aria-label="Télécharger facture PDF"
-              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-[#E8C04A]"
+              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line-strong bg-surface-elevated px-3 text-gold-text"
               @click="downloadInvoice(order)"
             >
               <FileDown class="h-4 w-4" aria-hidden="true" />
@@ -529,7 +529,7 @@ onMounted(() => {
               v-if="canGenerateInvoice(order.status)"
               type="button"
               aria-label="QR Code"
-              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-[#E8E6E4]"
+              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line-strong bg-surface-elevated px-3 text-ink-muted"
               @click="qrModalOrder = order"
             >
               <QrCode class="h-4 w-4" aria-hidden="true" />

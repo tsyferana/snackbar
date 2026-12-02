@@ -14,7 +14,7 @@ withDefaults(
     <div
       v-for="n in lines"
       :key="n"
-      class="h-4 animate-pulse rounded bg-white/10"
+      class="h-4 animate-pulse rounded bg-ink-muted/15"
       :class="n === lines ? 'w-2/3' : 'w-full'"
     />
   </div>

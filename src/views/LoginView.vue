@@ -47,9 +47,9 @@ async function handleLogin(): Promise<void> {
 </script>
 
 <template>
-  <section class="flex min-h-screen items-center justify-center bg-[#0A0A0A] px-4 pt-24 pb-16">
+  <section class="flex min-h-screen items-center justify-center bg-surface-page px-4 pt-24 pb-16 transition-colors duration-200">
     <div
-      class="w-full max-w-md rounded-2xl border border-[#C9A227]/25 bg-[#111111] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:p-9"
+      class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-surface-card p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] light:shadow-[0_18px_48px_rgba(28,23,18,0.1)] sm:p-9"
     >
       <div class="text-center">
         <div
@@ -57,10 +57,10 @@ async function handleLogin(): Promise<void> {
         >
           <UtensilsCrossed class="h-6 w-6" aria-hidden="true" />
         </div>
-        <h1 class="mt-4 font-display text-4xl tracking-wider text-white">
+        <h1 class="mt-4 font-display text-4xl tracking-wider text-ink-strong">
           ESPACE <span class="text-[#C9A227]">ÉQUIPE</span>
         </h1>
-        <p class="mt-1.5 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1.5 text-sm text-ink-muted/75">
           Connectez-vous pour accéder à la caisse, à la cuisine et à l’administration.
         </p>
       </div>
@@ -68,19 +68,19 @@ async function handleLogin(): Promise<void> {
       <div
         v-if="formError"
         role="alert"
-        class="mt-6 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+        class="mt-6 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
       >
         {{ formError }}
       </div>
 
       <form class="mt-6 space-y-5" novalidate @submit.prevent="handleLogin">
         <div>
-          <label for="login-email" class="block text-xs font-semibold tracking-wide text-[#F5E6D3]">
+          <label for="login-email" class="block text-xs font-semibold tracking-wide text-ink-main">
             Adresse e-mail
           </label>
           <div class="relative mt-2">
             <Mail
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
               aria-hidden="true"
             />
             <input
@@ -90,7 +90,7 @@ async function handleLogin(): Promise<void> {
               autocomplete="email"
               required
               placeholder="agent@goldenfood.mg"
-              class="min-h-[46px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-4 pl-10 text-sm text-white placeholder:text-white/35 focus:border-[#D4AF37] focus:outline-none"
+              class="min-h-[46px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-4 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
             />
           </div>
         </div>
@@ -98,13 +98,13 @@ async function handleLogin(): Promise<void> {
         <div>
           <label
             for="login-password"
-            class="block text-xs font-semibold tracking-wide text-[#F5E6D3]"
+            class="block text-xs font-semibold tracking-wide text-ink-main"
           >
             Mot de passe
           </label>
           <div class="relative mt-2">
             <Lock
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
               aria-hidden="true"
             />
             <input
@@ -114,12 +114,12 @@ async function handleLogin(): Promise<void> {
               autocomplete="current-password"
               required
               placeholder="••••••••"
-              class="min-h-[46px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-11 pl-10 text-sm text-white placeholder:text-white/35 focus:border-[#D4AF37] focus:outline-none"
+              class="min-h-[46px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-11 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
             />
             <button
               type="button"
               :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
-              class="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#E8E6E4]/65 hover:text-[#E8C04A]"
+              class="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted/70 hover:text-gold-text"
               @click="showPassword = !showPassword"
             >
               <EyeOff v-if="showPassword" class="h-4 w-4" aria-hidden="true" />
@@ -137,21 +137,21 @@ async function handleLogin(): Promise<void> {
         </button>
       </form>
 
-      <div class="mt-6 border-t border-white/10 pt-5">
-        <p class="text-center text-xs font-medium text-[#E8E6E4]/60">
+      <div class="mt-6 border-t border-line-subtle pt-5">
+        <p class="text-center text-xs font-medium text-ink-muted/70">
           Accès rapides de démonstration
         </p>
         <div class="mt-3 grid grid-cols-2 gap-2.5">
           <button
             type="button"
-            class="min-h-[40px] rounded-xl border border-[#C9A227]/30 bg-[#1A1A1A] px-3 text-xs font-semibold text-[#E8C04A] transition hover:border-[#E8C04A]"
+            class="min-h-[40px] rounded-xl border border-[#C9A227]/35 bg-surface-elevated px-3 text-xs font-semibold text-gold-text transition hover:border-[#D4AF37]"
             @click="email = 'admin@goldenfood.mg'; password = 'admin123'"
           >
             Remplir Admin
           </button>
           <button
             type="button"
-            class="min-h-[40px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-xs font-semibold text-[#F5E6D3] transition hover:border-[#C9A227]/40"
+            class="min-h-[40px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-main transition hover:border-[#C9A227]/45"
             @click="email = 'agent@goldenfood.mg'; password = 'agent123'"
           >
             Remplir Agent
@@ -161,7 +161,7 @@ async function handleLogin(): Promise<void> {
         <div class="mt-4 text-center">
           <button
             type="button"
-            class="text-xs font-medium text-[#E8C04A] transition hover:underline"
+            class="text-xs font-medium text-gold-text transition hover:underline"
             @click="ui.openTableModal()"
           >
             Vous êtes client ? Choisir une table pour commander

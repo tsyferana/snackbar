@@ -149,10 +149,10 @@ onMounted(() => {
   <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
-          GESTION DES <span class="text-[#C9A227]">AGENTS</span>
+        <h1 class="font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
+          GESTION DES <span class="text-gold-text">AGENTS</span>
         </h1>
-        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+        <p class="mt-1 text-sm text-ink-muted/75">
           Administration des accès caissiers, cuisiniers et administrateurs.
         </p>
       </div>
@@ -160,7 +160,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-[#E8C04A] light:shadow-xs"
           @click="loadAgents"
         >
           <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
@@ -178,10 +178,10 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4">
+    <div class="rounded-2xl border border-[#C9A227]/25 bg-surface-card p-4 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <div class="relative w-full">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/85"
           aria-hidden="true"
         />
         <input
@@ -189,7 +189,7 @@ onMounted(() => {
           type="search"
           placeholder="Rechercher par nom, e-mail ou rôle..."
           aria-label="Rechercher un agent"
-          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-[#D4AF37] focus:outline-none"
         />
       </div>
     </div>
@@ -197,7 +197,7 @@ onMounted(() => {
     <div
       v-if="error"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
     >
       {{ error }}
     </div>
@@ -206,15 +206,15 @@ onMounted(() => {
 
     <div
       v-else-if="filteredAgents.length === 0"
-      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-16 text-center"
+      class="rounded-2xl border border-[#C9A227]/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
     >
-      <Users class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
-      <p class="mt-3 text-base font-semibold text-[#F5E6D3]">Aucun agent trouvé</p>
+      <Users class="mx-auto h-10 w-10 text-[#C9A227]/65" aria-hidden="true" />
+      <p class="mt-3 text-base font-semibold text-ink-main">Aucun agent trouvé</p>
     </div>
 
-    <div v-else class="overflow-hidden rounded-2xl border border-[#C9A227]/20 bg-[#111111]">
+    <div v-else class="overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-surface-card light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
       <table class="w-full text-left text-sm">
-        <thead class="border-b border-white/10 bg-[#1A1A1A] text-xs text-[#E8C04A] uppercase">
+        <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
           <tr>
             <th class="px-5 py-3.5">Nom</th>
             <th class="px-5 py-3.5">E-mail</th>
@@ -222,21 +222,21 @@ onMounted(() => {
             <th class="px-5 py-3.5 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/5">
+        <tbody class="divide-y divide-line-subtle">
           <tr
             v-for="agent in filteredAgents"
             :key="agent.id"
-            class="transition hover:bg-white/[0.03]"
+            class="transition hover:bg-ink-muted/[0.04]"
           >
-            <td class="px-5 py-4 font-semibold text-[#F5E6D3]">{{ agent.name }}</td>
-            <td class="px-5 py-4 text-xs text-[#E8E6E4]/75">{{ agent.email }}</td>
+            <td class="px-5 py-4 font-semibold text-ink-main">{{ agent.name }}</td>
+            <td class="px-5 py-4 text-xs text-ink-muted/75">{{ agent.email }}</td>
             <td class="px-5 py-4">
               <span
                 class="inline-flex rounded-lg border px-2.5 py-0.5 text-xs font-semibold"
                 :class="
                   agent.role === 'ADMIN'
-                    ? 'border-[#C9A227]/40 bg-[#C9A227]/15 text-[#E8C04A]'
-                    : 'border-sky-400/35 bg-sky-400/15 text-sky-200'
+                    ? 'border-[#C9A227]/40 bg-[#C9A227]/15 text-gold-text'
+                    : 'border-sky-400/35 bg-sky-400/15 text-sky-200 light:border-sky-600/35 light:bg-sky-500/12 light:text-sky-800'
                 "
               >
                 {{ agent.role }}
@@ -247,7 +247,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Modifier l'agent"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#1A1A1A] text-[#E8E6E4] hover:border-[#D4AF37] hover:text-[#E8C04A]"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-[#D4AF37] hover:text-gold-text"
                   @click="openEdit(agent)"
                 >
                   <Edit3 class="h-4 w-4" aria-hidden="true" />
@@ -255,7 +255,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Supprimer l'agent"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25"
+                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100"
                   @click="deleteTarget = agent"
                 >
                   <Trash2 class="h-4 w-4" aria-hidden="true" />
@@ -271,22 +271,22 @@ onMounted(() => {
     <Teleport to="body">
       <div
         v-if="modalOpen"
-        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm light:bg-[#1C1712]/45"
         role="dialog"
         aria-modal="true"
         @click.self="!saving && (modalOpen = false)"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-md rounded-2xl border border-[#C9A227]/35 bg-surface-card p-6 text-ink-main shadow-2xl"
         >
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <h2 class="font-display text-2xl text-white">
+          <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+            <h2 class="font-display text-2xl text-ink-strong">
               {{ editingAgent ? 'MODIFIER LE COMPTE' : 'NOUVEL AGENT' }}
             </h2>
             <button
               type="button"
               aria-label="Fermer"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/70 hover:bg-white/10"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
               @click="modalOpen = false"
             >
               <X class="h-4 w-4" />
@@ -296,14 +296,14 @@ onMounted(() => {
           <div
             v-if="formError"
             role="alert"
-            class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200"
+            class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 light:bg-rose-50 light:text-rose-800"
           >
             {{ formError }}
           </div>
 
           <form class="mt-4 space-y-4" @submit.prevent="saveAgent">
             <div>
-              <label for="agent-name" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="agent-name" class="block text-xs font-semibold text-ink-main">
                 Nom complet
               </label>
               <input
@@ -311,12 +311,12 @@ onMounted(() => {
                 v-model="form.name"
                 type="text"
                 required
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="agent-email" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="agent-email" class="block text-xs font-semibold text-ink-main">
                 Adresse e-mail
               </label>
               <input
@@ -324,12 +324,12 @@ onMounted(() => {
                 v-model="form.email"
                 type="email"
                 required
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="agent-password" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="agent-password" class="block text-xs font-semibold text-ink-main">
                 {{
                   editingAgent
                     ? 'Nouveau mot de passe (optionnel)'
@@ -341,18 +341,18 @@ onMounted(() => {
                 v-model="form.password"
                 type="password"
                 :required="!editingAgent"
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="agent-role" class="block text-xs font-semibold text-[#F5E6D3]">
+              <label for="agent-role" class="block text-xs font-semibold text-ink-main">
                 Rôle
               </label>
               <select
                 id="agent-role"
                 v-model="form.role"
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-[#D4AF37] focus:outline-none"
               >
                 <option value="AGENT">AGENT</option>
                 <option value="ADMIN">ADMIN</option>
@@ -363,7 +363,7 @@ onMounted(() => {
               <button
                 type="button"
                 :disabled="saving"
-                class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 text-xs font-medium text-[#E8E6E4]"
+                class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
                 @click="modalOpen = false"
               >
                 Annuler

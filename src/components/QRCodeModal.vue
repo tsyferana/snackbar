@@ -93,31 +93,31 @@ onUnmounted(() => {
         @click.self="emit('close')"
       >
         <div
-          class="w-full max-w-sm rounded-2xl border border-[#C9A227]/30 bg-[#111111] p-6 text-center text-[#F5E6D3] shadow-2xl"
+          class="w-full max-w-sm rounded-2xl border border-[#C9A227]/30 bg-surface-card p-6 text-center text-ink-main shadow-2xl"
         >
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-[#E8C04A]">
+            <div class="flex items-center gap-2 text-gold-text">
               <QrCode class="h-5 w-5" aria-hidden="true" />
-              <h2 id="qr-modal-title" class="text-base font-semibold text-white">
+              <h2 id="qr-modal-title" class="text-base font-semibold text-ink-strong">
                 {{ title }}
               </h2>
             </div>
             <button
               type="button"
               aria-label="Fermer le QR code"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-[#E8E6E4]/65 hover:bg-white/10 hover:text-white"
+              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/70 hover:bg-surface-elevated hover:text-ink-strong"
               @click="emit('close')"
             >
               <X class="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <p v-if="subtitle" class="mt-2 text-xs text-[#E8E6E4]/70">
+          <p v-if="subtitle" class="mt-2 text-xs text-ink-muted/75">
             {{ subtitle }}
           </p>
 
           <div
-            class="mx-auto mt-5 flex h-60 w-60 items-center justify-center rounded-2xl border border-[#C9A227]/25 bg-white p-3"
+            class="mx-auto mt-5 flex h-60 w-60 items-center justify-center rounded-2xl border border-[#C9A227]/30 bg-white p-3"
           >
             <p v-if="qrError" class="text-xs text-rose-600">{{ qrError }}</p>
             <img
@@ -139,7 +139,7 @@ onUnmounted(() => {
             </button>
             <button
               type="button"
-              class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-4 py-2 text-xs font-medium text-[#E8E6E4] hover:bg-white/10"
+              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink-strong"
               @click="emit('close')"
             >
               Fermer

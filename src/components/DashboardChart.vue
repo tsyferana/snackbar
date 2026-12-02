@@ -16,6 +16,7 @@ import {
   type ChartOptions,
 } from 'chart.js';
 import { Bar, Doughnut, Line } from 'vue-chartjs';
+import { useUiStore } from '@/stores/ui.store';
 
 ChartJS.register(
   Title,
@@ -44,6 +45,9 @@ const props = withDefaults(
   },
 );
 
+const ui = useUiStore();
+const isLight = computed(() => ui.theme === 'light');
+
 const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
   if (props.type === 'doughnut') {
     return {
@@ -53,7 +57,7 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
           label: props.datasetLabel,
           data: props.values,
           backgroundColor: props.colors,
-          borderColor: '#111111',
+          borderColor: isLight.value ? '#FFFFFF' : '#111111',
           borderWidth: 2,
         },
       ],
@@ -67,10 +71,10 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
         {
           label: props.datasetLabel,
           data: props.values,
-          borderColor: '#D4AF37',
-          backgroundColor: 'rgba(212, 175, 55, 0.16)',
-          pointBackgroundColor: '#E8C04A',
-          pointBorderColor: '#0A0A0A',
+          borderColor: isLight.value ? '#B38818' : '#D4AF37',
+          backgroundColor: isLight.value ? 'rgba(201, 162, 39, 0.18)' : 'rgba(212, 175, 55, 0.16)',
+          pointBackgroundColor: isLight.value ? '#9A7210' : '#E8C04A',
+          pointBorderColor: isLight.value ? '#FFFFFF' : '#0A0A0A',
           pointRadius: 4,
           fill: true,
           tension: 0.35,
@@ -85,8 +89,8 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
       {
         label: props.datasetLabel,
         data: props.values,
-        backgroundColor: 'rgba(212, 175, 55, 0.78)',
-        borderColor: '#E8C04A',
+        backgroundColor: isLight.value ? 'rgba(180, 134, 20, 0.85)' : 'rgba(212, 175, 55, 0.78)',
+        borderColor: isLight.value ? '#9A7210' : '#E8C04A',
         borderWidth: 1,
         borderRadius: 8,
       },
@@ -95,6 +99,9 @@ const chartData = computed<ChartData<'bar' | 'line' | 'doughnut'>>(() => {
 });
 
 const baseOptions = computed<ChartOptions<'bar' | 'line' | 'doughnut'>>(() => {
+  const tickColor = isLight.value ? '#4A4239' : '#E8E6E4';
+  const gridColor = isLight.value ? 'rgba(28, 23, 18, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+
   if (props.type === 'doughnut') {
     return {
       responsive: true,
@@ -103,7 +110,7 @@ const baseOptions = computed<ChartOptions<'bar' | 'line' | 'doughnut'>>(() => {
         legend: {
           position: 'bottom',
           labels: {
-            color: '#E8E6E4',
+            color: tickColor,
             padding: 14,
             font: { family: '"DM Sans", sans-serif', size: 12 },
           },
@@ -122,13 +129,13 @@ const baseOptions = computed<ChartOptions<'bar' | 'line' | 'doughnut'>>(() => {
     },
     scales: {
       x: {
-        ticks: { color: '#E8E6E4', font: { size: 11 } },
-        grid: { color: 'rgba(255,255,255,0.06)' },
+        ticks: { color: tickColor, font: { size: 11 } },
+        grid: { color: gridColor },
       },
       y: {
         beginAtZero: true,
-        ticks: { color: '#E8E6E4', font: { size: 11 } },
-        grid: { color: 'rgba(255,255,255,0.06)' },
+        ticks: { color: tickColor, font: { size: 11 } },
+        grid: { color: gridColor },
       },
     },
   };
