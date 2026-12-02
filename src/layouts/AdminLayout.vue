@@ -46,7 +46,7 @@ onMounted(() => {
 
     <div class="w-full py-6 pr-4 pl-20 sm:py-8 sm:pr-8 sm:pl-24 lg:pr-10 lg:pl-28">
       <!-- Subtle context header -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-primary/20 pb-4">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 pb-4 shadow-row-divider">
         <div class="flex items-center gap-3">
           <BrandLogo :src="logoSrc" :alt="activeConfig.name" size="sm" />
           <div>

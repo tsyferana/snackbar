@@ -5,7 +5,6 @@ import {
   Image as ImageIcon,
   Plus,
   RefreshCw,
-  Search,
   Trash2,
   Upload,
   UtensilsCrossed,
@@ -13,6 +12,10 @@ import {
 } from 'lucide-vue-next';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import SkeletonCard from '@/components/SkeletonCard.vue';
+import BaseInput from '@/components/ui/BaseInput.vue';
+import BaseSelect from '@/components/ui/BaseSelect.vue';
+import BaseTextarea from '@/components/ui/BaseTextarea.vue';
+import SearchField from '@/components/ui/SearchField.vue';
 import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useProductStore } from '@/stores/product.store';
@@ -48,6 +51,15 @@ const form = reactive<ProductPayload>({
   image: '',
   imageFile: null,
 });
+
+const categoryFilterOptions = computed(() => [
+  { label: 'Toutes les catégories', value: 'Tous' },
+  ...productStore.adminCategories.map((cat) => ({ label: cat, value: cat })),
+]);
+
+const adminCategoryOptions = computed(() =>
+  productStore.adminCategories.map((cat) => ({ label: cat, value: cat })),
+);
 
 const filteredList = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
@@ -230,7 +242,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light light:shadow-xs"
+          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="productStore.fetchProducts(false)"
         >
           <RefreshCw
@@ -243,7 +255,7 @@ onMounted(() => {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+          class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold"
           @click="openCreateModal"
         >
           <Plus class="h-4 w-4" aria-hidden="true" />
@@ -253,37 +265,27 @@ onMounted(() => {
     </div>
 
     <!-- Search & Category Filter -->
-    <div class="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:flex-row light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
-      <div class="relative flex-1">
-        <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-          aria-hidden="true"
-        />
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Rechercher un produit..."
-          aria-label="Rechercher un produit"
-          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-        />
-      </div>
+    <div class="surface-raised flex flex-col gap-3 rounded-2xl bg-surface-card p-4 sm:flex-row sm:items-center">
+      <SearchField
+        v-model="searchQuery"
+        placeholder="Rechercher un produit..."
+        aria-label="Rechercher un produit"
+        class="flex-1"
+      />
 
-      <select
-        v-model="categoryFilter"
+      <BaseSelect
+        :model-value="categoryFilter"
         aria-label="Filtrer par catégorie"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-      >
-        <option value="Tous">Toutes les catégories</option>
-        <option v-for="cat in productStore.adminCategories" :key="cat" :value="cat">
-          {{ cat }}
-        </option>
-      </select>
+        :options="categoryFilterOptions"
+        class="sm:w-60"
+        @update:model-value="categoryFilter = String($event)"
+      />
     </div>
 
     <div
       v-if="productStore.error && productStore.products.length === 0"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
+      class="surface-inset rounded-2xl bg-rose-500/10 p-6 text-center text-sm text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
     >
       {{ productStore.error }}
     </div>
@@ -292,13 +294,13 @@ onMounted(() => {
 
     <div
       v-else-if="filteredList.length === 0"
-      class="rounded-2xl border border-primary/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="surface-raised rounded-2xl bg-surface-card py-16 text-center"
     >
       <UtensilsCrossed class="mx-auto h-10 w-10 text-primary/65" aria-hidden="true" />
       <p class="mt-3 text-base font-semibold text-ink-main">Aucun produit trouvé</p>
       <button
         type="button"
-        class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-5 text-xs font-bold text-on-primary"
+        class="btn-3d mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-xs font-bold"
         @click="openCreateModal"
       >
         <Plus class="h-4 w-4" aria-hidden="true" />
@@ -307,13 +309,13 @@ onMounted(() => {
     </div>
 
     <template v-else>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <article
           v-for="product in paginatedProducts"
           :key="product.id"
-          class="flex flex-col overflow-hidden rounded-2xl border border-primary/25 bg-surface-card light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+          class="surface-floating card-3d-hover flex flex-col rounded-2xl bg-surface-card"
         >
-          <div class="relative aspect-[4/3] bg-surface-elevated">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-surface-elevated">
             <img
               v-if="product.image"
               :src="product.image"
@@ -324,6 +326,10 @@ onMounted(() => {
             <div v-else class="flex h-full w-full items-center justify-center text-primary/45">
               <ImageIcon class="h-10 w-10" aria-hidden="true" />
             </div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-card via-surface-card/45 to-transparent"
+            />
           </div>
 
           <div class="flex flex-1 flex-col justify-between p-5">
@@ -353,14 +359,16 @@ onMounted(() => {
               </p>
             </div>
 
-            <div class="mt-4 flex items-center justify-between gap-2 border-t border-line-subtle pt-4">
+            <div
+              class="mt-4 flex items-center justify-between gap-2 pt-4 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.06)]"
+            >
               <button
                 type="button"
-                class="min-h-[38px] rounded-lg border px-3 text-xs font-semibold transition"
+                class="pill-3d min-h-[38px] rounded-lg px-3 text-xs font-semibold transition"
                 :class="
                   product.available
-                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 light:border-emerald-600/35 light:bg-emerald-500/12 light:text-emerald-800'
-                    : 'border-line-strong bg-surface-elevated text-ink-muted/70 hover:text-ink-strong'
+                    ? 'bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 light:bg-emerald-500/12 light:text-emerald-800'
+                    : 'surface-inset text-ink-muted/70 hover:text-ink-strong'
                 "
                 @click="toggleAvailability(product)"
               >
@@ -371,7 +379,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Modifier le produit"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-primary-vivid hover:text-gold-text"
+                  class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted hover:text-gold-text"
                   @click="openEditModal(product)"
                 >
                   <Edit3 class="h-4 w-4" aria-hidden="true" />
@@ -379,7 +387,7 @@ onMounted(() => {
                 <button
                   type="button"
                   aria-label="Supprimer le produit"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100"
+                  class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/10 text-rose-300 hover:bg-rose-500/25 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100"
                   @click="deleteTarget = product"
                 >
                   <Trash2 class="h-4 w-4" aria-hidden="true" />
@@ -398,7 +406,7 @@ onMounted(() => {
         <button
           type="button"
           :disabled="currentPage <= 1"
-          class="min-h-[40px] rounded-xl border border-line-strong bg-surface-card px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
+          class="btn-3d-secondary min-h-[40px] rounded-xl px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
           @click="currentPage -= 1"
         >
           Précédent
@@ -409,7 +417,7 @@ onMounted(() => {
         <button
           type="button"
           :disabled="currentPage >= totalPages"
-          class="min-h-[40px] rounded-xl border border-line-strong bg-surface-card px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
+          class="btn-3d-secondary min-h-[40px] rounded-xl px-4 text-xs font-semibold text-ink-main disabled:opacity-40"
           @click="currentPage += 1"
         >
           Suivant
@@ -427,16 +435,16 @@ onMounted(() => {
         @click.self="!saving && (formOpen = false)"
       >
         <div
-          class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-primary/35 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="surface-floating max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface-card p-6 text-ink-main"
         >
-          <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+          <div class="flex items-center justify-between pb-3 shadow-row-divider">
             <h2 class="font-display text-2xl text-ink-strong">
               {{ editingProduct ? 'MODIFIER LE PRODUIT' : 'NOUVEAU PRODUIT' }}
             </h2>
             <button
               type="button"
               aria-label="Fermer"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
+              class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:text-ink-strong"
               @click="formOpen = false"
             >
               <X class="h-4 w-4" />
@@ -446,91 +454,70 @@ onMounted(() => {
           <div
             v-if="formError"
             role="alert"
-            class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 light:bg-rose-50 light:text-rose-800"
+            class="surface-inset mt-4 rounded-xl bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
           >
             {{ formError }}
           </div>
 
           <form class="mt-4 space-y-4" @submit.prevent="saveProduct">
-            <div>
-              <label for="prod-name" class="block text-xs font-semibold text-ink-main">
-                Nom du produit
-              </label>
-              <input
-                id="prod-name"
-                v-model="form.name"
-                type="text"
-                required
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-              />
-            </div>
+            <BaseInput
+              id="prod-name"
+              v-model="form.name"
+              label="Nom du produit"
+              required
+            />
 
-            <div>
-              <label for="prod-desc" class="block text-xs font-semibold text-ink-main">
-                Description
-              </label>
-              <textarea
-                id="prod-desc"
-                v-model="form.description"
-                rows="2"
-                class="mt-1.5 w-full rounded-xl border border-line-strong bg-surface-elevated p-3 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-              />
-            </div>
+            <BaseTextarea
+              id="prod-desc"
+              :model-value="form.description ?? ''"
+              label="Description"
+              :rows="2"
+              @update:model-value="form.description = $event"
+            />
 
             <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="prod-price" class="block text-xs font-semibold text-ink-main">
-                  Prix ({{ currency }})
-                </label>
-                <input
-                  id="prod-price"
-                  v-model.number="form.price"
-                  type="number"
-                  min="1"
-                  required
-                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong tabular-nums focus:border-primary-vivid focus:outline-none"
-                />
-              </div>
+              <BaseInput
+                id="prod-price"
+                :model-value="form.price"
+                :label="`Prix (${currency})`"
+                type="number"
+                min="1"
+                required
+                tabular
+                @update:model-value="form.price = Number($event)"
+              />
 
-              <div>
-                <label for="prod-stock" class="block text-xs font-semibold text-ink-main">
-                  Stock
-                </label>
-                <input
-                  id="prod-stock"
-                  v-model.number="form.stock"
-                  type="number"
-                  min="0"
-                  required
-                  class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong tabular-nums focus:border-primary-vivid focus:outline-none"
-                />
-              </div>
+              <BaseInput
+                id="prod-stock"
+                :model-value="form.stock"
+                label="Stock"
+                type="number"
+                min="0"
+                required
+                tabular
+                @update:model-value="form.stock = Number($event)"
+              />
             </div>
 
             <div>
-              <label for="prod-cat" class="block text-xs font-semibold text-ink-main">
-                Catégorie
-              </label>
-              <select
+              <BaseSelect
                 id="prod-cat"
-                v-model="form.category"
-                class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-              >
-                <option v-for="cat in productStore.adminCategories" :key="cat" :value="cat">
-                  {{ cat }}
-                </option>
-              </select>
+                :model-value="form.category"
+                label="Catégorie"
+                :options="adminCategoryOptions"
+                @update:model-value="form.category = String($event)"
+              />
 
-              <div class="mt-2 flex gap-2">
-                <input
+              <div class="mt-2.5 flex items-center gap-2">
+                <BaseInput
                   v-model="newCategoryInput"
-                  type="text"
+                  aria-label="Nouvelle catégorie"
                   placeholder="Nouvelle catégorie..."
-                  class="min-h-[38px] flex-1 rounded-xl border border-line-subtle bg-surface-elevated px-3 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
+                  class="flex-1"
                 />
                 <button
                   type="button"
-                  class="min-h-[38px] rounded-xl border border-primary/35 bg-surface-elevated px-3 text-xs font-semibold text-gold-text"
+                  class="btn-3d-secondary min-h-[46px] shrink-0 rounded-2xl px-4 text-xs font-semibold text-gold-text"
                   @click="handleAddCategory"
                 >
                   Ajouter
@@ -539,10 +526,10 @@ onMounted(() => {
             </div>
 
             <!-- Image Upload OR URL -->
-            <div class="space-y-2 rounded-xl border border-line-subtle bg-surface-elevated/70 p-3.5">
+            <div class="surface-raised space-y-2.5 rounded-2xl bg-surface-elevated/70 p-3.5">
               <p class="text-xs font-semibold text-ink-main">Image (upload ou URL)</p>
               <label
-                class="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-primary/45 bg-surface-card px-4 py-2 text-xs font-medium text-gold-text hover:border-primary-light"
+                class="surface-inset flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-2 text-xs font-medium text-gold-text transition hover:text-primary-light"
               >
                 <Upload class="h-4 w-4" aria-hidden="true" />
                 <span>{{ form.imageFile ? form.imageFile.name : 'Téléverser une image' }}</span>
@@ -554,16 +541,16 @@ onMounted(() => {
                 />
               </label>
 
-              <input
-                v-model="form.image"
-                type="text"
+              <BaseInput
+                :model-value="form.image ?? ''"
+                aria-label="URL d'image du produit"
                 placeholder="Ou coller une URL d'image (https://... ou /uploads/...)"
-                class="min-h-[42px] w-full rounded-xl border border-line-strong bg-surface-card px-3 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
+                @update:model-value="form.image = $event"
               />
 
               <div
                 v-if="filePreviewUrl || form.image"
-                class="mt-2 h-28 w-full overflow-hidden rounded-xl bg-surface-page"
+                class="surface-inset mt-2 h-28 w-full overflow-hidden rounded-xl bg-surface-page"
               >
                 <img
                   :src="filePreviewUrl || form.image"
@@ -586,7 +573,7 @@ onMounted(() => {
               <button
                 type="button"
                 :disabled="saving"
-                class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
+                class="btn-3d-secondary min-h-[44px] rounded-xl px-4 text-xs font-medium text-ink-muted"
                 @click="formOpen = false"
               >
                 Annuler
@@ -594,7 +581,7 @@ onMounted(() => {
               <button
                 type="submit"
                 :disabled="saving"
-                class="min-h-[44px] rounded-xl bg-primary-vivid px-5 text-xs font-bold text-on-primary hover:bg-primary-light disabled:opacity-50"
+                class="btn-3d min-h-[44px] rounded-xl px-5 text-xs font-bold disabled:opacity-50"
               >
                 {{ saving ? 'Enregistrement...' : editingProduct ? 'Enregistrer' : 'Créer' }}
               </button>

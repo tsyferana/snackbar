@@ -114,7 +114,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light hover:text-gold-text light:shadow-xs"
+          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="loadAll"
         >
           <RefreshCw
@@ -127,7 +127,7 @@ onMounted(() => {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+          class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold"
           @click="handleExportPdf"
         >
           <FileDown class="h-4 w-4" aria-hidden="true" />
@@ -140,7 +140,7 @@ onMounted(() => {
     <div
       v-if="orderStore.statsError"
       role="alert"
-      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rose-500/45 bg-rose-500/10 p-5 text-rose-200 light:bg-rose-50 light:text-rose-800"
+      class="surface-inset flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-rose-500/10 p-5 text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
     >
       <div class="flex items-center gap-3">
         <AlertTriangle class="h-5 w-5 shrink-0 text-rose-400 light:text-rose-600" aria-hidden="true" />
@@ -151,7 +151,7 @@ onMounted(() => {
       </div>
       <button
         type="button"
-        class="min-h-[40px] rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-500"
+        class="shadow-raised min-h-[40px] rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-500"
         @click="loadAll"
       >
         Réessayer
@@ -164,15 +164,17 @@ onMounted(() => {
     <!-- Real KPI Cards -->
     <div
       v-else-if="orderStore.stats"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
     >
       <div
         v-reveal="{ variant: 'fade-up', delay: 0 }"
-        class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+        class="surface-floating rounded-2xl bg-surface-card p-5"
       >
-        <div class="flex items-center justify-between text-xs text-ink-muted/75">
+        <div class="flex items-center justify-between gap-3 text-xs text-ink-muted/75">
           <span>Chiffre d’affaires</span>
-          <TrendingUp class="h-4 w-4 text-primary-vivid" aria-hidden="true" />
+          <span class="medallion-inset flex h-9 w-9 items-center justify-center rounded-xl text-primary-vivid">
+            <TrendingUp class="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
         <p class="mt-3 font-display text-3xl tracking-wide text-gold-text">
           <AnimatedCounter :value="revenueValue ?? 0" currency immediate />
@@ -184,11 +186,13 @@ onMounted(() => {
 
       <div
         v-reveal="{ variant: 'fade-up', delay: 60 }"
-        class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+        class="surface-floating rounded-2xl bg-surface-card p-5"
       >
-        <div class="flex items-center justify-between text-xs text-ink-muted/75">
+        <div class="flex items-center justify-between gap-3 text-xs text-ink-muted/75">
           <span>Total commandes</span>
-          <ClipboardList class="h-4 w-4 text-primary-vivid" aria-hidden="true" />
+          <span class="medallion-inset flex h-9 w-9 items-center justify-center rounded-xl text-primary-vivid">
+            <ClipboardList class="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
         <p class="mt-3 font-display text-3xl tracking-wide text-ink-strong">
           <AnimatedCounter :value="ordersCountValue ?? 0" immediate />
@@ -200,11 +204,13 @@ onMounted(() => {
 
       <div
         v-reveal="{ variant: 'fade-up', delay: 120 }"
-        class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+        class="surface-floating rounded-2xl bg-surface-card p-5"
       >
-        <div class="flex items-center justify-between text-xs text-ink-muted/75">
+        <div class="flex items-center justify-between gap-3 text-xs text-ink-muted/75">
           <span>Commandes en cours</span>
-          <Flame class="h-4 w-4 text-[#D98C4A]" aria-hidden="true" />
+          <span class="medallion-inset flex h-9 w-9 items-center justify-center rounded-xl text-[#D98C4A]">
+            <Flame class="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
         <p class="mt-3 font-display text-3xl tracking-wide text-[#F5C596] light:text-[#A35416]">
           <AnimatedCounter :value="activeOrdersValue ?? 0" immediate />
@@ -216,11 +222,13 @@ onMounted(() => {
 
       <div
         v-reveal="{ variant: 'fade-up', delay: 180 }"
-        class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+        class="surface-floating rounded-2xl bg-surface-card p-5"
       >
-        <div class="flex items-center justify-between text-xs text-ink-muted/75">
+        <div class="flex items-center justify-between gap-3 text-xs text-ink-muted/75">
           <span>Alertes stock</span>
-          <AlertTriangle class="h-4 w-4 text-amber-400 light:text-amber-600" aria-hidden="true" />
+          <span class="medallion-inset flex h-9 w-9 items-center justify-center rounded-xl text-amber-400 light:text-amber-600">
+            <AlertTriangle class="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
         <p class="mt-3 font-display text-3xl tracking-wide text-amber-300 light:text-amber-700">
           <AnimatedCounter
@@ -236,10 +244,10 @@ onMounted(() => {
     </div>
 
     <!-- Quick Access Strip -->
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
       <button
         type="button"
-        class="flex min-h-[54px] items-center gap-3 rounded-xl border border-primary/25 bg-surface-card px-4 py-3 text-left text-xs font-semibold text-ink-main transition hover:border-primary-vivid hover:text-gold-text light:shadow-xs"
+        class="btn-3d-secondary flex min-h-[54px] items-center gap-3 rounded-xl px-4 py-3 text-left text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="router.push('/admin/orders')"
       >
         <ClipboardList class="h-5 w-5 shrink-0 text-primary-vivid" aria-hidden="true" />
@@ -248,7 +256,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="flex min-h-[54px] items-center gap-3 rounded-xl border border-primary/25 bg-surface-card px-4 py-3 text-left text-xs font-semibold text-ink-main transition hover:border-primary-vivid hover:text-gold-text light:shadow-xs"
+        class="btn-3d-secondary flex min-h-[54px] items-center gap-3 rounded-xl px-4 py-3 text-left text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="router.push('/admin/kitchen')"
       >
         <Flame class="h-5 w-5 shrink-0 text-[#D98C4A]" aria-hidden="true" />
@@ -257,7 +265,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="flex min-h-[54px] items-center gap-3 rounded-xl border border-primary/25 bg-surface-card px-4 py-3 text-left text-xs font-semibold text-ink-main transition hover:border-primary-vivid hover:text-gold-text light:shadow-xs"
+        class="btn-3d-secondary flex min-h-[54px] items-center gap-3 rounded-xl px-4 py-3 text-left text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="router.push('/admin/products')"
       >
         <UtensilsCrossed class="h-5 w-5 shrink-0 text-primary-vivid" aria-hidden="true" />
@@ -267,7 +275,7 @@ onMounted(() => {
       <button
         v-if="auth.isAdmin"
         type="button"
-        class="flex min-h-[54px] items-center gap-3 rounded-xl border border-primary/25 bg-surface-card px-4 py-3 text-left text-xs font-semibold text-ink-main transition hover:border-primary-vivid hover:text-gold-text light:shadow-xs"
+        class="btn-3d-secondary flex min-h-[54px] items-center gap-3 rounded-xl px-4 py-3 text-left text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="router.push('/admin/tables')"
       >
         <Armchair class="h-5 w-5 shrink-0 text-primary-vivid" aria-hidden="true" />
@@ -277,7 +285,7 @@ onMounted(() => {
 
     <!-- Charts Section (Chart.js) -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 lg:col-span-2 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+      <div class="surface-floating rounded-2xl bg-surface-card p-5 lg:col-span-2">
         <h2 class="text-sm font-semibold text-ink-main">Évolution des ventes par jour ({{ currency }})</h2>
         <div class="mt-4">
           <DashboardChart
@@ -293,7 +301,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+      <div class="surface-floating rounded-2xl bg-surface-card p-5">
         <h2 class="text-sm font-semibold text-ink-main">Répartition par statut</h2>
         <div class="mt-4">
           <DashboardChart
@@ -312,7 +320,7 @@ onMounted(() => {
 
     <!-- Top Products + Low Stock + Recent Orders -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+      <div class="surface-floating rounded-2xl bg-surface-card p-5">
         <h2 class="text-sm font-semibold text-ink-main">Top produits vendus (quantités)</h2>
         <div class="mt-4">
           <DashboardChart
@@ -328,7 +336,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 lg:col-span-2 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+      <div class="surface-floating rounded-2xl bg-surface-card p-5 lg:col-span-2">
         <div class="mb-4 flex items-center justify-between">
           <h2 class="text-sm font-semibold text-ink-main">Commandes récentes</h2>
           <button
@@ -349,11 +357,11 @@ onMounted(() => {
           Aucune commande récente à afficher.
         </div>
 
-        <div v-else class="divide-y divide-line-subtle">
+        <div v-else>
           <div
             v-for="order in recentOrders"
             :key="order.id"
-            class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
+            class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm shadow-row-divider"
           >
             <div>
               <p class="font-semibold text-ink-main">
@@ -375,7 +383,7 @@ onMounted(() => {
     <!-- Stock Alert List -->
     <div
       v-if="productStore.outOfStockProducts.length > 0 || productStore.lowStockProducts.length > 0"
-      class="rounded-2xl border border-amber-500/35 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="surface-floating rounded-2xl bg-surface-card p-5"
     >
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-semibold text-amber-200 light:text-amber-800">
@@ -393,7 +401,7 @@ onMounted(() => {
         <div
           v-for="p in [...productStore.outOfStockProducts, ...productStore.lowStockProducts].slice(0, 6)"
           :key="p.id"
-          class="flex items-center justify-between rounded-xl border border-line-subtle bg-surface-elevated px-4 py-3 text-xs"
+          class="surface-inset flex items-center justify-between rounded-xl bg-surface-elevated px-4 py-3 text-xs"
         >
           <span class="truncate font-medium text-ink-main">{{ p.name }}</span>
           <span

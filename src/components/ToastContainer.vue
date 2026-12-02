@@ -20,13 +20,13 @@ function iconFor(type: string) {
 function classesFor(type: string): string {
   switch (type) {
     case 'success':
-      return 'border-emerald-500/40 bg-surface-card/95 text-emerald-100 light:bg-emerald-50/95 light:text-emerald-950';
+      return 'surface-floating bg-surface-card/95 text-emerald-100 shadow-[var(--shadow-floating),0_0_24px_rgb(16_185_129/0.2)] light:bg-emerald-50/95 light:text-emerald-950';
     case 'error':
-      return 'border-rose-500/50 bg-surface-card/95 text-rose-100 light:bg-rose-50/95 light:text-rose-950';
+      return 'surface-floating bg-surface-card/95 text-rose-100 shadow-[var(--shadow-floating),0_0_24px_rgb(244_63_94/0.24)] light:bg-rose-50/95 light:text-rose-950';
     case 'warning':
-      return 'border-amber-500/45 bg-surface-card/95 text-amber-100 light:bg-amber-50/95 light:text-amber-950';
+      return 'surface-floating bg-surface-card/95 text-amber-100 shadow-[var(--shadow-floating),0_0_24px_rgb(245_158_11/0.2)] light:bg-amber-50/95 light:text-amber-950';
     default:
-      return 'border-primary/40 bg-surface-card/95 text-ink-main';
+      return 'surface-floating bg-surface-card/95 text-ink-main';
   }
 }
 
@@ -46,7 +46,7 @@ function iconColorFor(type: string): string {
 
 <template>
   <div
-    class="pointer-events-none fixed right-4 bottom-4 z-[70] flex w-full max-w-sm flex-col gap-2.5 px-2 sm:right-6 sm:bottom-6 sm:px-0"
+    class="pointer-events-none fixed right-4 bottom-4 z-[70] flex w-full max-w-sm flex-col gap-3 px-2 sm:right-6 sm:bottom-6 sm:px-0"
     aria-live="polite"
     aria-atomic="true"
   >
@@ -62,7 +62,7 @@ function iconColorFor(type: string): string {
         v-for="toast in ui.toasts"
         :key="toast.id"
         role="status"
-        class="pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-2xl backdrop-blur-md"
+        class="pointer-events-auto flex items-start gap-3 rounded-2xl p-4 backdrop-blur-md"
         :class="classesFor(toast.type)"
       >
         <component
@@ -78,7 +78,7 @@ function iconColorFor(type: string): string {
         </div>
         <button
           type="button"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-65 transition hover:bg-black/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-primary-vivid dark:hover:bg-white/10"
+          class="btn-3d-secondary flex h-7 w-7 shrink-0 items-center justify-center rounded-lg opacity-80 transition hover:opacity-100"
           aria-label="Fermer la notification"
           @click="ui.dismissToast(toast.id)"
         >

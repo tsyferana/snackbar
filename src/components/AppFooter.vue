@@ -31,7 +31,9 @@ const vatPercentage = computed(() => Math.round((activeConfig.value.vatRate ?? 0
 </script>
 
 <template>
-  <footer class="border-t border-primary/20 bg-surface-section text-ink-muted transition-colors duration-300">
+  <footer
+    class="bg-surface-section text-ink-muted shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.05),0_-10px_28px_rgb(var(--shadow-dark)/0.25)] transition-colors duration-300"
+  >
     <div class="w-full px-4 py-12 sm:px-8 lg:px-12">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
         <div>
@@ -66,28 +68,28 @@ const vatPercentage = computed(() => Math.round((activeConfig.value.vatRate ?? 0
           <h3 class="font-display text-lg tracking-wider text-gold-text">Navigation</h3>
           <ul class="mt-3 space-y-2 text-sm">
             <li>
-              <RouterLink to="/" class="text-ink-muted/80 transition hover:text-gold-text">
+              <RouterLink to="/" class="rounded text-ink-muted/80 transition hover:text-gold-text">
                 Accueil
               </RouterLink>
             </li>
             <li>
               <button
                 type="button"
-                class="text-ink-muted/80 transition hover:text-gold-text"
+                class="rounded text-ink-muted/80 transition hover:text-gold-text"
                 @click="ui.openTableModal()"
               >
                 Sélectionner une table
               </button>
             </li>
             <li v-if="auth.isClient">
-              <RouterLink to="/menu" class="text-ink-muted/80 transition hover:text-gold-text">
+              <RouterLink to="/menu" class="rounded text-ink-muted/80 transition hover:text-gold-text">
                 Consulter la carte
               </RouterLink>
             </li>
             <li>
               <RouterLink
                 :to="auth.isStaff ? '/admin/dashboard' : '/login'"
-                class="text-ink-muted/80 transition hover:text-gold-text"
+                class="rounded text-ink-muted/80 transition hover:text-gold-text"
               >
                 {{ auth.isStaff ? 'Espace administration' : 'Accès équipe & cuisine' }}
               </RouterLink>
@@ -97,7 +99,7 @@ const vatPercentage = computed(() => Math.round((activeConfig.value.vatRate ?? 0
       </div>
 
       <div
-        class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line-subtle pt-6 text-xs text-ink-muted/65 sm:flex-row"
+        class="mt-10 flex flex-col items-center justify-between gap-3 pt-6 text-xs text-ink-muted/65 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.05)] sm:flex-row"
       >
         <p>© {{ currentYear }} {{ activeConfig.name }}. Tous droits réservés.</p>
         <p>

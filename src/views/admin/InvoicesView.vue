@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import { Eye, FileDown, ReceiptText, RefreshCw, Search, X } from 'lucide-vue-next';
+import { Eye, FileDown, ReceiptText, RefreshCw, X } from 'lucide-vue-next';
 import OrderStatusBadge from '@/components/OrderStatusBadge.vue';
 import SkeletonTable from '@/components/SkeletonTable.vue';
+import BaseInput from '@/components/ui/BaseInput.vue';
+import SearchField from '@/components/ui/SearchField.vue';
 import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { invoiceService } from '@/services/invoice.service';
@@ -116,7 +118,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light light:shadow-xs"
+        class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="loadInvoices"
       >
         <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
@@ -125,33 +127,26 @@ onMounted(() => {
     </div>
 
     <!-- Search & Date Filter -->
-    <div class="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:flex-row light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
-      <div class="relative flex-1">
-        <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-          aria-hidden="true"
-        />
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Rechercher par n° facture, commande ou table..."
-          aria-label="Rechercher une facture"
-          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-        />
-      </div>
+    <div class="surface-raised flex flex-col gap-3 rounded-2xl bg-surface-card p-4 sm:flex-row sm:items-center">
+      <SearchField
+        v-model="searchQuery"
+        placeholder="Rechercher par n° facture, commande ou table..."
+        aria-label="Rechercher une facture"
+        class="flex-1"
+      />
 
-      <input
+      <BaseInput
         v-model="dateFilter"
         type="date"
         aria-label="Filtrer par date"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
+        class="sm:w-52"
       />
     </div>
 
     <div
       v-if="error"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
+      class="surface-inset rounded-2xl bg-rose-500/10 p-6 text-center text-sm text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
     >
       {{ error }}
     </div>
@@ -160,7 +155,7 @@ onMounted(() => {
 
     <div
       v-else-if="filteredInvoices.length === 0"
-      class="rounded-2xl border border-primary/25 bg-surface-card py-16 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="surface-raised rounded-2xl bg-surface-card py-16 text-center"
     >
       <ReceiptText class="mx-auto h-10 w-10 text-primary/65" aria-hidden="true" />
       <p class="mt-3 text-base font-semibold text-ink-main">Aucune facture trouvée</p>
@@ -169,60 +164,62 @@ onMounted(() => {
       </p>
     </div>
 
-    <div v-else class="overflow-hidden rounded-2xl border border-primary/25 bg-surface-card light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
-      <table class="w-full text-left text-sm">
-        <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
-          <tr>
-            <th class="px-5 py-3.5">Facture</th>
-            <th class="px-5 py-3.5">Table</th>
-            <th class="hidden px-5 py-3.5 sm:table-cell">Date & Heure</th>
-            <th class="hidden px-5 py-3.5 md:table-cell">Statut</th>
-            <th class="px-5 py-3.5">Total TTC</th>
-            <th class="px-5 py-3.5 text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-line-subtle">
-          <tr
-            v-for="inv in filteredInvoices"
-            :key="inv.id"
-            class="transition hover:bg-ink-muted/[0.04]"
-          >
-            <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">
-              GF-{{ String(inv.orderId).padStart(4, '0') }}
-            </td>
-            <td class="px-5 py-4 text-ink-main">Table {{ inv.tableId || '—' }}</td>
-            <td class="hidden px-5 py-4 text-xs text-ink-muted/75 tabular-nums sm:table-cell">
-              {{ formatDateTime(inv.createdAt) }}
-            </td>
-            <td class="hidden px-5 py-4 md:table-cell">
-              <OrderStatusBadge v-if="inv.status" :status="inv.status" compact />
-            </td>
-            <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
-              {{ formatPrice(inv.total) }}
-            </td>
-            <td class="px-5 py-4">
-              <div class="flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  aria-label="Consulter la facture"
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-primary-vivid hover:text-gold-text"
-                  @click="previewInvoice = inv"
-                >
-                  <Eye class="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary-vivid px-3 text-xs font-bold text-on-primary hover:bg-primary-light"
-                  @click="downloadPdf(inv)"
-                >
-                  <FileDown class="h-3.5 w-3.5" aria-hidden="true" />
-                  <span class="hidden sm:inline">PDF</span>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <div v-else class="surface-floating rounded-2xl bg-surface-card">
+      <div class="overflow-hidden rounded-2xl">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-surface-elevated text-xs text-gold-text uppercase shadow-row-divider">
+            <tr>
+              <th class="px-5 py-3.5">Facture</th>
+              <th class="px-5 py-3.5">Table</th>
+              <th class="hidden px-5 py-3.5 sm:table-cell">Date & Heure</th>
+              <th class="hidden px-5 py-3.5 md:table-cell">Statut</th>
+              <th class="px-5 py-3.5">Total TTC</th>
+              <th class="px-5 py-3.5 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="inv in filteredInvoices"
+              :key="inv.id"
+              class="shadow-row-divider transition hover:bg-ink-muted/[0.04]"
+            >
+              <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">
+                GF-{{ String(inv.orderId).padStart(4, '0') }}
+              </td>
+              <td class="px-5 py-4 text-ink-main">Table {{ inv.tableId || '—' }}</td>
+              <td class="hidden px-5 py-4 text-xs text-ink-muted/75 tabular-nums sm:table-cell">
+                {{ formatDateTime(inv.createdAt) }}
+              </td>
+              <td class="hidden px-5 py-4 md:table-cell">
+                <OrderStatusBadge v-if="inv.status" :status="inv.status" compact />
+              </td>
+              <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
+                {{ formatPrice(inv.total) }}
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    aria-label="Consulter la facture"
+                    class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted hover:text-gold-text"
+                    @click="previewInvoice = inv"
+                  >
+                    <Eye class="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-3d inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-bold"
+                    @click="downloadPdf(inv)"
+                  >
+                    <FileDown class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span class="hidden sm:inline">PDF</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Invoice Preview Modal -->
@@ -235,9 +232,9 @@ onMounted(() => {
         @click.self="previewInvoice = null"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-primary/35 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="surface-floating w-full max-w-md rounded-2xl bg-surface-card p-6 text-ink-main"
         >
-          <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+          <div class="flex items-center justify-between pb-3 shadow-row-divider">
             <div>
               <h2 class="font-display text-2xl text-gold-text">
                 FACTURE GF-{{ String(previewInvoice.orderId).padStart(4, '0') }}
@@ -250,14 +247,14 @@ onMounted(() => {
             <button
               type="button"
               aria-label="Fermer l'aperçu"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
+              class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:text-ink-strong"
               @click="previewInvoice = null"
             >
               <X class="h-4 w-4" />
             </button>
           </div>
 
-          <ul class="mt-4 max-h-52 space-y-2 overflow-y-auto border-b border-line-subtle pb-4 text-sm">
+          <ul class="mt-4 max-h-52 space-y-2 overflow-y-auto pb-4 text-sm shadow-row-divider">
             <li
               v-for="item in previewInvoice.items ?? []"
               :key="item.productId"
@@ -286,14 +283,14 @@ onMounted(() => {
           <div class="mt-6 flex justify-end gap-3">
             <button
               type="button"
-              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
+              class="btn-3d-secondary min-h-[44px] rounded-xl px-4 text-xs font-medium text-ink-muted"
               @click="previewInvoice = null"
             >
               Fermer
             </button>
             <button
               type="button"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-5 text-xs font-bold text-on-primary hover:bg-primary-light"
+              class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-xs font-bold"
               @click="downloadPdf(previewInvoice)"
             >
               <FileDown class="h-4 w-4" aria-hidden="true" />

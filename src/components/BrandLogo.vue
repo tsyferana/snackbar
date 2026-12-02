@@ -62,9 +62,9 @@ const iconSizeClass = computed(() => {
       sizeClass,
       showImage
         ? surface === 'light'
-          ? 'border border-black/10 bg-white shadow-sm'
-          : 'border border-primary/35 bg-bg-elevated shadow-[0_4px_16px_rgb(var(--color-primary-vivid)/0.25)]'
-        : 'bg-gradient-to-br from-primary-light via-primary-vivid to-primary text-on-primary shadow-[0_4px_16px_rgb(var(--color-primary-vivid)/0.35)]',
+          ? 'bg-white shadow-raised'
+          : 'bg-bg-elevated shadow-raised'
+        : 'btn-3d',
     ]"
   >
     <img

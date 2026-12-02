@@ -2,6 +2,7 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Html5Qrcode } from 'html5-qrcode';
 import { Camera, QrCode, X } from 'lucide-vue-next';
+import BaseInput from '@/components/ui/BaseInput.vue';
 
 const props = defineProps<{
   open: boolean;
@@ -115,7 +116,7 @@ onUnmounted(() => {
         @click.self="emit('close')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-primary/30 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="surface-floating w-full max-w-md rounded-2xl p-6 text-ink-main"
         >
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -127,7 +128,7 @@ onUnmounted(() => {
             <button
               type="button"
               aria-label="Fermer le scanner"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/70 hover:bg-surface-elevated hover:text-ink-strong"
+              class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted/75 hover:text-ink-strong"
               @click="emit('close')"
             >
               <X class="h-4 w-4" aria-hidden="true" />
@@ -140,7 +141,7 @@ onUnmounted(() => {
           </p>
 
           <div
-            class="mt-4 overflow-hidden rounded-xl border border-primary/25 bg-surface-page p-2"
+            class="surface-inset mt-4 overflow-hidden rounded-2xl bg-surface-page p-2"
           >
             <div :id="scannerContainerId" class="min-h-[220px] w-full" />
             <div
@@ -156,17 +157,17 @@ onUnmounted(() => {
             <label for="manual-qr-input" class="block text-xs font-medium text-ink-muted/85">
               Ou saisir le numéro de commande / code QR :
             </label>
-            <div class="flex gap-2">
-              <input
+            <div class="flex items-center gap-2.5">
+              <BaseInput
                 id="manual-qr-input"
                 v-model="manualCode"
-                type="text"
+                aria-label="Saisir le numéro de commande ou code QR"
                 placeholder="Ex : 42 ou code QR complet"
-                class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
+                class="flex-1"
               />
               <button
                 type="submit"
-                class="min-h-[44px] rounded-xl bg-primary-vivid px-4 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+                class="btn-3d min-h-[46px] shrink-0 rounded-2xl px-4 text-xs font-bold"
               >
                 Vérifier
               </button>

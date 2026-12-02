@@ -28,7 +28,7 @@ function scrollToTop(): void {
       v-if="visible"
       type="button"
       aria-label="Retour en haut de la page"
-      class="fixed bottom-6 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-surface-card/90 text-gold-text shadow-lg backdrop-blur-md transition hover:border-primary-vivid hover:bg-primary-vivid hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-vivid"
+      class="surface-floating fixed bottom-6 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-surface-card/95 text-gold-text backdrop-blur-md transition hover:bg-primary-vivid hover:text-on-primary active:shadow-pressed"
       @click="scrollToTop"
     >
       <ArrowUp class="h-5 w-5" />

@@ -214,10 +214,10 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-primary/35 bg-surface-card px-3.5 text-xs font-semibold text-ink-main transition hover:border-primary-light hover:text-gold-text light:shadow-xs"
+          class="btn-3d-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="handleExportJson"
         >
           <Download class="h-4 w-4" aria-hidden="true" />
@@ -225,7 +225,7 @@ onUnmounted(() => {
         </button>
 
         <label
-          class="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-primary/35 bg-surface-card px-3.5 text-xs font-semibold text-ink-main transition hover:border-primary-light hover:text-gold-text light:shadow-xs"
+          class="btn-3d-secondary inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-ink-main hover:text-gold-text"
         >
           <Upload class="h-4 w-4" aria-hidden="true" />
           <span>Importer JSON</span>
@@ -242,7 +242,7 @@ onUnmounted(() => {
     <!-- Local Persistence Notice -->
     <div
       v-if="brandingStore.persistedSource === 'local'"
-      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3 text-xs text-ink-main"
+      class="surface-inset flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-primary/10 px-4 py-3 text-xs text-ink-main"
     >
       <div class="flex items-center gap-2.5">
         <Info class="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
@@ -257,7 +257,7 @@ onUnmounted(() => {
     <div
       role="tablist"
       aria-label="Sections de personnalisation"
-      class="flex flex-wrap items-center gap-2 border-b border-line-subtle pb-3"
+      class="surface-inset inline-flex flex-wrap items-center gap-2 rounded-2xl p-1.5"
     >
       <button
         type="button"
@@ -266,8 +266,8 @@ onUnmounted(() => {
         class="inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition"
         :class="
           activeTab === 'identity'
-            ? 'bg-primary-vivid text-on-primary shadow-[0_4px_14px_rgb(var(--color-primary-vivid)/0.28)]'
-            : 'border border-line-strong bg-surface-card text-ink-muted hover:border-primary/45 hover:text-gold-text'
+            ? 'bg-primary-vivid text-on-primary shadow-active3d'
+            : 'text-ink-muted hover:text-gold-text'
         "
         @click="activeTab = 'identity'"
       >
@@ -282,8 +282,8 @@ onUnmounted(() => {
         class="inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition"
         :class="
           activeTab === 'logo'
-            ? 'bg-primary-vivid text-on-primary shadow-[0_4px_14px_rgb(var(--color-primary-vivid)/0.28)]'
-            : 'border border-line-strong bg-surface-card text-ink-muted hover:border-primary/45 hover:text-gold-text'
+            ? 'bg-primary-vivid text-on-primary shadow-active3d'
+            : 'text-ink-muted hover:text-gold-text'
         "
         @click="activeTab = 'logo'"
       >
@@ -298,8 +298,8 @@ onUnmounted(() => {
         class="inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition"
         :class="
           activeTab === 'colors'
-            ? 'bg-primary-vivid text-on-primary shadow-[0_4px_14px_rgb(var(--color-primary-vivid)/0.28)]'
-            : 'border border-line-strong bg-surface-card text-ink-muted hover:border-primary/45 hover:text-gold-text'
+            ? 'bg-primary-vivid text-on-primary shadow-active3d'
+            : 'text-ink-muted hover:text-gold-text'
         "
         @click="activeTab = 'colors'"
       >
@@ -314,8 +314,8 @@ onUnmounted(() => {
         class="inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition xl:hidden"
         :class="
           activeTab === 'preview'
-            ? 'bg-primary-vivid text-on-primary shadow-[0_4px_14px_rgb(var(--color-primary-vivid)/0.28)]'
-            : 'border border-line-strong bg-surface-card text-ink-muted hover:border-primary/45 hover:text-gold-text'
+            ? 'bg-primary-vivid text-on-primary shadow-active3d'
+            : 'text-ink-muted hover:text-gold-text'
         "
         @click="activeTab = 'preview'"
       >
@@ -347,7 +347,7 @@ onUnmounted(() => {
 
         <div v-else-if="activeTab === 'colors'" class="space-y-6">
           <!-- Presets Card -->
-          <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+          <div class="surface-floating rounded-2xl bg-surface-card p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="font-display text-2xl tracking-wider text-ink-strong">
@@ -359,7 +359,7 @@ onUnmounted(() => {
               </div>
               <button
                 type="button"
-                class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-primary/35 bg-surface-elevated px-3 text-xs font-semibold text-gold-text hover:border-primary-vivid"
+                class="btn-3d-secondary inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-gold-text"
                 @click="resetDialogOpen = true"
               >
                 <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
@@ -376,7 +376,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Custom Color Editor + WCAG Accessibility -->
-          <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+          <div class="surface-floating rounded-2xl bg-surface-card p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="font-display text-2xl tracking-wider text-ink-strong">
@@ -389,7 +389,7 @@ onUnmounted(() => {
 
               <button
                 type="button"
-                class="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/15 px-3.5 text-xs font-bold text-gold-text transition hover:bg-primary/25"
+                class="btn-3d-secondary inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-primary/15 px-3.5 text-xs font-bold text-gold-text hover:bg-primary/25"
                 @click="brandingStore.setDraftPrimaryAndDerive(brandingStore.draft.theme.colors.primary)"
               >
                 <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />

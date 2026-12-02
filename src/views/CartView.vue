@@ -89,7 +89,7 @@ async function submitOrder(): Promise<void> {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main transition hover:border-primary/45 hover:text-gold-text"
+          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="router.push('/menu')"
         >
           <ArrowLeft class="h-4 w-4" aria-hidden="true" />
@@ -100,7 +100,7 @@ async function submitOrder(): Promise<void> {
       <!-- Empty State -->
       <div
         v-if="cart.items.length === 0"
-        class="rounded-2xl border border-primary/25 bg-surface-card px-6 py-16 text-center light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+        class="surface-floating rounded-2xl bg-surface-card px-6 py-16 text-center"
       >
         <ShoppingBag class="mx-auto h-12 w-12 text-primary/55" aria-hidden="true" />
         <h2 class="mt-4 text-xl font-semibold text-ink-main">Votre panier est vide</h2>
@@ -109,7 +109,7 @@ async function submitOrder(): Promise<void> {
         </p>
         <button
           type="button"
-          class="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-primary-vivid px-6 py-3 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+          class="btn-3d mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl px-6 py-3 text-xs font-bold"
           @click="router.push('/menu')"
         >
           Découvrir la carte
@@ -122,7 +122,7 @@ async function submitOrder(): Promise<void> {
           <div
             v-if="orderError"
             role="alert"
-            class="rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
+            class="surface-inset rounded-xl bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800 shadow-[var(--shadow-error)]"
           >
             {{ orderError }}
           </div>
@@ -130,11 +130,11 @@ async function submitOrder(): Promise<void> {
           <article
             v-for="entry in cart.items"
             :key="entry.product.id"
-            class="flex flex-col justify-between gap-4 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:flex-row sm:items-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+            class="surface-raised flex flex-col justify-between gap-4 rounded-2xl bg-surface-card p-4 sm:flex-row sm:items-center"
           >
             <div class="flex items-center gap-4">
               <div
-                class="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-elevated"
+                class="surface-inset flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-elevated"
               >
                 <img
                   v-if="entry.product.image"
@@ -158,12 +158,12 @@ async function submitOrder(): Promise<void> {
             </div>
 
             <div class="flex items-center justify-between gap-4 sm:justify-end">
-              <div class="flex items-center rounded-xl border border-line-strong bg-surface-elevated">
+              <div class="surface-inset flex items-center overflow-hidden rounded-xl bg-surface-elevated">
                 <button
                   type="button"
                   aria-label="Diminuer la quantité"
                   :disabled="entry.quantity <= 1"
-                  class="flex h-10 w-10 items-center justify-center text-ink-muted hover:text-gold-text disabled:opacity-35"
+                  class="flex h-11 w-11 items-center justify-center rounded-l-[inherit] text-ink-muted hover:text-gold-text disabled:opacity-35"
                   @click="cart.decrementOrKeepMin(entry.product.id)"
                 >
                   <Minus class="h-4 w-4" aria-hidden="true" />
@@ -175,7 +175,7 @@ async function submitOrder(): Promise<void> {
                   type="button"
                   aria-label="Augmenter la quantité"
                   :disabled="entry.quantity >= entry.product.stock"
-                  class="flex h-10 w-10 items-center justify-center text-ink-muted hover:text-gold-text disabled:opacity-35"
+                  class="flex h-11 w-11 items-center justify-center rounded-r-[inherit] text-ink-muted hover:text-gold-text disabled:opacity-35"
                   @click="cart.updateQuantity(entry.product.id, entry.quantity + 1)"
                 >
                   <Plus class="h-4 w-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ async function submitOrder(): Promise<void> {
               <button
                 type="button"
                 aria-label="Supprimer l'article"
-                class="flex h-10 w-10 items-center justify-center rounded-xl text-rose-400 light:text-rose-600 transition hover:bg-rose-500/15"
+                class="btn-3d-secondary flex h-10 w-10 items-center justify-center rounded-xl text-rose-400 light:text-rose-600 hover:bg-rose-500/15"
                 @click="cart.removeItem(entry.product.id)"
               >
                 <Trash2 class="h-4 w-4" aria-hidden="true" />
@@ -201,12 +201,12 @@ async function submitOrder(): Promise<void> {
         </div>
 
         <!-- Summary Box -->
-        <aside class="h-fit rounded-2xl border border-primary/30 bg-surface-card p-6 lg:col-span-4 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]">
+        <aside class="surface-floating h-fit rounded-2xl bg-surface-card p-6 lg:col-span-4">
           <h2 class="font-display text-2xl tracking-wider text-ink-strong">
             RÉCAPITULATIF <span class="text-primary">COMMANDE</span>
           </h2>
 
-          <div class="mt-5 space-y-3 border-b border-line-subtle pb-4 text-sm text-ink-muted/85 tabular-nums">
+          <div class="mt-5 space-y-3 pb-4 text-sm text-ink-muted/85 shadow-row-divider tabular-nums">
             <div class="flex justify-between">
               <span>Articles ({{ cart.totalItems }})</span>
               <span>{{ formatPrice(cart.totalTTC) }}</span>
@@ -229,7 +229,7 @@ async function submitOrder(): Promise<void> {
           <button
             type="button"
             :disabled="submitting"
-            class="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-5 py-3 text-sm font-bold text-on-primary shadow-[0_8px_24px_rgb(var(--color-primary-vivid)/0.28)] transition hover:bg-primary-light disabled:opacity-50"
+            class="btn-3d mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold disabled:opacity-50"
             @click="submitOrder"
           >
             <CheckCircle2 class="h-4 w-4" aria-hidden="true" />

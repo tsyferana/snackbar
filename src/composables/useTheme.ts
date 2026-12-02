@@ -140,6 +140,10 @@ export function resolveThemePalette(
     '--gold-text': primaryText,
     '--line-subtle': lineSubtle,
     '--line-strong': lineStrong,
+
+    '--shadow-dark': effectiveLight ? '60 45 20' : '0 0 0',
+    '--shadow-light': '255 255 255',
+    '--shadow-glow': hexToRgbChannels(safeColors.primary),
   };
 
   return {

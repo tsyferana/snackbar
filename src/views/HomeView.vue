@@ -176,7 +176,7 @@ onUnmounted(() => {
       ref="heroSectionRef"
       tabindex="0"
       :aria-label="`Présentation ${displayName}`"
-      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-black pt-16 outline-none"
+      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-black pt-16"
       @keydown="handleHeroKeydown"
     >
       <!-- Carousel Background Slides with Parallax & Ken Burns -->
@@ -216,7 +216,7 @@ onUnmounted(() => {
       <!-- Hero Content -->
       <div class="relative z-10 mx-auto max-w-5xl px-6 text-center sm:px-12">
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-black/70 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-primary-light uppercase backdrop-blur-md"
+          class="pill-3d inline-flex items-center gap-2 rounded-full bg-black/75 px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-primary-light uppercase backdrop-blur-md"
         >
           <UtensilsCrossed class="h-3.5 w-3.5" aria-hidden="true" />
           {{ activeSlide.kicker }}
@@ -240,7 +240,7 @@ onUnmounted(() => {
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            class="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-primary-vivid px-7 py-3.5 text-sm font-bold tracking-wide text-on-primary shadow-[0_10px_30px_rgb(var(--color-primary-vivid)/0.35)] transition hover:-translate-y-0.5 hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-vivid"
+            class="btn-3d inline-flex min-h-[50px] items-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-bold tracking-wide"
             @click="handlePrimaryCta"
           >
             <span>
@@ -255,7 +255,7 @@ onUnmounted(() => {
 
           <a
             href="#signatures"
-            class="inline-flex min-h-[50px] items-center rounded-xl border border-primary/40 bg-black/65 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-primary-light hover:text-primary-light"
+            class="btn-3d-secondary inline-flex min-h-[50px] items-center rounded-xl bg-black/70 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:text-primary-light"
           >
             Découvrir nos signatures
           </a>
@@ -266,7 +266,7 @@ onUnmounted(() => {
       <button
         type="button"
         aria-label="Diapositive précédente"
-        class="absolute top-1/2 left-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/35 bg-black/70 text-white backdrop-blur-md transition hover:border-primary-light hover:bg-primary-vivid hover:text-on-primary sm:left-8"
+        class="surface-floating absolute top-1/2 left-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-white backdrop-blur-md transition hover:bg-primary-vivid hover:text-on-primary sm:left-8"
         @click="prevSlide(); restartAutoplay()"
       >
         <ChevronLeft class="h-5 w-5" aria-hidden="true" />
@@ -275,7 +275,7 @@ onUnmounted(() => {
       <button
         type="button"
         aria-label="Diapositive suivante"
-        class="absolute top-1/2 right-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary/35 bg-black/70 text-white backdrop-blur-md transition hover:border-primary-light hover:bg-primary-vivid hover:text-on-primary sm:right-8"
+        class="surface-floating absolute top-1/2 right-4 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-white backdrop-blur-md transition hover:bg-primary-vivid hover:text-on-primary sm:right-8"
         @click="nextSlide(); restartAutoplay()"
       >
         <ChevronRight class="h-5 w-5" aria-hidden="true" />
@@ -297,7 +297,7 @@ onUnmounted(() => {
           class="h-2.5 rounded-full transition-all duration-300"
           :class="
             idx === currentSlideIndex
-              ? 'w-8 bg-primary-vivid'
+              ? 'w-8 bg-primary-vivid shadow-active3d'
               : 'w-2.5 bg-white/35 hover:bg-white/60'
           "
           @click="goToSlide(idx)"
@@ -326,15 +326,19 @@ onUnmounted(() => {
             v-for="(item, idx) in signatures"
             :key="item.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="group overflow-hidden rounded-2xl border border-primary/25 bg-surface-card transition-all duration-200 hover:-translate-y-1 hover:border-primary-vivid/60 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+            class="group surface-floating card-3d-hover rounded-2xl bg-surface-card"
           >
-            <div class="aspect-[4/3] overflow-hidden bg-surface-elevated">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-surface-elevated">
               <img
                 :src="item.image"
                 :alt="item.title"
                 referrerpolicy="no-referrer"
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-surface-card via-surface-card/45 to-transparent"
               />
             </div>
             <div class="p-6">
@@ -366,10 +370,10 @@ onUnmounted(() => {
             v-for="(adv, idx) in advantages"
             :key="adv.title"
             v-reveal="{ variant: 'fade-up', delay: idx * 80 }"
-            class="rounded-2xl border border-primary/25 bg-surface-card p-7 transition hover:border-primary-vivid/50 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]"
+            class="surface-floating card-3d-hover rounded-2xl bg-surface-card p-7"
           >
             <div
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/12 text-gold-text"
+              class="medallion-inset flex h-12 w-12 items-center justify-center rounded-xl text-gold-text"
             >
               <component :is="adv.icon" class="h-6 w-6" aria-hidden="true" />
             </div>
@@ -381,14 +385,16 @@ onUnmounted(() => {
     </section>
 
     <!-- Restaurant Stats with Animated Counters -->
-    <section class="border-t border-primary/20 bg-surface-section py-16 transition-colors duration-200">
+    <section
+      class="bg-surface-section py-16 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.05)] transition-colors duration-200"
+    >
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
           <div
             v-for="(stat, idx) in stats"
             :key="stat.label"
             v-reveal="{ variant: 'zoom-in', delay: idx * 70 }"
-            class="rounded-2xl border border-primary/25 bg-surface-card p-6 text-center light:shadow-[0_6px_22px_rgba(28,23,18,0.06)]"
+            class="surface-floating rounded-2xl bg-surface-card p-6 text-center"
           >
             <p class="font-display text-4xl tracking-wide text-gold-text sm:text-5xl">
               <AnimatedCounter :value="stat.value" :suffix="stat.suffix" />

@@ -18,11 +18,11 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 backdrop-blur-xl transition-all duration-200 sm:px-5"
+    class="surface-floating sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface-card/95 px-4 py-3 backdrop-blur-xl transition-all duration-200 sm:px-5"
     :class="
       dirty
-        ? 'border-primary-vivid/55 bg-surface-card/95 shadow-[0_14px_40px_rgba(0,0,0,0.55)] light:shadow-[0_12px_30px_rgba(28,23,18,0.14)]'
-        : 'border-primary/20 bg-surface-card/90'
+        ? 'shadow-[var(--shadow-floating),0_0_24px_rgb(var(--shadow-glow)/0.16)]'
+        : ''
     "
   >
     <div class="flex items-center gap-2.5 text-xs">
@@ -50,11 +50,11 @@ const emit = defineEmits<{
       </span>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2.5">
       <button
         type="button"
         :disabled="saving"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-xs font-semibold text-ink-muted transition hover:border-rose-400/50 hover:text-rose-300 disabled:opacity-50 light:hover:text-rose-700"
+        class="btn-3d-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-ink-muted hover:text-rose-300 disabled:opacity-50 light:hover:text-rose-700"
         @click="emit('reset')"
       >
         <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
@@ -64,7 +64,7 @@ const emit = defineEmits<{
       <button
         type="button"
         :disabled="!dirty || saving"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-xs font-semibold text-ink-main transition hover:border-primary/50 disabled:cursor-not-allowed disabled:opacity-40"
+        class="btn-3d-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-ink-main disabled:cursor-not-allowed disabled:opacity-40"
         @click="emit('cancel')"
       >
         <Undo2 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -74,7 +74,7 @@ const emit = defineEmits<{
       <button
         type="button"
         :disabled="!dirty || saving || hasErrors"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-primary-vivid px-4 text-xs font-bold text-on-primary shadow-[0_6px_20px_rgb(var(--color-primary-vivid)/0.28)] transition hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-45"
+        class="btn-3d inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-45"
         @click="emit('save')"
       >
         <Save class="h-3.5 w-3.5" aria-hidden="true" />

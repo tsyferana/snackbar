@@ -52,13 +52,74 @@
   --ink-strong: #FFFFFF;
   --ink-muted: #E8E6E4;
   --gold-text: #E8C04A;
-  --line-subtle: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-subtle: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* 3D Neumorphic Shadow Tokens (Dark Mode Default) */
+  --shadow-dark: 0 0 0;
+  --shadow-light: 255 255 255;
+  --shadow-glow: var(--color-primary);
+
+  --shadow-inset:
+    inset 4px 4px 10px rgb(var(--shadow-dark) / 0.65),
+    inset -3px -3px 8px rgb(var(--shadow-light) / 0.04);
+
+  --shadow-raised:
+    0 1px 0 rgb(var(--shadow-light) / 0.05) inset,
+    0 6px 14px rgb(var(--shadow-dark) / 0.45),
+    0 2px 4px rgb(var(--shadow-dark) / 0.35);
+
+  --shadow-floating:
+    inset 0 1px 0 rgb(var(--shadow-light) / 0.07),
+    inset 0 -2px 6px rgb(var(--shadow-dark) / 0.35),
+    0 10px 20px rgb(var(--shadow-dark) / 0.45),
+    0 24px 48px rgb(var(--shadow-dark) / 0.55),
+    0 40px 80px -10px rgb(var(--shadow-dark) / 0.6),
+    0 0 40px rgb(var(--shadow-glow) / 0.06);
+
+  --shadow-floating-hover:
+    inset 0 1px 0 rgb(var(--shadow-light) / 0.1),
+    inset 0 -2px 6px rgb(var(--shadow-dark) / 0.3),
+    0 16px 28px rgb(var(--shadow-dark) / 0.5),
+    0 36px 70px rgb(var(--shadow-dark) / 0.6),
+    0 0 55px rgb(var(--shadow-glow) / 0.14);
+
+  --shadow-pressed:
+    inset 3px 3px 8px rgb(var(--shadow-dark) / 0.7),
+    inset -2px -2px 6px rgb(var(--shadow-light) / 0.05);
+
+  --shadow-active:
+    inset 2px 2px 6px rgb(var(--shadow-dark) / 0.6),
+    0 0 0 3px rgb(var(--shadow-glow) / 0.25),
+    0 0 24px rgb(var(--shadow-glow) / 0.35);
+
+  --shadow-error:
+    inset 4px 4px 10px rgb(var(--shadow-dark) / 0.65),
+    0 0 0 2px rgb(244 63 94 / 0.45),
+    0 0 20px rgb(244 63 94 / 0.28);
+
+  --shadow-row-divider:
+    inset 0 -1px 0 rgb(var(--shadow-dark) / 0.5),
+    0 1px 0 rgb(var(--shadow-light) / 0.04);
 
   --font-display: "Bebas Neue", sans-serif;
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   color-scheme: dark;
+}
+
+/* Mobile optimization: reduce shadow layers and blur radius to preserve 60fps */
+@media (max-width: 639px) {
+  :root {
+    --shadow-floating:
+      inset 0 1px 0 rgb(var(--shadow-light) / 0.07),
+      0 12px 24px rgb(var(--shadow-dark) / 0.52),
+      0 0 22px rgb(var(--shadow-glow) / 0.08);
+    --shadow-floating-hover:
+      inset 0 1px 0 rgb(var(--shadow-light) / 0.1),
+      0 16px 32px rgb(var(--shadow-dark) / 0.58),
+      0 0 30px rgb(var(--shadow-glow) / 0.14);
+  }
 }
 
 html {
@@ -94,13 +155,73 @@ html.light {
   --ink-strong: #120E0A;
   --ink-muted: #4A4239;
   --gold-text: #9A7210;
-  --line-subtle: rgba(28, 23, 18, 0.1);
-  --line-strong: rgba(28, 23, 18, 0.18);
+  --line-subtle: rgba(28, 23, 18, 0.08);
+  --line-strong: rgba(28, 23, 18, 0.14);
 
-  --color-line-subtle: rgba(28, 23, 18, 0.1);
-  --color-line-strong: rgba(28, 23, 18, 0.18);
+  --color-line-subtle: rgba(28, 23, 18, 0.08);
+  --color-line-strong: rgba(28, 23, 18, 0.14);
+
+  /* Light Mode 3D Shadow Adaptation: warm soft brown-gray + bright white top-left highlight */
+  --shadow-dark: 60 45 20;
+  --shadow-light: 255 255 255;
+  --shadow-glow: var(--color-primary);
+
+  --shadow-inset:
+    inset 4px 4px 10px rgb(var(--shadow-dark) / 0.18),
+    inset -3px -3px 8px rgb(var(--shadow-light) / 0.75);
+
+  --shadow-raised:
+    inset 0 1px 0 rgb(var(--shadow-light) / 0.75),
+    0 6px 14px rgb(var(--shadow-dark) / 0.14),
+    0 2px 4px rgb(var(--shadow-dark) / 0.1);
+
+  --shadow-floating:
+    inset 0 1px 0 rgb(var(--shadow-light) / 0.8),
+    inset 0 -2px 5px rgb(var(--shadow-dark) / 0.08),
+    0 10px 20px rgb(var(--shadow-dark) / 0.14),
+    0 22px 44px rgb(var(--shadow-dark) / 0.18),
+    0 34px 68px -12px rgb(var(--shadow-dark) / 0.22),
+    0 0 36px rgb(var(--shadow-glow) / 0.08);
+
+  --shadow-floating-hover:
+    inset 0 1px 0 rgb(var(--shadow-light) / 0.9),
+    inset 0 -2px 5px rgb(var(--shadow-dark) / 0.06),
+    0 16px 28px rgb(var(--shadow-dark) / 0.18),
+    0 32px 60px rgb(var(--shadow-dark) / 0.24),
+    0 0 48px rgb(var(--shadow-glow) / 0.16);
+
+  --shadow-pressed:
+    inset 3px 3px 8px rgb(var(--shadow-dark) / 0.22),
+    inset -2px -2px 6px rgb(var(--shadow-light) / 0.72);
+
+  --shadow-active:
+    inset 2px 2px 6px rgb(var(--shadow-dark) / 0.18),
+    0 0 0 3px rgb(var(--shadow-glow) / 0.28),
+    0 0 22px rgb(var(--shadow-glow) / 0.3);
+
+  --shadow-error:
+    inset 4px 4px 10px rgb(var(--shadow-dark) / 0.16),
+    0 0 0 2px rgb(225 29 72 / 0.45),
+    0 0 18px rgb(225 29 72 / 0.22);
+
+  --shadow-row-divider:
+    inset 0 -1px 0 rgb(var(--shadow-dark) / 0.12),
+    0 1px 0 rgb(var(--shadow-light) / 0.75);
 
   color-scheme: light;
+}
+
+@media (max-width: 639px) {
+  html.light {
+    --shadow-floating:
+      inset 0 1px 0 rgb(var(--shadow-light) / 0.8),
+      0 10px 22px rgb(var(--shadow-dark) / 0.18),
+      0 0 20px rgb(var(--shadow-glow) / 0.08);
+    --shadow-floating-hover:
+      inset 0 1px 0 rgb(var(--shadow-light) / 0.9),
+      0 14px 30px rgb(var(--shadow-dark) / 0.24),
+      0 0 28px rgb(var(--shadow-glow) / 0.16);
+  }
 }
 
 body {
@@ -108,7 +229,271 @@ body {
   color: rgb(var(--color-text));
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* Global reset on text/select/textarea controls so inner inputs never show square outlines or borders */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select,
+  textarea {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    border-radius: inherit;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):is(:focus, :hover, :focus-visible),
+  select:is(:focus, :hover, :focus-visible),
+  textarea:is(:focus, :hover, :focus-visible) {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--color-bg-light)) inset !important;
+    -webkit-text-fill-color: rgb(var(--color-text-strong));
+    caret-color: rgb(var(--color-text-strong));
+    border-radius: inherit;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Reusable 3D Neumorphic Component Surfaces & Controls */
+@layer components {
+  .surface-inset {
+    background-color: rgb(var(--color-bg-secondary));
+    box-shadow: var(--shadow-inset);
+  }
+
+  .surface-raised {
+    background-color: rgb(var(--color-bg-elevated));
+    box-shadow: var(--shadow-raised);
+  }
+
+  .surface-floating {
+    background-color: rgb(var(--color-bg-elevated));
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* Performance-friendly hover elevation using pseudo-element opacity instead of animating box-shadow */
+  .card-3d-hover {
+    position: relative;
+    isolation: isolate;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-3d-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-floating-hover);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-3d-hover:hover {
+      transform: translateY(-6px) scale(1.01);
+    }
+
+    .card-3d-hover:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* Unified rounded recessed field container (carries background, radius, inset shadow & focus glow) */
+  .field {
+    background-color: rgb(var(--color-bg-light));
+    color: rgb(var(--color-text-strong));
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-inset);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .field:hover:not(:focus-within):not(.field-disabled) {
+      background-color: color-mix(in srgb, rgb(var(--color-bg-light)) 95%, white 5%);
+    }
+  }
+
+  .field:focus-within:not(.field-disabled) {
+    background-color: rgb(var(--color-bg-light));
+    box-shadow:
+      inset 3px 3px 8px rgb(var(--shadow-dark) / 0.6),
+      inset -2px -2px 6px rgb(var(--shadow-light) / 0.04),
+      0 0 0 3px rgb(var(--color-primary) / 0.3),
+      0 0 22px rgb(var(--color-primary) / 0.22);
+  }
+
+  html.light .field:focus-within:not(.field-disabled) {
+    background-color: rgb(255 255 255);
+    box-shadow:
+      inset 3px 3px 8px rgb(var(--shadow-dark) / 0.16),
+      inset -2px -2px 6px rgb(var(--shadow-light) / 0.8),
+      0 0 0 3px rgb(var(--color-primary) / 0.36),
+      0 0 20px rgb(var(--color-primary) / 0.22);
+  }
+
+  .field:focus-within .field-icon {
+    color: rgb(var(--color-primary-vivid));
+  }
+
+  .field-error,
+  .field:has([aria-invalid="true"]) {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px rgb(244 63 94 / 0.55),
+      0 0 18px rgb(244 63 94 / 0.24);
+  }
+
+  .field-error:focus-within,
+  .field:has([aria-invalid="true"]):focus-within {
+    box-shadow:
+      inset 3px 3px 8px rgb(var(--shadow-dark) / 0.55),
+      0 0 0 3px rgb(244 63 94 / 0.65),
+      0 0 22px rgb(244 63 94 / 0.32);
+  }
+
+  .field-disabled,
+  .field:has(:disabled) {
+    opacity: 0.58;
+    cursor: not-allowed;
+  }
+
+  .field-disabled :is(input, select, textarea, button),
+  .field:has(:disabled) :is(input, select, textarea, button) {
+    cursor: not-allowed;
+  }
+
+  .input-3d {
+    background-color: rgb(var(--color-bg-light));
+    color: rgb(var(--color-text-strong));
+    border-radius: 1rem;
+    box-shadow: var(--shadow-inset);
+    transition: box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .input-3d:focus {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 3px rgb(var(--color-primary) / 0.3),
+      0 0 22px rgb(var(--color-primary) / 0.22);
+  }
+
+  .input-3d-error,
+  .input-3d[aria-invalid="true"] {
+    box-shadow: var(--shadow-error);
+  }
+
+  .btn-3d {
+    background-image: linear-gradient(
+      145deg,
+      rgb(var(--color-primary-light)),
+      rgb(var(--color-primary-vivid)) 55%,
+      rgb(var(--color-primary))
+    );
+    color: rgb(var(--color-on-primary));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.38),
+      var(--shadow-raised),
+      0 0 18px rgb(var(--shadow-glow) / 0.2);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-3d:not(:disabled):hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+  }
+
+  .btn-3d:not(:disabled):active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-pressed);
+  }
+
+  .btn-3d-secondary {
+    background-color: rgb(var(--color-bg-light));
+    color: rgb(var(--color-text));
+    box-shadow: var(--shadow-raised);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease, background-color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-3d-secondary:not(:disabled):hover {
+      transform: translateY(-1px);
+      color: rgb(var(--color-primary-text));
+    }
+  }
+
+  .btn-3d-secondary:not(:disabled):active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-pressed);
+  }
+
+  .pill-3d {
+    box-shadow: var(--shadow-raised);
+  }
+
+  .medallion-inset {
+    background-color: rgb(var(--color-bg-secondary));
+    box-shadow:
+      var(--shadow-inset),
+      0 0 16px rgb(var(--shadow-glow) / 0.14);
+  }
+
+  .shimmer-inset {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--color-bg-secondary)) 0%,
+      rgb(var(--color-bg-light)) 50%,
+      rgb(var(--color-bg-secondary)) 100%
+    );
+    background-size: 200% 100%;
+    box-shadow: var(--shadow-inset);
+    animation: shimmerSlide 1.5s infinite linear;
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Mandatory visible keyboard focus without border dependency (fields use rounded .field:focus-within glow instead) */
+:is(a, button, summary, [tabindex], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"]):focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 3px;
+}
+
+.field :is(button, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
 }
 
 /* Scroll margin compensation for fixed headers */
@@ -211,6 +596,31 @@ section[id],
   }
 }
 
+/* Accessibility: High contrast forced-colors fallback restores explicit 1px CanvasText outlines */
+@media (forced-colors: active) {
+  .surface-inset,
+  .surface-raised,
+  .surface-floating,
+  .field,
+  .input-3d,
+  .btn-3d,
+  .btn-3d-secondary,
+  .pill-3d,
+  .medallion-inset {
+    border: 1px solid CanvasText !important;
+  }
+
+  .field:focus-within {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  :is(a, button, summary, [tabindex], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"]):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
+  }
+}
+
 /* Accessibility: Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html,
@@ -218,8 +628,22 @@ section[id],
     scroll-behavior: auto;
     transition: none !important;
   }
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .shimmer-inset {
     animation: none !important;
+  }
+  .card-3d-hover,
+  .card-3d-hover::after,
+  .btn-3d,
+  .btn-3d-secondary,
+  .field,
+  .field-icon,
+  .input-3d {
+    transition: none !important;
+    transform: none !important;
+  }
+  .card-3d-hover:hover {
+    transform: none !important;
   }
   .reveal-init,
   .reveal-fade-up,

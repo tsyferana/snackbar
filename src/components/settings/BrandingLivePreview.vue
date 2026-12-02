@@ -37,7 +37,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
 </script>
 
 <template>
-  <div class="rounded-2xl border border-primary/25 bg-surface-card p-4 sm:p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+  <div class="surface-raised rounded-2xl p-4 sm:p-5">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-4">
       <div>
         <h2 class="font-display text-xl tracking-wider text-ink-strong">
@@ -48,13 +48,13 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
         </p>
       </div>
 
-      <div class="inline-flex rounded-xl border border-line-strong bg-surface-elevated p-1 text-xs">
+      <div class="surface-inset inline-flex rounded-xl p-1 text-xs">
         <button
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition"
           :class="
             previewMode === 'client'
-              ? 'bg-primary-vivid text-on-primary'
+              ? 'btn-3d'
               : 'text-ink-muted hover:text-ink-strong'
           "
           @click="previewMode = 'client'"
@@ -67,7 +67,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
           class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition"
           :class="
             previewMode === 'admin'
-              ? 'bg-primary-vivid text-on-primary'
+              ? 'btn-3d'
               : 'text-ink-muted hover:text-ink-strong'
           "
           @click="previewMode = 'admin'"
@@ -80,25 +80,23 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
 
     <!-- Scoped Preview Viewport -->
     <div
-      class="overflow-hidden rounded-2xl border transition-colors duration-300"
+      class="surface-inset overflow-hidden rounded-2xl transition-colors duration-300"
       :style="{
         ...resolved.cssVariables,
         backgroundColor: resolved.surfaces.blackDeep,
         color: resolved.surfaces.text,
-        borderColor: resolved.lineStrong,
       }"
     >
       <!-- CLIENT VIEW PREVIEW -->
       <div v-if="previewMode === 'client'" class="space-y-4 p-4">
         <!-- Mini Navbar -->
         <div
-          class="flex items-center justify-between rounded-xl border px-3 py-2"
+          class="flex items-center justify-between rounded-xl px-3 py-2 shadow-raised"
           :style="{
             backgroundColor: resolved.surfaces.blackElevated,
-            borderColor: resolved.lineSubtle,
           }"
         >
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex min-w-0 items-center gap-2">
             <BrandLogo
               :src="config.logoUrl"
               :alt="config.name"
@@ -126,7 +124,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
           </div>
 
           <span
-            class="rounded-lg px-2.5 py-1 text-[10px] font-bold"
+            class="pill-3d rounded-lg px-2.5 py-1 text-[10px] font-bold"
             :style="{
               backgroundColor: resolved.primaryVivid,
               color: resolved.onPrimary,
@@ -138,16 +136,14 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
 
         <!-- Mini Hero Card -->
         <div
-          class="relative overflow-hidden rounded-xl border p-4 text-center"
+          class="relative overflow-hidden rounded-xl p-4 text-center shadow-raised"
           :style="{
             backgroundColor: resolved.surfaces.blackSecondary,
-            borderColor: resolved.lineSubtle,
           }"
         >
           <span
-            class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold tracking-widest uppercase"
+            class="pill-3d inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[9px] font-semibold tracking-widest uppercase"
             :style="{
-              borderColor: `${resolved.primary}70`,
               backgroundColor: resolved.surfaces.blackElevated,
               color: resolved.primaryText,
             }"
@@ -175,7 +171,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
 
           <div class="mt-3 flex justify-center">
             <span
-              class="inline-flex items-center rounded-lg px-3.5 py-1.5 text-[11px] font-bold shadow-sm"
+              class="pill-3d inline-flex items-center rounded-lg px-3.5 py-1.5 text-[11px] font-bold"
               :style="{
                 backgroundColor: resolved.primaryVivid,
                 color: resolved.onPrimary,
@@ -188,10 +184,9 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
 
         <!-- Mini Product Card + Functional Status -->
         <div
-          class="flex items-center justify-between gap-3 rounded-xl border p-3"
+          class="flex items-center justify-between gap-3 rounded-xl p-3 shadow-floating"
           :style="{
             backgroundColor: resolved.surfaces.blackElevated,
-            borderColor: `${resolved.primary}40`,
           }"
         >
           <div class="min-w-0">
@@ -204,7 +199,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
               </span>
               <!-- Functional status colors stay invariant across themes -->
               <span
-                class="rounded-md border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-amber-400"
+                class="pill-3d rounded-full bg-amber-500/15 px-2 py-0.5 text-[9px] font-semibold text-amber-400"
               >
                 En cuisine
               </span>
@@ -221,7 +216,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
           </div>
 
           <span
-            class="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold"
+            class="pill-3d inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold"
             :style="{
               backgroundColor: resolved.primaryVivid,
               color: resolved.onPrimary,
@@ -236,12 +231,11 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
       <!-- ADMIN & INVOICE PREVIEW -->
       <div v-else class="space-y-4 p-4">
         <!-- Mini Admin KPI Strip -->
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <div
-            class="rounded-xl border p-3"
+            class="rounded-xl p-3 shadow-floating"
             :style="{
               backgroundColor: resolved.surfaces.blackElevated,
-              borderColor: `${resolved.primary}40`,
             }"
           >
             <p class="text-[10px] opacity-70">Chiffre du jour</p>
@@ -253,15 +247,14 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
             </p>
           </div>
           <div
-            class="rounded-xl border p-3"
+            class="rounded-xl p-3 shadow-floating"
             :style="{
               backgroundColor: resolved.surfaces.blackElevated,
-              borderColor: resolved.lineSubtle,
             }"
           >
             <p class="text-[10px] opacity-70">Statut caisse</p>
             <span
-              class="mt-1.5 inline-flex rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400"
+              class="pill-3d mt-1.5 inline-flex rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400"
             >
               PAYÉE (Invariant)
             </span>
@@ -269,12 +262,12 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
         </div>
 
         <!-- Mini Thermal Receipt Preview -->
-        <div class="overflow-hidden rounded-xl border border-black/15 bg-white text-[#141414] shadow-md">
+        <div class="overflow-hidden rounded-xl bg-white text-[#141414] shadow-floating">
           <div
             class="flex items-center gap-2.5 px-3.5 py-2.5"
             :style="{
               backgroundColor: '#111111',
-              borderBottom: `2px solid ${resolved.primary}`,
+              boxShadow: `inset 0 -2px 0 ${resolved.primary}`,
             }"
           >
             <BrandLogo :src="config.invoiceLogoUrl || config.logoUrl" :alt="config.name" size="sm" />
@@ -300,7 +293,7 @@ const sampleVat = computed(() => computeVATBreakdown(sampleTotal, props.config.v
               <span>Table 04</span>
             </div>
 
-            <div class="flex justify-between border-y border-neutral-200 py-1.5">
+            <div class="flex justify-between py-1.5 shadow-[inset_0_1px_0_rgba(0,0,0,0.08),inset_0_-1px_0_rgba(0,0,0,0.08)]">
               <span>1× Burger Signature</span>
               <span class="font-semibold tabular-nums">
                 {{ formatPrice(sampleTotal, config.currency) }}

@@ -72,16 +72,16 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-primary/30 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="surface-floating w-full max-w-md rounded-2xl p-6 text-ink-main"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
               <div
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border"
+                class="medallion-inset flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                 :class="
                   destructive
-                    ? 'border-rose-500/40 bg-rose-500/15 text-rose-300 light:text-rose-600'
-                    : 'border-primary/35 bg-primary/15 text-gold-text'
+                    ? 'bg-rose-500/15 text-rose-300 shadow-[var(--shadow-inset),0_0_16px_rgb(244_63_94/0.22)] light:text-rose-600'
+                    : 'text-gold-text'
                 "
               >
                 <AlertTriangle class="h-5 w-5" />
@@ -94,7 +94,7 @@ onUnmounted(() => {
               type="button"
               :disabled="loading"
               aria-label="Fermer la boîte de dialogue"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/65 transition hover:bg-surface-elevated hover:text-ink-strong disabled:opacity-40"
+              class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted/75 hover:text-ink-strong disabled:opacity-40"
               @click="emit('cancel')"
             >
               <X class="h-4 w-4" />
@@ -109,7 +109,7 @@ onUnmounted(() => {
             <button
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted transition hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-primary-vivid disabled:opacity-50"
+              class="btn-3d-secondary min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink-strong disabled:opacity-50"
               @click="emit('cancel')"
             >
               {{ cancelLabel }}
@@ -118,11 +118,11 @@ onUnmounted(() => {
               ref="confirmBtn"
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl px-5 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-vivid disabled:opacity-50"
+              class="min-h-[44px] rounded-xl px-5 py-2 text-sm font-semibold transition disabled:opacity-50"
               :class="
                 destructive
-                  ? 'bg-rose-600 text-white hover:bg-rose-500'
-                  : 'bg-primary-vivid text-on-primary hover:bg-primary-light'
+                  ? 'bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-raised hover:brightness-105 active:shadow-pressed'
+                  : 'btn-3d'
               "
               @click="emit('confirm')"
             >

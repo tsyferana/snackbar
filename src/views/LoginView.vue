@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-vue-next';
+import { Lock, Mail } from 'lucide-vue-next';
 import BrandLogo from '@/components/BrandLogo.vue';
+import BaseInput from '@/components/ui/BaseInput.vue';
 import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useAuthStore } from '@/stores/auth.store';
@@ -15,7 +16,6 @@ const { displayName, logoSrc } = useBranding();
 
 const email = ref('');
 const password = ref('');
-const showPassword = ref(false);
 const submitting = ref(false);
 const formError = ref<string | null>(null);
 
@@ -51,9 +51,7 @@ async function handleLogin(): Promise<void> {
 
 <template>
   <section class="flex min-h-screen items-center justify-center bg-surface-page px-4 pt-24 pb-16 transition-colors duration-200">
-    <div
-      class="w-full max-w-md rounded-2xl border border-primary/30 bg-surface-card p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] light:shadow-[0_18px_48px_rgba(28,23,18,0.1)] sm:p-9"
-    >
+    <div class="surface-floating w-full max-w-md rounded-2xl bg-surface-card p-7 sm:p-9">
       <div class="text-center">
         <BrandLogo :src="logoSrc" :alt="displayName" size="lg" class="mx-auto" />
         <h1 class="mt-4 font-display text-4xl tracking-wider text-ink-strong">
@@ -67,90 +65,67 @@ async function handleLogin(): Promise<void> {
       <div
         v-if="formError"
         role="alert"
-        class="mt-6 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
+        class="surface-inset mt-6 rounded-xl bg-rose-500/10 px-4 py-3 text-sm text-rose-200 light:bg-rose-50 light:text-rose-800 shadow-[var(--shadow-error)]"
       >
         {{ formError }}
       </div>
 
       <form class="mt-6 space-y-5" novalidate @submit.prevent="handleLogin">
-        <div>
-          <label for="login-email" class="block text-xs font-semibold tracking-wide text-ink-main">
-            Adresse e-mail
-          </label>
-          <div class="relative mt-2">
-            <Mail
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-              aria-hidden="true"
-            />
-            <input
-              id="login-email"
-              v-model="email"
-              type="email"
-              autocomplete="email"
-              required
-              placeholder="agent@goldenfood.mg"
-              class="min-h-[46px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-4 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            />
-          </div>
-        </div>
+        <BaseInput
+          id="login-email"
+          v-model="email"
+          label="Adresse e-mail"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="agent@goldenfood.mg"
+          :invalid="Boolean(formError)"
+        >
+          <template #prefix>
+            <Mail class="field-icon h-4 w-4 shrink-0 text-primary/85 transition-colors" aria-hidden="true" />
+          </template>
+        </BaseInput>
 
-        <div>
-          <label
-            for="login-password"
-            class="block text-xs font-semibold tracking-wide text-ink-main"
-          >
-            Mot de passe
-          </label>
-          <div class="relative mt-2">
-            <Lock
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-              aria-hidden="true"
-            />
-            <input
-              id="login-password"
-              v-model="password"
-              :type="showPassword ? 'text' : 'password'"
-              autocomplete="current-password"
-              required
-              placeholder="••••••••"
-              class="min-h-[46px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-11 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            />
-            <button
-              type="button"
-              :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
-              class="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted/70 hover:text-gold-text"
-              @click="showPassword = !showPassword"
-            >
-              <EyeOff v-if="showPassword" class="h-4 w-4" aria-hidden="true" />
-              <Eye v-else class="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        <BaseInput
+          id="login-password"
+          v-model="password"
+          label="Mot de passe"
+          type="password"
+          autocomplete="current-password"
+          required
+          password-toggle
+          placeholder="••••••••"
+          :invalid="Boolean(formError)"
+        >
+          <template #prefix>
+            <Lock class="field-icon h-4 w-4 shrink-0 text-primary/85 transition-colors" aria-hidden="true" />
+          </template>
+        </BaseInput>
 
         <button
           type="submit"
           :disabled="submitting"
-          class="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-primary-vivid px-5 py-3 text-sm font-bold text-on-primary shadow-[0_8px_24px_rgb(var(--color-primary-vivid)/0.28)] transition hover:bg-primary-light disabled:opacity-50"
+          class="btn-3d flex min-h-[48px] w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-bold disabled:opacity-50"
         >
           {{ submitting ? 'Connexion en cours...' : 'Se connecter' }}
         </button>
       </form>
 
-      <div class="mt-6 border-t border-line-subtle pt-5">
+      <div class="mt-6 pt-5 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.06)]">
         <p class="text-center text-xs font-medium text-ink-muted/70">
           Accès rapides de démonstration
         </p>
-        <div class="mt-3 grid grid-cols-2 gap-2.5">
+        <div class="mt-3 grid grid-cols-2 gap-3">
           <button
             type="button"
-            class="min-h-[40px] rounded-xl border border-primary/35 bg-surface-elevated px-3 text-xs font-semibold text-gold-text transition hover:border-primary-vivid"
+            class="btn-3d-secondary min-h-[40px] rounded-xl px-3 text-xs font-semibold text-gold-text"
             @click="email = 'admin@goldenfood.mg'; password = 'admin123'"
           >
             Remplir Admin
           </button>
           <button
             type="button"
-            class="min-h-[40px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-main transition hover:border-primary/45"
+            class="btn-3d-secondary min-h-[40px] rounded-xl px-3 text-xs font-semibold text-ink-main"
             @click="email = 'agent@goldenfood.mg'; password = 'agent123'"
           >
             Remplir Agent

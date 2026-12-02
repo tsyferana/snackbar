@@ -6,13 +6,15 @@ import {
   QrCode,
   RefreshCw,
   ScanLine,
-  Search,
 } from 'lucide-vue-next';
 import OrderStatusBadge from '@/components/OrderStatusBadge.vue';
 import PaymentConfirmationModal from '@/components/PaymentConfirmationModal.vue';
 import QRCodeModal from '@/components/QRCodeModal.vue';
 import QRScannerModal from '@/components/QRScannerModal.vue';
 import SkeletonTable from '@/components/SkeletonTable.vue';
+import BaseInput from '@/components/ui/BaseInput.vue';
+import BaseSelect from '@/components/ui/BaseSelect.vue';
+import SearchField from '@/components/ui/SearchField.vue';
 import { usePolling } from '@/composables/usePolling';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { orderService } from '@/services/order.service';
@@ -55,6 +57,19 @@ const uniqueTables = computed(() => {
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
 });
+
+const statusOptions = computed(() => [
+  { label: 'Tous les statuts', value: 'ALL' },
+  ...[...ORDER_STATUS_SEQUENCE, 'CANCELLED' as const].map((s) => ({
+    label: ORDER_STATUS_META[s].label,
+    value: s,
+  })),
+]);
+
+const tableOptions = computed(() => [
+  { label: 'Toutes les tables', value: 'ALL' },
+  ...uniqueTables.value.map((tbl) => ({ label: `Table ${tbl}`, value: tbl })),
+]);
 
 const filteredOrders = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
@@ -232,7 +247,7 @@ onMounted(() => {
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light hover:text-gold-text light:shadow-xs"
+          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="refreshOrders(false)"
         >
           <RefreshCw
@@ -245,7 +260,7 @@ onMounted(() => {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+          class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold"
           @click="scannerOpen = true"
         >
           <ScanLine class="h-4 w-4" aria-hidden="true" />
@@ -255,26 +270,26 @@ onMounted(() => {
     </div>
 
     <!-- Quick Stats -->
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="rounded-xl border border-amber-400/30 bg-surface-card p-4 light:shadow-xs">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div class="surface-floating rounded-2xl bg-surface-card p-4">
         <p class="text-xs text-ink-muted/70">En attente</p>
         <p class="mt-1 font-display text-2xl text-amber-200 tabular-nums light:text-amber-700">
           {{ quickCounts.pending }}
         </p>
       </div>
-      <div class="rounded-xl border border-[#D98C4A]/35 bg-surface-card p-4 light:shadow-xs">
+      <div class="surface-floating rounded-2xl bg-surface-card p-4">
         <p class="text-xs text-ink-muted/70">En cuisine</p>
         <p class="mt-1 font-display text-2xl text-[#F5C596] tabular-nums light:text-[#A35416]">
           {{ quickCounts.preparing }}
         </p>
       </div>
-      <div class="rounded-xl border border-lime-400/30 bg-surface-card p-4 light:shadow-xs">
+      <div class="surface-floating rounded-2xl bg-surface-card p-4">
         <p class="text-xs text-ink-muted/70">Servies</p>
         <p class="mt-1 font-display text-2xl text-lime-200 tabular-nums light:text-lime-700">
           {{ quickCounts.served }}
         </p>
       </div>
-      <div class="rounded-xl border border-emerald-400/30 bg-surface-card p-4 light:shadow-xs">
+      <div class="surface-floating rounded-2xl bg-surface-card p-4">
         <p class="text-xs text-ink-muted/70">Payées</p>
         <p class="mt-1 font-display text-2xl text-emerald-300 tabular-nums light:text-emerald-700">
           {{ quickCounts.paid }}
@@ -283,51 +298,37 @@ onMounted(() => {
     </div>
 
     <!-- Filters Bar -->
-    <div class="grid grid-cols-1 gap-3 rounded-2xl border border-primary/25 bg-surface-card p-4 sm:grid-cols-2 lg:grid-cols-4 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
-      <div class="relative">
-        <Search
-          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-          aria-hidden="true"
-        />
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="N°, table ou plat..."
-          aria-label="Rechercher une commande"
-          class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-        />
-      </div>
+    <div class="surface-raised grid grid-cols-1 gap-3 rounded-2xl bg-surface-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <SearchField
+        v-model="searchQuery"
+        placeholder="N°, table ou plat..."
+        aria-label="Rechercher une commande"
+      />
 
-      <select
-        v-model="statusFilter"
+      <BaseSelect
+        :model-value="statusFilter"
         aria-label="Filtrer par statut"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-      >
-        <option value="ALL">Tous les statuts</option>
-        <option v-for="s in [...ORDER_STATUS_SEQUENCE, 'CANCELLED' as const]" :key="s" :value="s">
-          {{ ORDER_STATUS_META[s].label }}
-        </option>
-      </select>
+        :options="statusOptions"
+        @update:model-value="statusFilter = $event as 'ALL' | OrderStatus"
+      />
 
-      <select
-        v-model="tableFilter"
+      <BaseSelect
+        :model-value="tableFilter"
         aria-label="Filtrer par table"
-        class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-      >
-        <option value="ALL">Toutes les tables</option>
-        <option v-for="tbl in uniqueTables" :key="tbl" :value="tbl">Table {{ tbl }}</option>
-      </select>
+        :options="tableOptions"
+        @update:model-value="tableFilter = String($event)"
+      />
 
-      <div class="flex gap-2">
-        <input
+      <div class="flex items-center gap-2">
+        <BaseInput
           v-model="dateFilter"
           type="date"
           aria-label="Filtrer par date"
-          class="min-h-[44px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
+          class="flex-1"
         />
         <button
           type="button"
-          class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-medium text-ink-muted hover:border-primary/50"
+          class="btn-3d-secondary min-h-[46px] shrink-0 rounded-2xl px-3.5 text-xs font-medium text-ink-muted hover:text-gold-text"
           @click="resetFilters"
         >
           Réinit.
@@ -339,7 +340,7 @@ onMounted(() => {
     <div
       v-if="orderStore.error && orderStore.orders.length === 0"
       role="alert"
-      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200 light:bg-rose-50 light:text-rose-800"
+      class="surface-inset rounded-2xl bg-rose-500/10 p-6 text-center text-sm text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
     >
       {{ orderStore.error }}
     </div>
@@ -350,7 +351,7 @@ onMounted(() => {
     <!-- Empty -->
     <div
       v-else-if="filteredOrders.length === 0"
-      class="rounded-2xl border border-primary/25 bg-surface-card py-14 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="surface-raised rounded-2xl bg-surface-card py-14 text-center"
     >
       <p class="text-base font-semibold text-ink-main">Aucune commande correspondante</p>
       <p class="mt-1 text-xs text-ink-muted/70">
@@ -361,112 +362,114 @@ onMounted(() => {
     <!-- Desktop Table + Mobile Cards -->
     <template v-else>
       <!-- Desktop Table -->
-      <div class="hidden overflow-hidden rounded-2xl border border-primary/25 bg-surface-card lg:block light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
-        <table class="w-full text-left text-sm">
-          <thead class="border-b border-line-subtle bg-surface-elevated text-xs text-gold-text uppercase">
-            <tr>
-              <th class="px-5 py-3.5">N°</th>
-              <th class="px-5 py-3.5">Table</th>
-              <th class="px-5 py-3.5">Articles</th>
-              <th class="px-5 py-3.5">Total TTC</th>
-              <th class="px-5 py-3.5">Statut</th>
-              <th class="px-5 py-3.5">Date</th>
-              <th class="px-5 py-3.5 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-line-subtle">
-            <tr
-              v-for="order in filteredOrders"
-              :key="order.id"
-              class="transition hover:bg-ink-muted/[0.04]"
-            >
-              <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">#{{ order.id }}</td>
-              <td class="px-5 py-4 font-medium text-ink-main">Table {{ order.tableId }}</td>
-              <td class="px-5 py-4 text-xs text-ink-muted/85">
-                <span v-for="(item, i) in order.items.slice(0, 2)" :key="item.productId">
-                  {{ item.quantity }}× {{ item.productName
-                  }}{{ i < Math.min(order.items.length, 2) - 1 ? ', ' : '' }}
-                </span>
-                <span v-if="order.items.length > 2" class="text-gold-text">
-                  +{{ order.items.length - 2 }}
-                </span>
-              </td>
-              <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
-                {{ formatPrice(order.total) }}
-              </td>
-              <td class="px-5 py-4">
-                <OrderStatusBadge :status="order.status" />
-              </td>
-              <td class="px-5 py-4 text-xs text-ink-muted/70 tabular-nums">
-                {{ formatDateTime(order.createdAt) }}
-              </td>
-              <td class="px-5 py-4">
-                <div class="flex items-center justify-end gap-2">
-                  <!-- Valid Transitions Only (Immutable if PAID or CANCELLED) -->
-                  <template v-if="!isOrderImmutable(order.status)">
+      <div class="surface-floating hidden rounded-2xl bg-surface-card lg:block">
+        <div class="overflow-hidden rounded-2xl">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-surface-elevated text-xs text-gold-text uppercase shadow-row-divider">
+              <tr>
+                <th class="px-5 py-3.5">N°</th>
+                <th class="px-5 py-3.5">Table</th>
+                <th class="px-5 py-3.5">Articles</th>
+                <th class="px-5 py-3.5">Total TTC</th>
+                <th class="px-5 py-3.5">Statut</th>
+                <th class="px-5 py-3.5">Date</th>
+                <th class="px-5 py-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="order in filteredOrders"
+                :key="order.id"
+                class="shadow-row-divider transition hover:bg-ink-muted/[0.04]"
+              >
+                <td class="px-5 py-4 font-bold text-ink-strong tabular-nums">#{{ order.id }}</td>
+                <td class="px-5 py-4 font-medium text-ink-main">Table {{ order.tableId }}</td>
+                <td class="px-5 py-4 text-xs text-ink-muted/85">
+                  <span v-for="(item, i) in order.items.slice(0, 2)" :key="item.productId">
+                    {{ item.quantity }}× {{ item.productName
+                    }}{{ i < Math.min(order.items.length, 2) - 1 ? ', ' : '' }}
+                  </span>
+                  <span v-if="order.items.length > 2" class="text-gold-text">
+                    +{{ order.items.length - 2 }}
+                  </span>
+                </td>
+                <td class="px-5 py-4 font-bold text-gold-text tabular-nums">
+                  {{ formatPrice(order.total) }}
+                </td>
+                <td class="px-5 py-4">
+                  <OrderStatusBadge :status="order.status" />
+                </td>
+                <td class="px-5 py-4 text-xs text-ink-muted/70 tabular-nums">
+                  {{ formatDateTime(order.createdAt) }}
+                </td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <!-- Valid Transitions Only (Immutable if PAID or CANCELLED) -->
+                    <template v-if="!isOrderImmutable(order.status)">
+                      <button
+                        v-for="next in getAllowedNextStatuses(order.status)"
+                        :key="next"
+                        type="button"
+                        :disabled="updatingId === order.id"
+                        class="min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition disabled:opacity-40"
+                        :class="
+                          next === 'CANCELLED'
+                            ? 'btn-3d-secondary bg-rose-500/12 text-rose-200 hover:bg-rose-500/20 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100'
+                            : next === 'PAID'
+                              ? 'shadow-raised bg-emerald-500 text-[#0A0A0A] hover:bg-emerald-400'
+                              : 'btn-3d'
+                        "
+                        @click="
+                          next === 'PAID'
+                            ? (paymentOrder = order)
+                            : handleStatusTransition(order, next)
+                        "
+                      >
+                        {{
+                          next === 'CANCELLED'
+                            ? 'Annuler'
+                            : ORDER_STATUS_META[order.status].actionLabel ??
+                              ORDER_STATUS_META[next].label
+                        }}
+                      </button>
+                    </template>
+                    <span v-else class="text-xs text-ink-muted/50">Clôturée</span>
+
                     <button
-                      v-for="next in getAllowedNextStatuses(order.status)"
-                      :key="next"
+                      v-if="canGenerateInvoice(order.status)"
                       type="button"
-                      :disabled="updatingId === order.id"
-                      class="min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition disabled:opacity-40"
-                      :class="
-                        next === 'CANCELLED'
-                          ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 light:bg-rose-50 light:text-rose-700 light:hover:bg-rose-100'
-                          : next === 'PAID'
-                            ? 'bg-emerald-500 text-[#0A0A0A] hover:bg-emerald-400'
-                            : 'bg-primary-vivid text-on-primary hover:bg-primary-light'
-                      "
-                      @click="
-                        next === 'PAID'
-                          ? (paymentOrder = order)
-                          : handleStatusTransition(order, next)
-                      "
+                      title="Télécharger facture PDF"
+                      aria-label="Télécharger facture PDF"
+                      class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-gold-text"
+                      @click="downloadInvoice(order)"
                     >
-                      {{
-                        next === 'CANCELLED'
-                          ? 'Annuler'
-                          : ORDER_STATUS_META[order.status].actionLabel ??
-                            ORDER_STATUS_META[next].label
-                      }}
+                      <FileDown class="h-4 w-4" aria-hidden="true" />
                     </button>
-                  </template>
-                  <span v-else class="text-xs text-ink-muted/50">Clôturée</span>
 
-                  <button
-                    v-if="canGenerateInvoice(order.status)"
-                    type="button"
-                    title="Télécharger facture PDF"
-                    aria-label="Télécharger facture PDF"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-gold-text hover:border-primary-vivid"
-                    @click="downloadInvoice(order)"
-                  >
-                    <FileDown class="h-4 w-4" aria-hidden="true" />
-                  </button>
-
-                  <button
-                    v-if="canGenerateInvoice(order.status)"
-                    type="button"
-                    title="Afficher QR de paiement"
-                    aria-label="Afficher QR de paiement"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface-elevated text-ink-muted hover:border-primary-vivid hover:text-gold-text"
-                    @click="qrModalOrder = order"
-                  >
-                    <QrCode class="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                    <button
+                      v-if="canGenerateInvoice(order.status)"
+                      type="button"
+                      title="Afficher QR de paiement"
+                      aria-label="Afficher QR de paiement"
+                      class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted hover:text-gold-text"
+                      @click="qrModalOrder = order"
+                    >
+                      <QrCode class="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Mobile/Tablet Card View -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:hidden">
         <article
           v-for="order in filteredOrders"
           :key="order.id"
-          class="rounded-2xl border border-primary/25 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+          class="surface-floating rounded-2xl bg-surface-card p-5"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
@@ -480,7 +483,9 @@ onMounted(() => {
             <OrderStatusBadge :status="order.status" compact />
           </div>
 
-          <ul class="mt-3 space-y-1 border-y border-line-subtle py-3 text-xs text-ink-muted/85">
+          <ul
+            class="mt-3 space-y-1 py-3 text-xs text-ink-muted/85 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.05),var(--shadow-row-divider)]"
+          >
             <li v-for="item in order.items" :key="item.productId" class="flex justify-between">
               <span>{{ item.quantity }}× {{ item.productName }}</span>
               <span class="tabular-nums">{{ formatPrice(item.price * item.quantity) }}</span>
@@ -504,10 +509,10 @@ onMounted(() => {
                 class="min-h-[44px] flex-1 rounded-xl px-3 py-2 text-xs font-bold transition"
                 :class="
                   next === 'CANCELLED'
-                    ? 'border border-rose-500/35 bg-rose-500/10 text-rose-200 light:bg-rose-50 light:text-rose-700'
+                    ? 'btn-3d-secondary bg-rose-500/12 text-rose-200 light:bg-rose-50 light:text-rose-700'
                     : next === 'PAID'
-                      ? 'bg-emerald-500 text-[#0A0A0A]'
-                      : 'bg-primary-vivid text-on-primary'
+                      ? 'shadow-raised bg-emerald-500 text-[#0A0A0A]'
+                      : 'btn-3d'
                 "
                 @click="
                   next === 'PAID'
@@ -523,7 +528,7 @@ onMounted(() => {
               v-if="canGenerateInvoice(order.status)"
               type="button"
               aria-label="Télécharger facture PDF"
-              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line-strong bg-surface-elevated px-3 text-gold-text"
+              class="btn-3d-secondary flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 text-gold-text"
               @click="downloadInvoice(order)"
             >
               <FileDown class="h-4 w-4" aria-hidden="true" />
@@ -533,7 +538,7 @@ onMounted(() => {
               v-if="canGenerateInvoice(order.status)"
               type="button"
               aria-label="QR Code"
-              class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line-strong bg-surface-elevated px-3 text-ink-muted"
+              class="btn-3d-secondary flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 text-ink-muted"
               @click="qrModalOrder = order"
             >
               <QrCode class="h-4 w-4" aria-hidden="true" />

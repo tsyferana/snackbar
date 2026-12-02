@@ -78,7 +78,7 @@ onMounted(() => {
 
       <button
         type="button"
-        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-light light:shadow-xs"
+        class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
         @click="loadKitchen(false)"
       >
         <RefreshCw
@@ -97,7 +97,7 @@ onMounted(() => {
 
     <div
       v-else-if="confirmedToStart.length === 0 && preparingOrders.length === 0"
-      class="rounded-2xl border border-primary/25 bg-surface-card py-20 text-center light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]"
+      class="surface-raised rounded-2xl bg-surface-card py-20 text-center"
     >
       <Flame class="mx-auto h-10 w-10 text-primary/65" aria-hidden="true" />
       <h2 class="mt-4 text-lg font-semibold text-ink-main">Aucune commande en cuisine</h2>
@@ -114,14 +114,14 @@ onMounted(() => {
           En cours de préparation ({{ preparingOrders.length }})
         </h2>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           <article
             v-for="order in preparingOrders"
             :key="order.id"
-            class="flex flex-col justify-between rounded-2xl border border-[#D98C4A]/45 bg-surface-card p-5 shadow-lg light:shadow-[0_6px_20px_rgba(28,23,18,0.06)]"
+            class="surface-floating card-3d-hover flex flex-col justify-between rounded-2xl bg-surface-card p-5"
           >
             <div>
-              <div class="flex items-start justify-between gap-3 border-b border-line-subtle pb-3">
+              <div class="flex items-start justify-between gap-3 pb-3 shadow-row-divider">
                 <div>
                   <p class="font-display text-3xl tracking-wider text-ink-strong">
                     #{{ order.id }} · Table {{ order.tableId }}
@@ -137,11 +137,11 @@ onMounted(() => {
                 <li
                   v-for="item in order.items"
                   :key="item.productId"
-                  class="flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
+                  class="surface-inset flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
                 >
                   <span class="font-medium text-ink-main">{{ item.productName }}</span>
                   <span
-                    class="rounded-lg bg-primary-vivid/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums"
+                    class="pill-3d rounded-lg bg-primary-vivid/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums"
                   >
                     × {{ item.quantity }}
                   </span>
@@ -152,7 +152,7 @@ onMounted(() => {
             <button
               type="button"
               :disabled="updatingId === order.id"
-              class="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-[#0A0A0A] transition hover:bg-emerald-400 disabled:opacity-50"
+              class="shadow-raised mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-[#0A0A0A] transition hover:bg-emerald-400 disabled:opacity-50"
               @click="advanceOrder(order, 'SERVED')"
             >
               <CheckCircle2 class="h-5 w-5" aria-hidden="true" />
@@ -168,14 +168,14 @@ onMounted(() => {
           Confirmées à lancer ({{ confirmedToStart.length }})
         </h2>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           <article
             v-for="order in confirmedToStart"
             :key="order.id"
-            class="flex flex-col justify-between rounded-2xl border border-sky-400/35 bg-surface-card p-5 light:shadow-[0_6px_20px_rgba(28,23,18,0.06)]"
+            class="surface-floating card-3d-hover flex flex-col justify-between rounded-2xl bg-surface-card p-5"
           >
             <div>
-              <div class="flex items-start justify-between gap-3 border-b border-line-subtle pb-3">
+              <div class="flex items-start justify-between gap-3 pb-3 shadow-row-divider">
                 <div>
                   <p class="font-display text-3xl tracking-wider text-ink-strong">
                     #{{ order.id }} · Table {{ order.tableId }}
@@ -191,10 +191,10 @@ onMounted(() => {
                 <li
                   v-for="item in order.items"
                   :key="item.productId"
-                  class="flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
+                  class="surface-inset flex items-center justify-between rounded-xl bg-surface-elevated px-3.5 py-2.5 text-sm"
                 >
                   <span class="font-medium text-ink-main">{{ item.productName }}</span>
-                  <span class="text-xs font-bold text-gold-text tabular-nums">
+                  <span class="pill-3d rounded-lg bg-primary-vivid/20 px-2.5 py-0.5 text-xs font-bold text-gold-text tabular-nums">
                     × {{ item.quantity }}
                   </span>
                 </li>
@@ -204,7 +204,7 @@ onMounted(() => {
             <button
               type="button"
               :disabled="updatingId === order.id"
-              class="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-4 py-3 text-sm font-bold text-on-primary transition hover:bg-primary-light disabled:opacity-50"
+              class="btn-3d mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold disabled:opacity-50"
               @click="advanceOrder(order, 'PREPARING')"
             >
               <Flame class="h-5 w-5" aria-hidden="true" />

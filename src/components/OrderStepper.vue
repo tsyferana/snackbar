@@ -38,10 +38,10 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-primary/25 bg-surface-card p-4 shadow-sm sm:p-6">
+  <div class="surface-floating rounded-2xl p-4 sm:p-6">
     <div
       v-if="isCancelled"
-      class="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-200 light:bg-rose-50 light:text-rose-800"
+      class="surface-inset flex items-center gap-3 rounded-xl bg-rose-500/10 p-4 text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
     >
       <XCircle class="h-6 w-6 shrink-0 text-rose-400 light:text-rose-600" />
       <div>
@@ -62,26 +62,25 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
         :key="step"
         class="relative flex flex-col items-center text-center"
       >
-        <!-- Connecting line on desktop -->
+        <!-- Connecting inset track on desktop -->
         <div
           v-if="idx < ORDER_STATUS_SEQUENCE.length - 1"
-          class="pointer-events-none absolute top-5 left-1/2 hidden h-[2px] w-full sm:block"
-          :class="
-            stepState(idx) === 'done'
-              ? 'bg-primary-vivid'
-              : 'bg-line-subtle'
-          "
+          class="surface-inset pointer-events-none absolute top-4.5 left-1/2 hidden h-1.5 w-full overflow-hidden rounded-full sm:block"
           aria-hidden="true"
-        />
+        >
+          <div
+            v-if="stepState(idx) === 'done'"
+            class="h-full w-full bg-primary-vivid shadow-[0_0_8px_rgb(var(--color-primary-vivid)/0.5)]"
+          />
+        </div>
 
         <div
-          class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300"
+          class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300"
           :class="{
-            'border-primary-vivid bg-primary-vivid text-on-primary shadow-[0_0_16px_rgb(var(--color-primary-vivid)/0.45)]':
-              stepState(idx) === 'done',
-            'border-primary-light bg-primary-vivid/20 text-gold-text ring-4 ring-primary-vivid/15':
+            'btn-3d': stepState(idx) === 'done',
+            'bg-bg-elevated text-gold-text shadow-active3d scale-110':
               stepState(idx) === 'active',
-            'border-line-strong bg-surface-elevated text-ink-muted/50':
+            'surface-inset text-ink-muted/50':
               stepState(idx) === 'upcoming',
           }"
         >
@@ -89,7 +88,7 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
         </div>
 
         <span
-          class="mt-2 text-xs font-semibold tracking-wide"
+          class="mt-2.5 text-xs font-semibold tracking-wide"
           :class="{
             'text-gold-text': stepState(idx) === 'active' || stepState(idx) === 'done',
             'text-ink-muted/55': stepState(idx) === 'upcoming',

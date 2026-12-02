@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { AlertCircle } from 'lucide-vue-next';
+import BaseInput from '@/components/ui/BaseInput.vue';
+import BaseTextarea from '@/components/ui/BaseTextarea.vue';
 import type { BrandingConfig } from '@/types/branding';
 
 interface Props {
@@ -24,8 +27,8 @@ function patch<K extends keyof BrandingConfig>(key: K, value: BrandingConfig[K])
   });
 }
 
-function handleVatInput(event: Event): void {
-  const raw = Number((event.target as HTMLInputElement).value);
+function handleVatInput(val: string): void {
+  const raw = Number(val);
   if (!Number.isFinite(raw)) return;
   const clamped = Math.max(0, Math.min(100, raw));
   patch('vatRate', Math.round(clamped * 100) / 10000);
@@ -35,7 +38,7 @@ function handleVatInput(event: Event): void {
 <template>
   <div class="space-y-6">
     <!-- Identité principale -->
-    <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="surface-raised rounded-2xl p-5 sm:p-6">
       <h2 class="font-display text-2xl tracking-wider text-ink-strong">
         IDENTITÉ DE <span class="text-primary">L’ÉTABLISSEMENT</span>
       </h2>
@@ -45,26 +48,24 @@ function handleVatInput(event: Event): void {
 
       <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label for="brand-name" class="block text-xs font-semibold text-ink-main">
-            Nom de l’établissement <span class="text-rose-400">*</span>
-          </label>
-          <input
+          <BaseInput
             id="brand-name"
-            :value="modelValue.name"
-            type="text"
-            maxlength="40"
+            :model-value="modelValue.name"
+            label="Nom de l’établissement"
+            required
+            :maxlength="40"
             placeholder="Golden Food"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:outline-none"
-            :class="
-              errors.name
-                ? 'border-rose-500 focus:border-rose-400'
-                : 'border-line-strong focus:border-primary-vivid'
-            "
-            @input="patch('name', ($event.target as HTMLInputElement).value)"
+            :invalid="Boolean(errors.name)"
+            described-by="brand-name-help"
+            @update:model-value="patch('name', $event)"
           />
-          <div class="mt-1 flex items-center justify-between text-[11px]">
-            <span v-if="errors.name" class="text-rose-300 light:text-rose-700">
-              {{ errors.name }}
+          <div id="brand-name-help" class="mt-1 flex items-center justify-between text-[11px]">
+            <span
+              v-if="errors.name"
+              class="flex items-center gap-1 text-rose-300 light:text-rose-700"
+            >
+              <AlertCircle class="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{{ errors.name }}</span>
             </span>
             <span v-else class="text-ink-muted/55">2 à 40 caractères</span>
             <span class="text-ink-muted/55 tabular-nums">{{ modelValue.name.length }}/40</span>
@@ -72,17 +73,13 @@ function handleVatInput(event: Event): void {
         </div>
 
         <div>
-          <label for="brand-tagline" class="block text-xs font-semibold text-ink-main">
-            Slogan / Tagline
-          </label>
-          <input
+          <BaseInput
             id="brand-tagline"
-            :value="modelValue.tagline"
-            type="text"
-            maxlength="60"
+            :model-value="modelValue.tagline"
+            label="Slogan / Tagline"
+            :maxlength="60"
             placeholder="Restaurant Premium"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('tagline', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('tagline', $event)"
           />
           <p class="mt-1 text-right text-[11px] text-ink-muted/55 tabular-nums">
             {{ modelValue.tagline.length }}/60
@@ -90,66 +87,57 @@ function handleVatInput(event: Event): void {
         </div>
 
         <div class="sm:col-span-2">
-          <label for="brand-badge" class="block text-xs font-semibold text-ink-main">
-            Badge d’accroche (Hero)
-          </label>
-          <input
+          <BaseInput
             id="brand-badge"
-            :value="modelValue.badgeText"
-            type="text"
-            maxlength="55"
+            :model-value="modelValue.badgeText"
+            label="Badge d’accroche (Hero)"
+            :maxlength="55"
             placeholder="L'EXCELLENCE À VOTRE TABLE"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('badgeText', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('badgeText', $event)"
           />
         </div>
 
         <div>
-          <label for="brand-hero-1" class="block text-xs font-semibold text-ink-main">
-            Titre Hero — Ligne 1 (blanc)
-          </label>
-          <input
+          <BaseInput
             id="brand-hero-1"
-            :value="modelValue.heroTitleLine1"
-            type="text"
-            maxlength="24"
+            :model-value="modelValue.heroTitleLine1"
+            label="Titre Hero — Ligne 1 (blanc)"
+            :maxlength="24"
             placeholder="GOLDEN"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('heroTitleLine1', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('heroTitleLine1', $event)"
           />
         </div>
 
         <div>
-          <label for="brand-hero-2" class="block text-xs font-semibold text-ink-main">
-            Titre Hero — Ligne 2 (couleur principale)
-          </label>
-          <input
+          <BaseInput
             id="brand-hero-2"
-            :value="modelValue.heroTitleLine2"
-            type="text"
-            maxlength="24"
+            :model-value="modelValue.heroTitleLine2"
+            label="Titre Hero — Ligne 2 (couleur principale)"
+            :maxlength="24"
             placeholder="SNACK"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('heroTitleLine2', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('heroTitleLine2', $event)"
           />
         </div>
 
         <div class="sm:col-span-2">
-          <label for="brand-subtitle" class="block text-xs font-semibold text-ink-main">
-            Sous-titre d’accueil
-          </label>
-          <textarea
+          <BaseTextarea
             id="brand-subtitle"
-            :value="modelValue.heroSubtitle"
-            rows="2"
-            maxlength="180"
+            :model-value="modelValue.heroSubtitle"
+            label="Sous-titre d’accueil"
+            :rows="2"
+            :maxlength="180"
             placeholder="Une fusion audacieuse entre rapidité et gastronomie..."
-            class="mt-1.5 w-full rounded-xl border border-line-strong bg-surface-elevated p-3 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('heroSubtitle', ($event.target as HTMLTextAreaElement).value)"
+            :invalid="Boolean(errors.heroSubtitle)"
+            described-by="brand-subtitle-help"
+            @update:model-value="patch('heroSubtitle', $event)"
           />
-          <div class="mt-1 flex items-center justify-between text-[11px]">
-            <span v-if="errors.heroSubtitle" class="text-rose-300 light:text-rose-700">
-              {{ errors.heroSubtitle }}
+          <div id="brand-subtitle-help" class="mt-1 flex items-center justify-between text-[11px]">
+            <span
+              v-if="errors.heroSubtitle"
+              class="flex items-center gap-1 text-rose-300 light:text-rose-700"
+            >
+              <AlertCircle class="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{{ errors.heroSubtitle }}</span>
             </span>
             <span v-else class="text-ink-muted/55">Affiché sous le titre principal</span>
             <span class="text-ink-muted/55 tabular-nums">
@@ -161,7 +149,7 @@ function handleVatInput(event: Event): void {
     </div>
 
     <!-- Coordonnées & Facturation -->
-    <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="surface-raised rounded-2xl p-5 sm:p-6">
       <h2 class="font-display text-2xl tracking-wider text-ink-strong">
         COORDONNÉES & <span class="text-primary">FACTURATION</span>
       </h2>
@@ -171,96 +159,71 @@ function handleVatInput(event: Event): void {
 
       <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <label for="brand-address" class="block text-xs font-semibold text-ink-main">
-            Adresse complète
-          </label>
-          <input
+          <BaseInput
             id="brand-address"
-            :value="modelValue.address"
-            type="text"
-            maxlength="140"
+            :model-value="modelValue.address"
+            label="Adresse complète"
+            :maxlength="140"
             placeholder="Avenue de l’Indépendance, Antananarivo 101"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('address', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('address', $event)"
           />
         </div>
 
         <div>
-          <label for="brand-phone" class="block text-xs font-semibold text-ink-main">
-            Téléphone
-          </label>
-          <input
+          <BaseInput
             id="brand-phone"
-            :value="modelValue.phone"
+            :model-value="modelValue.phone"
+            label="Téléphone"
             type="tel"
-            maxlength="32"
+            :maxlength="32"
             placeholder="+261 34 88 450 12"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('phone', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('phone', $event)"
           />
         </div>
 
         <div>
-          <label for="brand-email" class="block text-xs font-semibold text-ink-main">
-            E-mail de contact
-          </label>
-          <input
+          <BaseInput
             id="brand-email"
-            :value="modelValue.email"
+            :model-value="modelValue.email"
+            label="E-mail de contact"
             type="email"
-            maxlength="80"
+            :maxlength="80"
             placeholder="service@goldenfood.mg"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:outline-none"
-            :class="
-              errors.email
-                ? 'border-rose-500 focus:border-rose-400'
-                : 'border-line-strong focus:border-primary-vivid'
-            "
-            @input="patch('email', ($event.target as HTMLInputElement).value)"
+            :error="errors.email ?? null"
+            @update:model-value="patch('email', $event)"
           />
-          <p v-if="errors.email" class="mt-1 text-[11px] text-rose-300 light:text-rose-700">
-            {{ errors.email }}
-          </p>
         </div>
 
         <div class="sm:col-span-2">
-          <label for="brand-hours" class="block text-xs font-semibold text-ink-main">
-            Horaires d’ouverture
-          </label>
-          <input
+          <BaseInput
             id="brand-hours"
-            :value="modelValue.hours"
-            type="text"
-            maxlength="80"
+            :model-value="modelValue.hours"
+            label="Horaires d’ouverture"
+            :maxlength="80"
             placeholder="Ouvert tous les jours · 10h00 – 23h30"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('hours', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('hours', $event)"
           />
         </div>
 
         <div>
-          <label for="brand-currency" class="block text-xs font-semibold text-ink-main">
-            Devise affichée
-          </label>
-          <input
+          <BaseInput
             id="brand-currency"
-            :value="modelValue.currency"
-            type="text"
-            maxlength="8"
+            :model-value="modelValue.currency"
+            label="Devise affichée"
+            :maxlength="8"
             placeholder="Ar"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong focus:border-primary-vivid focus:outline-none"
-            @input="patch('currency', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('currency', $event)"
           />
-          <div class="mt-2 flex flex-wrap gap-1.5">
+          <div class="mt-2.5 flex flex-wrap gap-2">
             <button
               v-for="curr in CURRENCY_SUGGESTIONS"
               :key="curr"
               type="button"
-              class="rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition"
+              class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition"
               :class="
                 modelValue.currency === curr
-                  ? 'border-primary bg-primary/20 text-gold-text'
-                  : 'border-line-subtle bg-surface-elevated text-ink-muted/80 hover:border-primary/40'
+                  ? 'bg-primary/20 text-gold-text shadow-active3d'
+                  : 'btn-3d-secondary text-ink-muted/85'
               "
               @click="patch('currency', curr)"
             >
@@ -270,36 +233,28 @@ function handleVatInput(event: Event): void {
         </div>
 
         <div>
-          <label for="brand-vat" class="block text-xs font-semibold text-ink-main">
-            Taux de TVA (%)
-          </label>
-          <input
+          <BaseInput
             id="brand-vat"
-            :value="vatPercent"
+            :model-value="vatPercent"
+            label="Taux de TVA (%)"
             type="number"
             min="0"
             max="100"
             step="0.5"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong tabular-nums focus:border-primary-vivid focus:outline-none"
-            @input="handleVatInput"
+            tabular
+            help-text="Appliqué au calcul HT / TVA sur le panier et les factures PDF."
+            @update:model-value="handleVatInput"
           />
-          <p class="mt-1 text-[11px] text-ink-muted/60">
-            Appliqué au calcul HT / TVA sur le panier et les factures PDF.
-          </p>
         </div>
 
         <div class="sm:col-span-2">
-          <label for="brand-thanks" class="block text-xs font-semibold text-ink-main">
-            Message de remerciement sur facture
-          </label>
-          <input
+          <BaseInput
             id="brand-thanks"
-            :value="modelValue.thankYouMessage"
-            type="text"
-            maxlength="80"
+            :model-value="modelValue.thankYouMessage"
+            label="Message de remerciement sur facture"
+            :maxlength="80"
             placeholder="Merci de votre visite"
-            class="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated px-3.5 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-            @input="patch('thankYouMessage', ($event.target as HTMLInputElement).value)"
+            @update:model-value="patch('thankYouMessage', $event)"
           />
         </div>
       </div>

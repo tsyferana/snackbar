@@ -79,14 +79,14 @@ function handleLogout(): void {
     :class="
       isOverDarkHero
         ? 'bg-gradient-to-b from-black/80 via-black/45 to-transparent py-4'
-        : 'border-b border-primary/20 bg-surface-card/92 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)] light:shadow-[0_8px_28px_rgba(28,23,18,0.08)] backdrop-blur-xl'
+        : 'surface-raised bg-surface-card/92 py-2.5 backdrop-blur-xl'
     "
   >
     <div class="flex w-full items-center justify-between gap-6 px-4 sm:px-8 lg:px-12">
       <!-- Brand Zone -->
       <RouterLink
         to="/"
-        class="group flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-vivid"
+        class="group flex shrink-0 items-center gap-3 rounded-xl"
       >
         <BrandLogo
           :src="logoSrc"
@@ -109,7 +109,7 @@ function handleLogout(): void {
       >
         <RouterLink
           to="/"
-          class="relative shrink-0 py-1 whitespace-nowrap transition-colors"
+          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
             route.name === 'home'
               ? isOverDarkHero
@@ -125,7 +125,7 @@ function handleLogout(): void {
         <RouterLink
           v-if="auth.isClient"
           to="/menu"
-          class="relative shrink-0 py-1 whitespace-nowrap transition-colors"
+          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
             route.name === 'menu'
               ? isOverDarkHero
@@ -141,7 +141,7 @@ function handleLogout(): void {
         <RouterLink
           v-if="auth.isClient"
           to="/cart"
-          class="relative shrink-0 py-1 whitespace-nowrap transition-colors"
+          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
             route.name === 'cart'
               ? isOverDarkHero
@@ -157,7 +157,7 @@ function handleLogout(): void {
         <RouterLink
           v-if="auth.isClient"
           to="/order-status"
-          class="relative shrink-0 py-1 whitespace-nowrap transition-colors"
+          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
             route.name === 'order-status'
               ? isOverDarkHero
@@ -172,7 +172,7 @@ function handleLogout(): void {
         </RouterLink>
         <RouterLink
           :to="auth.isStaff ? '/admin/dashboard' : '/login'"
-          class="relative shrink-0 py-1 whitespace-nowrap transition-colors"
+          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
             route.name === 'login'
               ? isOverDarkHero
@@ -188,16 +188,16 @@ function handleLogout(): void {
       </nav>
 
       <!-- Right Actions -->
-      <div class="flex shrink-0 items-center gap-2.5">
+      <div class="flex shrink-0 items-center gap-3">
         <button
           type="button"
           :aria-label="ui.theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
           :title="ui.theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
-          class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition focus-visible:outline-2 focus-visible:outline-primary-vivid"
+          class="btn-3d-secondary flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl"
           :class="
             isOverDarkHero
-              ? 'border-primary/35 bg-black/50 text-primary-light hover:border-primary-light'
-              : 'border-primary/35 bg-surface-elevated text-gold-text hover:border-primary-vivid'
+              ? '!bg-black/65 !text-primary-light backdrop-blur-md'
+              : 'text-gold-text'
           "
           @click="ui.toggleTheme()"
         >
@@ -207,11 +207,11 @@ function handleLogout(): void {
 
         <button
           type="button"
-          class="hidden min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold tracking-wide whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-primary-vivid sm:inline-flex"
+          class="btn-3d-secondary hidden min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold tracking-wide whitespace-nowrap sm:inline-flex"
           :class="
             isOverDarkHero
-              ? 'border-primary/35 bg-black/50 text-white hover:border-primary-light hover:text-primary-light'
-              : 'border-primary/35 bg-surface-elevated text-ink-main hover:border-primary-vivid hover:text-gold-text'
+              ? '!bg-black/65 !text-white hover:!text-primary-light backdrop-blur-md'
+              : 'text-ink-main hover:text-gold-text'
           "
           @click="handleTableAction"
         >
@@ -222,14 +222,14 @@ function handleLogout(): void {
           v-if="auth.isClient"
           type="button"
           aria-label="Ouvrir le panier"
-          class="relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-primary-vivid px-3.5 py-2 text-xs font-bold whitespace-nowrap text-on-primary shadow-[0_4px_18px_rgb(var(--color-primary-vivid)/0.3)] transition hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-vivid"
+          class="btn-3d relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap"
           @click="handleCartAction"
         >
           <ShoppingBag class="h-4 w-4 shrink-0" aria-hidden="true" />
           <span class="hidden sm:inline">Panier</span>
           <span
             v-if="cart.totalItems > 0"
-            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-bg-deep px-1.5 text-[11px] font-bold text-primary-light tabular-nums"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-bg-deep px-1.5 text-[11px] font-bold text-primary-light tabular-nums shadow-inset3d"
           >
             {{ cart.totalItems }}
           </span>
@@ -240,11 +240,11 @@ function handleLogout(): void {
           type="button"
           aria-label="Changer ou quitter la table"
           title="Quitter la session table"
-          class="hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition hover:border-rose-400/40 hover:text-rose-400 md:inline-flex"
+          class="btn-3d-secondary hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl hover:text-rose-400 md:inline-flex"
           :class="
             isOverDarkHero
-              ? 'border-white/15 bg-black/45 text-white/80'
-              : 'border-line-subtle bg-surface-elevated text-ink-muted/75'
+              ? '!bg-black/60 !text-white/85 backdrop-blur-md'
+              : 'text-ink-muted/80'
           "
           @click="handleLogout"
         >
@@ -254,11 +254,11 @@ function handleLogout(): void {
         <!-- Mobile hamburger -->
         <button
           type="button"
-          class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition hover:border-primary-vivid md:hidden"
+          class="btn-3d-secondary flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl md:hidden"
           :class="
             isOverDarkHero
-              ? 'border-primary/35 bg-black/55 text-white'
-              : 'border-primary/30 bg-surface-elevated text-ink-main'
+              ? '!bg-black/65 !text-white backdrop-blur-md'
+              : 'text-ink-main'
           "
           :aria-expanded="mobileMenuOpen"
           aria-label="Ouvrir le menu de navigation"
@@ -281,12 +281,12 @@ function handleLogout(): void {
     >
       <div
         v-if="mobileMenuOpen"
-        class="border-t border-primary/20 bg-surface-card/95 px-4 py-4 backdrop-blur-xl md:hidden"
+        class="surface-floating mt-2 mx-3 rounded-2xl bg-surface-card/95 px-4 py-4 backdrop-blur-xl md:hidden"
       >
         <nav class="flex flex-col gap-2" aria-label="Navigation mobile">
           <RouterLink
             to="/"
-            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main hover:bg-surface-elevated"
+            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
             Accueil
@@ -294,7 +294,7 @@ function handleLogout(): void {
           <RouterLink
             v-if="auth.isClient"
             to="/menu"
-            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main hover:bg-surface-elevated"
+            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
             La Carte
@@ -302,7 +302,7 @@ function handleLogout(): void {
           <RouterLink
             v-if="auth.isClient"
             to="/cart"
-            class="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-ink-main hover:bg-surface-elevated"
+            class="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
             <span>Panier</span>
@@ -313,21 +313,21 @@ function handleLogout(): void {
           <RouterLink
             v-if="auth.isClient"
             to="/order-status"
-            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main hover:bg-surface-elevated"
+            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
             Suivi de commande
           </RouterLink>
           <button
             type="button"
-            class="flex min-h-[44px] items-center rounded-xl border border-primary/30 bg-surface-elevated px-3.5 text-left text-sm font-semibold text-gold-text"
+            class="btn-3d-secondary flex min-h-[44px] items-center rounded-xl px-3.5 text-left text-sm font-semibold text-gold-text"
             @click="handleTableAction"
           >
             {{ activeTableLabel }}
           </button>
           <RouterLink
             :to="auth.isStaff ? '/admin/dashboard' : '/login'"
-            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-muted/85 hover:bg-surface-elevated"
+            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-muted/85 transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
             {{ auth.isStaff ? 'Tableau de bord Admin' : 'Connexion Équipe' }}

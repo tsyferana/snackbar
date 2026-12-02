@@ -18,13 +18,13 @@ const result = computed(() => evaluateContrast(props.foreground, props.backgroun
 
 <template>
   <div
-    class="inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs"
+    class="pill-3d inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs"
     :class="
       result.levelAA
-        ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-200 light:bg-emerald-500/10 light:text-emerald-800'
+        ? 'bg-emerald-500/12 text-emerald-200 light:bg-emerald-500/10 light:text-emerald-800'
         : result.levelLargeAA
-          ? 'border-amber-500/40 bg-amber-500/15 text-amber-200 light:bg-amber-500/10 light:text-amber-800'
-          : 'border-rose-500/45 bg-rose-500/15 text-rose-200 light:bg-rose-50 light:text-rose-800'
+          ? 'bg-amber-500/15 text-amber-200 light:bg-amber-500/10 light:text-amber-800'
+          : 'bg-rose-500/15 text-rose-200 light:bg-rose-50 light:text-rose-800'
     "
   >
     <CheckCircle2 v-if="result.levelAA" class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

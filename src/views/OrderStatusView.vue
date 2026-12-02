@@ -155,7 +155,7 @@ onMounted(() => {
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main hover:border-primary-vivid hover:text-gold-text"
+          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
           @click="fetchStatus(false)"
         >
           <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
@@ -166,7 +166,7 @@ onMounted(() => {
       <!-- Loading -->
       <div
         v-if="loading && !order"
-        class="rounded-2xl border border-primary/20 bg-surface-card p-6"
+        class="surface-raised rounded-2xl bg-surface-card p-6"
       >
         <SkeletonLoader :lines="5" />
       </div>
@@ -175,13 +175,13 @@ onMounted(() => {
       <div
         v-else-if="errorMessage && !order"
         role="alert"
-        class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-8 text-center light:bg-rose-50"
+        class="surface-inset rounded-2xl bg-rose-500/10 p-8 text-center shadow-[var(--shadow-error)] light:bg-rose-50"
       >
         <UtensilsCrossed class="mx-auto h-10 w-10 text-rose-400 light:text-rose-600" aria-hidden="true" />
         <p class="mt-3 text-base font-semibold text-rose-200 light:text-rose-800">{{ errorMessage }}</p>
         <button
           type="button"
-          class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-5 py-2.5 text-xs font-bold text-on-primary"
+          class="btn-3d mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
           @click="router.push('/menu')"
         >
           Retour à la carte
@@ -196,8 +196,8 @@ onMounted(() => {
         </div>
 
         <!-- Order Summary Card -->
-        <div class="rounded-2xl border border-primary/25 bg-surface-card p-6 light:shadow-[0_8px_28px_rgba(28,23,18,0.06)]">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line-subtle pb-4">
+        <div class="surface-floating rounded-2xl bg-surface-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 shadow-row-divider">
             <div>
               <h2 class="font-display text-3xl tracking-wider text-ink-strong">
                 COMMANDE <span class="text-primary">#{{ order.id }}</span>
@@ -213,12 +213,14 @@ onMounted(() => {
             {{ ORDER_STATUS_META[order.status]?.description }}
           </p>
 
-          <div class="mt-5 grid grid-cols-1 gap-8 border-t border-line-subtle pt-5 lg:grid-cols-12">
-            <ul class="divide-y divide-line-subtle border-b border-line-subtle lg:col-span-7 lg:border-b-0">
+          <div
+            class="mt-5 grid grid-cols-1 gap-8 pt-5 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.06)] lg:grid-cols-12"
+          >
+            <ul class="lg:col-span-7">
               <li
                 v-for="item in order.items"
                 :key="item.productId"
-                class="flex items-center justify-between gap-3 py-3 text-sm"
+                class="flex items-center justify-between gap-3 py-3 text-sm shadow-row-divider"
               >
                 <span class="text-ink-main">
                   <strong class="text-gold-text tabular-nums">{{ item.quantity }}×</strong>
@@ -230,7 +232,7 @@ onMounted(() => {
               </li>
             </ul>
 
-            <div class="flex flex-col justify-between rounded-xl border border-line-subtle bg-surface-elevated/70 p-5 lg:col-span-5">
+            <div class="surface-inset flex flex-col justify-between rounded-xl bg-surface-elevated/70 p-5 lg:col-span-5">
               <div class="space-y-1.5 text-xs text-ink-muted/80 tabular-nums">
                 <div class="flex justify-between">
                   <span>Sous-total HT</span>
@@ -240,7 +242,9 @@ onMounted(() => {
                   <span>TVA ({{ Math.round(vatRate * 100) }}%)</span>
                   <span>{{ formatPrice(vat.vatAmount) }}</span>
                 </div>
-                <div class="flex justify-between border-t border-line-subtle pt-2.5 text-lg font-bold text-gold-text">
+                <div
+                  class="flex justify-between pt-2.5 text-lg font-bold text-gold-text shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.06)]"
+                >
                   <span>Total TTC</span>
                   <span>{{ formatPrice(vat.totalTTC) }}</span>
                 </div>
@@ -253,8 +257,8 @@ onMounted(() => {
                   class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition"
                   :class="
                     invoiceReady
-                      ? 'bg-primary-vivid text-on-primary hover:bg-primary-light'
-                      : 'cursor-not-allowed border border-line-subtle bg-surface-card text-ink-muted/45'
+                      ? 'btn-3d'
+                      : 'surface-inset cursor-not-allowed text-ink-muted/45'
                   "
                   @click="handleDownloadInvoice"
                 >
@@ -273,7 +277,7 @@ onMounted(() => {
                 <button
                   v-if="invoiceReady"
                   type="button"
-                  class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2.5 text-xs font-semibold text-gold-text hover:border-primary-vivid"
+                  class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-gold-text"
                   @click="qrOpen = true"
                 >
                   <QrCode class="h-4 w-4" aria-hidden="true" />
@@ -282,7 +286,7 @@ onMounted(() => {
 
                 <button
                   type="button"
-                  class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong bg-surface-card px-4 py-2.5 text-xs font-semibold text-ink-main hover:border-primary/45"
+                  class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-ink-main"
                   @click="handleReorder"
                 >
                   <RotateCcw class="h-4 w-4" aria-hidden="true" />

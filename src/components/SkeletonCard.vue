@@ -14,16 +14,16 @@ withDefaults(
     <div
       v-for="n in count"
       :key="n"
-      class="overflow-hidden rounded-2xl border border-primary/15 bg-surface-card"
+      class="surface-floating rounded-2xl"
     >
-      <div class="aspect-[4/3] w-full animate-pulse bg-surface-elevated" />
+      <div class="shimmer-inset aspect-[4/3] w-full rounded-t-2xl" />
       <div class="space-y-3 p-5">
-        <div class="h-3 w-20 animate-pulse rounded bg-ink-muted/15" />
-        <div class="h-5 w-3/4 animate-pulse rounded bg-ink-muted/15" />
-        <div class="h-3 w-full animate-pulse rounded bg-ink-muted/10" />
+        <div class="shimmer-inset h-3 w-20 rounded-full" />
+        <div class="shimmer-inset h-5 w-3/4 rounded-lg" />
+        <div class="shimmer-inset h-3 w-full rounded-lg" />
         <div class="flex items-center justify-between pt-2">
-          <div class="h-5 w-24 animate-pulse rounded bg-primary/20" />
-          <div class="h-10 w-28 animate-pulse rounded-xl bg-ink-muted/15" />
+          <div class="shimmer-inset h-5 w-24 rounded-lg" />
+          <div class="shimmer-inset h-10 w-28 rounded-xl" />
         </div>
       </div>
     </div>

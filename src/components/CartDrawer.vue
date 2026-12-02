@@ -52,9 +52,9 @@ onUnmounted(() => {
         @click.self="ui.closeCartDrawer()"
       >
         <div
-          class="flex h-full w-full max-w-md flex-col border-l border-primary/30 bg-surface-card text-ink-main shadow-2xl"
+          class="surface-floating flex h-full w-full max-w-md flex-col bg-surface-card text-ink-main"
         >
-          <div class="flex items-center justify-between border-b border-line-subtle px-6 py-5">
+          <div class="flex items-center justify-between px-6 py-5 shadow-row-divider">
             <div class="flex items-center gap-3">
               <ShoppingBag class="h-5 w-5 text-primary-vivid" aria-hidden="true" />
               <h2 id="cart-drawer-title" class="font-display text-2xl tracking-wider text-ink-strong">
@@ -64,7 +64,7 @@ onUnmounted(() => {
             <button
               type="button"
               aria-label="Fermer le panier"
-              class="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-surface-elevated text-ink-muted/80 hover:text-ink-strong"
+              class="btn-3d-secondary flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted/80 hover:text-ink-strong"
               @click="ui.closeCartDrawer()"
             >
               <X class="h-4 w-4" aria-hidden="true" />
@@ -84,7 +84,7 @@ onUnmounted(() => {
               <li
                 v-for="entry in cart.items"
                 :key="entry.product.id"
-                class="flex items-center justify-between gap-3 rounded-xl border border-line-subtle bg-surface-elevated p-3.5"
+                class="surface-raised flex items-center justify-between gap-3 rounded-2xl p-3.5"
               >
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-semibold text-ink-main">
@@ -101,7 +101,7 @@ onUnmounted(() => {
                     type="button"
                     aria-label="Diminuer la quantité"
                     :disabled="entry.quantity <= 1"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-subtle bg-surface-card text-ink-muted disabled:opacity-35"
+                    class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted disabled:opacity-35"
                     @click="cart.decrementOrKeepMin(entry.product.id)"
                   >
                     <Minus class="h-3.5 w-3.5" />
@@ -113,7 +113,7 @@ onUnmounted(() => {
                     type="button"
                     aria-label="Augmenter la quantité"
                     :disabled="entry.quantity >= entry.product.stock"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line-subtle bg-surface-card text-ink-muted disabled:opacity-35"
+                    class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted disabled:opacity-35"
                     @click="cart.updateQuantity(entry.product.id, entry.quantity + 1)"
                   >
                     <Plus class="h-3.5 w-3.5" />
@@ -121,7 +121,7 @@ onUnmounted(() => {
                   <button
                     type="button"
                     aria-label="Retirer du panier"
-                    class="ml-1 flex h-9 w-9 items-center justify-center rounded-lg text-rose-400 light:text-rose-600 hover:bg-rose-500/15"
+                    class="btn-3d-secondary ml-1 flex h-9 w-9 items-center justify-center rounded-xl text-rose-400 light:text-rose-600 hover:bg-rose-500/15"
                     @click="cart.removeItem(entry.product.id)"
                   >
                     <Trash2 class="h-4 w-4" />
@@ -131,7 +131,10 @@ onUnmounted(() => {
             </ul>
           </div>
 
-          <div v-if="cart.items.length > 0" class="border-t border-line-subtle bg-surface-section p-6">
+          <div
+            v-if="cart.items.length > 0"
+            class="bg-surface-section p-6 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.05),0_-8px_20px_rgb(var(--shadow-dark)/0.25)]"
+          >
             <div class="space-y-1.5 text-xs text-ink-muted/80 tabular-nums">
               <div class="flex justify-between">
                 <span>Sous-total HT</span>
@@ -149,7 +152,7 @@ onUnmounted(() => {
 
             <button
               type="button"
-              class="mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-primary-vivid px-5 py-3 text-sm font-bold text-on-primary transition hover:bg-primary-light"
+              class="btn-3d mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold"
               @click="goToCart"
             >
               <span>Valider ma commande</span>

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { RefreshCw, RotateCcw, Search, ShoppingBag, UtensilsCrossed } from 'lucide-vue-next';
+import { RefreshCw, RotateCcw, ShoppingBag, UtensilsCrossed } from 'lucide-vue-next';
 import ProductCard from '@/components/ProductCard.vue';
 import SkeletonCard from '@/components/SkeletonCard.vue';
+import SearchField from '@/components/ui/SearchField.vue';
 import { useDebounce } from '@/composables/useDebounce';
 import { usePolling } from '@/composables/usePolling';
 import { useScrollPosition } from '@/composables/useScrollPosition';
@@ -89,7 +90,7 @@ onMounted(() => {
 
           <button
             type="button"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/35 bg-surface-card px-4 py-2 text-xs font-semibold text-ink-main transition hover:border-primary-vivid hover:text-gold-text"
+            class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
             @click="loadCatalog(false)"
           >
             <RefreshCw
@@ -102,7 +103,7 @@ onMounted(() => {
 
           <button
             type="button"
-            class="hidden min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-4 py-2 text-xs font-bold text-on-primary transition hover:bg-primary-light sm:inline-flex"
+            class="btn-3d hidden min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold sm:inline-flex"
             @click="router.push('/cart')"
           >
             <ShoppingBag class="h-4 w-4" aria-hidden="true" />
@@ -116,27 +117,22 @@ onMounted(() => {
         class="sticky top-16 z-30 -mx-4 mb-8 px-4 py-3 transition-shadow duration-200 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12"
         :class="
           isScrolled
-            ? 'border-y border-primary/20 bg-surface-page/92 shadow-[0_12px_30px_rgba(0,0,0,0.45)] light:shadow-[0_10px_24px_rgba(28,23,18,0.08)] backdrop-blur-xl'
+            ? 'shadow-raised bg-surface-page/92 backdrop-blur-xl'
             : 'bg-surface-page/85'
         "
       >
         <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div class="relative w-full md:max-w-md">
-            <Search
-              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/85"
-              aria-hidden="true"
-            />
-            <input
+          <div class="w-full md:max-w-md">
+            <SearchField
               v-model="localSearch"
-              type="search"
+              rounded="full"
               placeholder="Rechercher un plat, burger, boisson..."
               aria-label="Rechercher dans la carte"
-              class="min-h-[44px] w-full rounded-xl border border-primary/30 bg-surface-card pr-4 pl-10 text-sm text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
             />
           </div>
 
           <div
-            class="scroll-fade-x flex items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x"
+            class="scroll-fade-x flex items-center gap-2.5 overflow-x-auto px-1 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x"
             role="tablist"
             aria-label="Filtrer par catégorie"
           >
@@ -149,8 +145,8 @@ onMounted(() => {
               class="min-h-[40px] shrink-0 snap-start rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap transition"
               :class="
                 productStore.selectedCategory === cat
-                  ? 'bg-primary-vivid text-on-primary shadow-[0_4px_14px_rgb(var(--color-primary-vivid)/0.3)]'
-                  : 'border border-line-subtle bg-surface-card text-ink-muted/85 hover:border-primary/45 hover:text-gold-text'
+                  ? 'bg-primary-vivid text-on-primary shadow-active3d'
+                  : 'surface-inset text-ink-muted/85 hover:text-gold-text'
               "
               @click="productStore.selectedCategory = cat"
             >
@@ -164,12 +160,12 @@ onMounted(() => {
       <div
         v-if="productStore.error && productStore.products.length === 0"
         role="alert"
-        class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-8 text-center"
+        class="surface-inset rounded-2xl bg-rose-500/10 p-8 text-center shadow-[var(--shadow-error)]"
       >
         <p class="text-base font-semibold text-rose-200 light:text-rose-800">{{ productStore.error }}</p>
         <button
           type="button"
-          class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-5 py-2 text-xs font-bold text-on-primary"
+          class="btn-3d mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2 text-xs font-bold"
           @click="loadCatalog(false)"
         >
           Réessayer
@@ -182,7 +178,7 @@ onMounted(() => {
       <!-- Empty State -->
       <div
         v-else-if="productStore.filteredProducts.length === 0"
-        class="rounded-2xl border border-primary/25 bg-surface-card px-6 py-16 text-center"
+        class="surface-raised rounded-2xl bg-surface-card px-6 py-16 text-center"
       >
         <UtensilsCrossed class="mx-auto h-10 w-10 text-primary/60" aria-hidden="true" />
         <h2 class="mt-4 text-lg font-semibold text-ink-main">Aucun plat trouvé</h2>
@@ -191,7 +187,7 @@ onMounted(() => {
         </p>
         <button
           type="button"
-          class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-vivid px-5 py-2.5 text-xs font-bold text-on-primary transition hover:bg-primary-light"
+          class="btn-3d mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
           @click="handleResetFilters"
         >
           <RotateCcw class="h-4 w-4" aria-hidden="true" />
@@ -234,7 +230,7 @@ onMounted(() => {
       <div v-if="cart.totalItems > 0" class="fixed right-4 bottom-4 z-40 sm:hidden">
         <button
           type="button"
-          class="flex min-h-[48px] items-center gap-2.5 rounded-full bg-primary-vivid px-5 py-3 text-xs font-bold text-on-primary shadow-[0_10px_28px_rgb(var(--color-primary-vivid)/0.45)]"
+          class="btn-3d flex min-h-[48px] items-center gap-2.5 rounded-full px-5 py-3 text-xs font-bold"
           @click="router.push('/cart')"
         >
           <ShoppingBag class="h-4 w-4" aria-hidden="true" />

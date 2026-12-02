@@ -9,6 +9,7 @@ import {
 } from 'lucide-vue-next';
 import BrandLogo from '@/components/BrandLogo.vue';
 import LogoCropper from '@/components/settings/LogoCropper.vue';
+import BaseInput from '@/components/ui/BaseInput.vue';
 import {
   fileToSafeDataUrl,
   isSafeImageUrl,
@@ -120,7 +121,7 @@ function handleCropConfirm(cropped: string): void {
 
 <template>
   <div class="space-y-6">
-    <div class="rounded-2xl border border-primary/25 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="surface-raised rounded-2xl p-5 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="font-display text-2xl tracking-wider text-ink-strong">
@@ -134,7 +135,7 @@ function handleCropConfirm(cropped: string): void {
         <button
           v-if="logoUrl"
           type="button"
-          class="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-muted transition hover:border-rose-400/50 hover:text-rose-300 light:hover:text-rose-700"
+          class="btn-3d-secondary inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-ink-muted hover:text-rose-300 light:hover:text-rose-700"
           @click="emit('update:logoUrl', null)"
         >
           <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
@@ -145,14 +146,14 @@ function handleCropConfirm(cropped: string): void {
       <div
         v-if="errorMessage"
         role="alert"
-        class="mt-4 rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 light:bg-rose-50 light:text-rose-800"
+        class="mt-4 rounded-xl bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
       >
         {{ errorMessage }}
       </div>
 
       <!-- Dark & Light Side-by-Side Previews -->
       <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="rounded-xl border border-white/15 bg-[#0A0A0A] p-4 text-center">
+        <div class="rounded-xl bg-[#0A0A0A] p-4 text-center shadow-inset3d">
           <p class="mb-3 text-[11px] font-semibold tracking-wider text-white/60 uppercase">
             Rendu sur fond sombre
           </p>
@@ -164,7 +165,7 @@ function handleCropConfirm(cropped: string): void {
           </div>
         </div>
 
-        <div class="rounded-xl border border-black/15 bg-[#FAF6EE] p-4 text-center">
+        <div class="rounded-xl bg-[#FAF6EE] p-4 text-center shadow-inset3d">
           <p class="mb-3 text-[11px] font-semibold tracking-wider text-[#4A4239] uppercase">
             Rendu sur fond clair
           </p>
@@ -177,19 +178,15 @@ function handleCropConfirm(cropped: string): void {
         </div>
       </div>
 
-      <!-- Drag & Drop Upload Zone -->
+      <!-- Drag & Drop Upload Zone (Inset) -->
       <label
-        class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-7 text-center transition"
-        :class="
-          dragging
-            ? 'border-primary-vivid bg-primary/10'
-            : 'border-primary/35 bg-surface-elevated/60 hover:border-primary-light'
-        "
+        class="surface-inset mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl px-5 py-7 text-center transition"
+        :class="dragging ? 'bg-primary/10 shadow-active3d' : ''"
         @dragover.prevent="dragging = true"
         @dragleave.prevent="dragging = false"
         @drop.prevent="onDrop"
       >
-        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-gold-text">
+        <div class="medallion-inset flex h-12 w-12 items-center justify-center rounded-xl text-gold-text">
           <Upload class="h-5 w-5" aria-hidden="true" />
         </div>
         <p class="mt-3 text-sm font-semibold text-ink-main">
@@ -207,23 +204,24 @@ function handleCropConfirm(cropped: string): void {
       </label>
 
       <!-- External URL Input -->
-      <div class="mt-4 flex flex-col gap-2 sm:flex-row">
-        <div class="relative flex-1">
-          <Link2
-            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/80"
-            aria-hidden="true"
-          />
-          <input
-            v-model="externalUrlInput"
-            type="url"
-            placeholder="Ou coller une URL d'image (https://...)"
-            aria-label="URL externe du logo"
-            class="min-h-[44px] w-full rounded-xl border border-line-strong bg-surface-elevated pr-3 pl-10 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
-          />
-        </div>
+      <div class="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <BaseInput
+          v-model="externalUrlInput"
+          type="url"
+          placeholder="Ou coller une URL d'image (https://...)"
+          aria-label="URL externe du logo"
+          class="flex-1"
+        >
+          <template #prefix>
+            <Link2
+              class="field-icon h-4 w-4 shrink-0 text-primary/80 transition-colors"
+              aria-hidden="true"
+            />
+          </template>
+        </BaseInput>
         <button
           type="button"
-          class="min-h-[44px] rounded-xl border border-primary/40 bg-surface-elevated px-4 text-xs font-semibold text-gold-text transition hover:border-primary-vivid hover:bg-primary/15"
+          class="btn-3d-secondary min-h-[46px] shrink-0 rounded-2xl px-4 text-xs font-semibold text-gold-text"
           @click="applyExternalUrl('main')"
         >
           Utiliser cette URL
@@ -233,7 +231,7 @@ function handleCropConfirm(cropped: string): void {
       <!-- Palette extraction CTA -->
       <div
         v-if="logoUrl"
-        class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3"
+        class="surface-inset mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary/10 px-4 py-3"
       >
         <div class="flex items-center gap-2.5 text-xs text-ink-main">
           <Sparkles class="h-4 w-4 shrink-0 text-gold-text" aria-hidden="true" />
@@ -244,7 +242,7 @@ function handleCropConfirm(cropped: string): void {
         <button
           type="button"
           :disabled="extractingPalette"
-          class="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-primary-vivid px-3.5 text-xs font-bold text-on-primary transition hover:bg-primary-light disabled:opacity-50"
+          class="btn-3d inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold disabled:opacity-50"
           @click="emit('extractPalette', logoUrl)"
         >
           <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
@@ -256,7 +254,7 @@ function handleCropConfirm(cropped: string): void {
     </div>
 
     <!-- Optional Separate Invoice PDF Logo -->
-    <div class="rounded-2xl border border-primary/20 bg-surface-card p-5 sm:p-6 light:shadow-[0_6px_20px_rgba(28,23,18,0.05)]">
+    <div class="surface-raised rounded-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <FileText class="h-4 w-4 text-primary" aria-hidden="true" />
@@ -281,11 +279,11 @@ function handleCropConfirm(cropped: string): void {
         </label>
       </div>
 
-      <div v-if="showInvoiceLogo" class="mt-4 space-y-3 border-t border-line-subtle pt-4">
+      <div v-if="showInvoiceLogo" class="mt-4 space-y-3 pt-4 shadow-[inset_0_1px_0_rgb(var(--shadow-light)/0.06)]">
         <div class="flex flex-wrap items-center gap-4">
           <BrandLogo :src="invoiceLogoUrl || logoUrl" :alt="brandName" size="lg" />
           <label
-            class="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-primary/35 bg-surface-elevated px-4 text-xs font-semibold text-gold-text hover:border-primary-vivid"
+            class="btn-3d-secondary inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl px-4 text-xs font-semibold text-gold-text"
           >
             <Upload class="h-3.5 w-3.5" aria-hidden="true" />
             <span>Importer logo facture</span>
@@ -299,24 +297,24 @@ function handleCropConfirm(cropped: string): void {
           <button
             v-if="invoiceLogoUrl"
             type="button"
-            class="min-h-[40px] rounded-xl border border-line-strong px-3 text-xs text-ink-muted hover:text-rose-300"
+            class="btn-3d-secondary min-h-[40px] rounded-xl px-3 text-xs text-ink-muted hover:text-rose-300"
             @click="emit('update:invoiceLogoUrl', null)"
           >
             Utiliser le logo principal
           </button>
         </div>
 
-        <div class="flex gap-2">
-          <input
+        <div class="flex items-center gap-2.5">
+          <BaseInput
             v-model="invoiceUrlInput"
             type="url"
             placeholder="URL du logo facture..."
             aria-label="URL du logo facture"
-            class="min-h-[40px] flex-1 rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs text-ink-strong placeholder:text-ink-muted/45 focus:border-primary-vivid focus:outline-none"
+            class="flex-1"
           />
           <button
             type="button"
-            class="min-h-[40px] rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-semibold text-ink-main hover:border-primary-vivid"
+            class="btn-3d-secondary min-h-[46px] shrink-0 rounded-2xl px-4 text-xs font-semibold text-ink-main"
             @click="applyExternalUrl('invoice')"
           >
             Appliquer

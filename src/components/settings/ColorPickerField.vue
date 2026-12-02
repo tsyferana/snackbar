@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
+import { AlertCircle } from 'lucide-vue-next';
 import { isValidHex, normalizeHex } from '@/utils/colors';
 
 interface Props {
@@ -59,7 +60,7 @@ function commitTextBlur(): void {
 </script>
 
 <template>
-  <div class="rounded-xl border border-line-subtle bg-surface-elevated/70 p-3">
+  <div class="surface-raised rounded-xl p-3.5">
     <div class="flex items-center justify-between gap-2">
       <div class="min-w-0">
         <label :for="`${id}-hex`" class="block text-xs font-semibold text-ink-main">
@@ -76,29 +77,37 @@ function commitTextBlur(): void {
           :value="normalizeHex(modelValue)"
           type="color"
           :aria-label="`Sélecteur de couleur : ${label}`"
-          class="h-9 w-10 cursor-pointer rounded-lg border border-line-strong bg-transparent p-0.5"
+          class="surface-inset h-11 w-11 cursor-pointer rounded-xl p-1"
           @input="handleColorPicker"
         />
-        <input
-          :id="`${id}-hex`"
-          :value="textInput"
-          type="text"
-          maxlength="7"
-          spellcheck="false"
-          class="h-9 w-24 rounded-lg border bg-surface-card px-2.5 font-mono text-xs uppercase focus:outline-none"
-          :class="
-            invalid
-              ? 'border-rose-500 text-rose-300 focus:border-rose-400'
-              : 'border-line-strong text-ink-strong focus:border-primary-vivid'
-          "
-          @input="handleTextInput"
-          @blur="commitTextBlur"
-        />
+        <div
+          class="field flex min-h-[44px] w-28 items-center rounded-xl px-3"
+          :class="invalid ? 'field-error' : ''"
+        >
+          <input
+            :id="`${id}-hex`"
+            :value="textInput"
+            type="text"
+            maxlength="7"
+            spellcheck="false"
+            :aria-invalid="invalid || undefined"
+            :aria-describedby="invalid ? `${id}-error` : undefined"
+            class="w-full rounded-[inherit] bg-transparent font-mono text-xs uppercase"
+            :class="invalid ? 'text-rose-300 light:text-rose-700' : 'text-ink-strong'"
+            @input="handleTextInput"
+            @blur="commitTextBlur"
+          />
+        </div>
       </div>
     </div>
 
-    <p v-if="invalid" class="mt-1 text-[11px] text-rose-300 light:text-rose-700">
-      Code hexadécimal invalide (ex. #C9A227).
+    <p
+      v-if="invalid"
+      :id="`${id}-error`"
+      class="mt-1.5 flex items-center gap-1.5 text-[11px] text-rose-300 light:text-rose-700"
+    >
+      <AlertCircle class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>Code hexadécimal invalide (ex. #C9A227).</span>
     </p>
   </div>
 </template>

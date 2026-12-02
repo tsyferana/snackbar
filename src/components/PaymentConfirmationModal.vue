@@ -63,12 +63,12 @@ onUnmounted(() => {
         @click.self="!loading && emit('cancel')"
       >
         <div
-          class="w-full max-w-md rounded-2xl border border-primary/35 bg-surface-card p-6 text-ink-main shadow-2xl"
+          class="surface-floating w-full max-w-md rounded-2xl p-6 text-ink-main"
         >
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-center gap-3">
               <div
-                class="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-gold-text"
+                class="medallion-inset flex h-11 w-11 items-center justify-center rounded-xl text-gold-text"
               >
                 <ReceiptText class="h-5 w-5" aria-hidden="true" />
               </div>
@@ -85,19 +85,19 @@ onUnmounted(() => {
               type="button"
               :disabled="loading"
               aria-label="Fermer"
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/70 hover:bg-surface-elevated hover:text-ink-strong"
+              class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted/75 hover:text-ink-strong"
               @click="emit('cancel')"
             >
               <X class="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div class="mt-4 flex items-center justify-between rounded-xl border border-line-subtle bg-surface-elevated px-4 py-3 text-xs">
+          <div class="surface-inset mt-4 flex items-center justify-between rounded-xl px-4 py-3 text-xs">
             <span class="text-ink-muted/80">{{ formatDateTime(order.createdAt) }}</span>
             <OrderStatusBadge :status="order.status" />
           </div>
 
-          <ul class="mt-4 max-h-44 space-y-2 overflow-y-auto border-y border-line-subtle py-3 text-sm">
+          <ul class="mt-4 max-h-44 space-y-2 overflow-y-auto py-3 text-sm shadow-row-divider">
             <li
               v-for="item in order.items"
               :key="item.productId"
@@ -130,7 +130,7 @@ onUnmounted(() => {
 
           <div
             v-if="!canPay"
-            class="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200 light:bg-amber-50 light:text-amber-900"
+            class="surface-inset mt-4 rounded-xl bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200 light:bg-amber-50 light:text-amber-900"
           >
             Cette commande est déjà {{ order.status === 'PAID' ? 'payée et immuable' : 'annulée' }}.
           </div>
@@ -139,7 +139,7 @@ onUnmounted(() => {
             <button
               type="button"
               :disabled="loading"
-              class="min-h-[44px] rounded-xl border border-line-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink-strong"
+              class="btn-3d-secondary min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-ink-muted hover:text-ink-strong"
               @click="emit('cancel')"
             >
               Annuler
@@ -148,7 +148,7 @@ onUnmounted(() => {
               v-if="canPay"
               type="button"
               :disabled="loading"
-              class="flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2 text-sm font-bold text-[#0A0A0A] transition hover:bg-emerald-400 disabled:opacity-50"
+              class="flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 px-5 py-2 text-sm font-bold text-[#0A0A0A] shadow-raised transition hover:brightness-105 active:shadow-pressed disabled:opacity-50"
               @click="emit('confirm', order)"
             >
               <CheckCircle2 class="h-4 w-4" aria-hidden="true" />

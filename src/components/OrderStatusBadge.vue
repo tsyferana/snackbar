@@ -43,7 +43,7 @@ const iconComponent = computed(() => {
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
+    class="pill-3d inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap"
     :class="meta.badgeClass"
   >
     <component :is="iconComponent" class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

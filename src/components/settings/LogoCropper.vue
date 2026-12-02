@@ -76,8 +76,8 @@ async function applyCrop(): Promise<void> {
       aria-label="Recadrer le logo"
       @click.self="!processing && emit('cancel')"
     >
-      <div class="w-full max-w-md rounded-2xl border border-primary/35 bg-surface-card p-6 text-ink-main shadow-2xl">
-        <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+      <div class="surface-floating w-full max-w-md rounded-2xl p-6 text-ink-main">
+        <div class="flex items-center justify-between pb-3 shadow-row-divider">
           <div class="flex items-center gap-2">
             <Crop class="h-4 w-4 text-primary" aria-hidden="true" />
             <h3 class="font-display text-2xl tracking-wider text-ink-strong">
@@ -88,7 +88,7 @@ async function applyCrop(): Promise<void> {
             type="button"
             aria-label="Fermer le recadrage"
             :disabled="processing"
-            class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted/75 hover:bg-ink-muted/10"
+            class="btn-3d-secondary flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted/75"
             @click="emit('cancel')"
           >
             <X class="h-4 w-4" />
@@ -102,7 +102,7 @@ async function applyCrop(): Promise<void> {
         <div
           v-if="errorMessage"
           role="alert"
-          class="mt-3 rounded-xl border border-rose-500/45 bg-rose-500/10 px-3 py-2 text-xs text-rose-200 light:bg-rose-50 light:text-rose-800"
+          class="mt-3 rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-200 shadow-[var(--shadow-error)] light:bg-rose-50 light:text-rose-800"
         >
           {{ errorMessage }}
         </div>
@@ -110,17 +110,13 @@ async function applyCrop(): Promise<void> {
         <!-- Square Cropper Viewport -->
         <div class="mt-4 flex justify-center">
           <div
-            class="relative h-56 w-56 overflow-hidden rounded-2xl border-2 border-primary/60 bg-surface-elevated shadow-inner"
+            class="surface-inset relative h-56 w-56 overflow-hidden rounded-2xl"
           >
             <img
               :src="imageSrc"
               alt="Aperçu du recadrage"
               class="h-full w-full object-cover select-none"
               :style="{ transform: previewTransform }"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 border border-white/15"
-              aria-hidden="true"
             />
           </div>
         </div>
@@ -191,7 +187,7 @@ async function applyCrop(): Promise<void> {
           <button
             type="button"
             :disabled="processing"
-            class="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-line-strong bg-surface-elevated px-3 text-xs font-medium text-ink-muted hover:text-ink-strong"
+            class="btn-3d-secondary inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-ink-muted hover:text-ink-strong"
             @click="resetCrop"
           >
             <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
@@ -202,7 +198,7 @@ async function applyCrop(): Promise<void> {
             <button
               type="button"
               :disabled="processing"
-              class="min-h-[42px] rounded-xl border border-line-strong bg-surface-elevated px-4 text-xs font-medium text-ink-muted"
+              class="btn-3d-secondary min-h-[42px] rounded-xl px-4 text-xs font-medium text-ink-muted"
               @click="emit('cancel')"
             >
               Annuler
@@ -210,7 +206,7 @@ async function applyCrop(): Promise<void> {
             <button
               type="button"
               :disabled="processing"
-              class="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-primary-vivid px-4 text-xs font-bold text-on-primary hover:bg-primary-light disabled:opacity-50"
+              class="btn-3d inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold disabled:opacity-50"
               @click="applyCrop"
             >
               <Check class="h-4 w-4" aria-hidden="true" />

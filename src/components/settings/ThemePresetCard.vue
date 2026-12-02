@@ -17,21 +17,21 @@ const emit = defineEmits<{
 <template>
   <button
     type="button"
-    class="group relative flex flex-col rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5"
+    class="card-3d-hover group relative isolate flex flex-col rounded-2xl p-3.5 text-left"
     :class="
       active
-        ? 'border-primary-vivid bg-primary/12 shadow-[0_0_0_2px_rgb(var(--color-primary-vivid)/0.25)]'
-        : 'border-line-strong bg-surface-elevated/70 hover:border-primary/45'
+        ? 'bg-surface-card shadow-active3d'
+        : 'surface-floating'
     "
     @click="emit('select', preset)"
   >
-    <!-- Mini Surface & Color Swatch -->
+    <!-- Mini Surface & Color Swatch (Inset) -->
     <div
-      class="flex h-14 w-full items-center justify-between rounded-xl border border-white/10 px-3"
+      class="flex h-14 w-full items-center justify-between rounded-xl px-3 shadow-inset3d"
       :style="{ backgroundColor: preset.colors.blackDeep }"
     >
       <div
-        class="flex h-8 items-center gap-1.5 rounded-lg px-2"
+        class="flex h-8 items-center gap-1.5 rounded-lg px-2 shadow-raised"
         :style="{ backgroundColor: preset.colors.blackElevated }"
       >
         <span
@@ -50,7 +50,7 @@ const emit = defineEmits<{
 
       <span
         v-if="active"
-        class="flex h-6 w-6 items-center justify-center rounded-full"
+        class="pill-3d flex h-6 w-6 items-center justify-center rounded-full"
         :style="{
           backgroundColor: preset.colors.primaryVivid,
           color: preset.isLight ? '#FFFFFF' : '#0A0A0A',
@@ -60,17 +60,17 @@ const emit = defineEmits<{
       </span>
       <span
         v-else-if="preset.isLight"
-        class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/20 text-amber-700"
+        class="pill-3d flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/20 text-amber-700"
       >
         <Sun class="h-3.5 w-3.5" aria-hidden="true" />
       </span>
     </div>
 
-    <div class="mt-2.5 flex items-center justify-between gap-2">
+    <div class="mt-3 flex items-center justify-between gap-2">
       <p class="text-xs font-bold text-ink-strong">{{ preset.name }}</p>
       <span
         v-if="preset.id === 'golden-classic'"
-        class="rounded-md bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-gold-text"
+        class="pill-3d rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-gold-text"
       >
         Défaut
       </span>
