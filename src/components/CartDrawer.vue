@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-vue-next';
+import { useCartStore } from '@/stores/cart.store';
+import { useUiStore } from '@/stores/ui.store';
+import { formatPrice } from '@/utils/formatters';
+
+const router = useRouter();
+const cart = useCartStore();
+const ui = useUiStore();
+
+function goToCart(): void {
+  ui.closeCartDrawer();
+  void router.push('/cart');
+}
+
+function handleKeydown(event: KeyboardEvent): void {
+  if (ui.isCartDrawerOpen && event.key === 'Escape') {
+    ui.closeCartDrawer();
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown);
+});
+</script>
+
+<template>
+  <Teleport to="body">
+    <Transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="ui.isCartDrawerOpen"
+        class="fixed inset-0 z-[75] flex justify-end bg-black/75 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-drawer-title"
+        @click.self="ui.closeCartDrawer()"
+      >
+        <div
+          class="flex h-full w-full max-w-md flex-col border-l border-[#C9A227]/25 bg-[#111111] text-[#F5E6D3] shadow-2xl"
+        >
+          <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+            <div class="flex items-center gap-3">
+              <ShoppingBag class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+              <h2 id="cart-drawer-title" class="font-display text-2xl tracking-wider text-white">
+                VOTRE <span class="text-[#C9A227]">PANIER</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              aria-label="Fermer le panier"
+              class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#1A1A1A] text-[#E8E6E4]/80 hover:text-white"
+              @click="ui.closeCartDrawer()"
+            >
+              <X class="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-6">
+            <div v-if="cart.items.length === 0" class="py-16 text-center">
+              <ShoppingBag class="mx-auto h-10 w-10 text-[#C9A227]/45" aria-hidden="true" />
+              <p class="mt-4 text-base font-medium text-[#F5E6D3]">Votre panier est vide</p>
+              <p class="mt-1 text-xs text-[#E8E6E4]/65">
+                Ajoutez des plats depuis la carte pour passer votre commande.
+              </p>
+            </div>
+
+            <ul v-else class="space-y-4">
+              <li
+                v-for="entry in cart.items"
+                :key="entry.product.id"
+                class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#1A1A1A] p-3.5"
+              >
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-[#F5E6D3]">
+                    {{ entry.product.name }}
+                  </p>
+                  <p class="mt-0.5 text-xs text-[#E8C04A] tabular-nums">
+                    {{ formatPrice(entry.product.price) }} × {{ entry.quantity }} =
+                    {{ formatPrice(entry.product.price * entry.quantity) }}
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-label="Diminuer la quantité"
+                    :disabled="entry.quantity <= 1"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111111] text-[#E8E6E4] disabled:opacity-35"
+                    @click="cart.decrementOrKeepMin(entry.product.id)"
+                  >
+                    <Minus class="h-3.5 w-3.5" />
+                  </button>
+                  <span class="w-6 text-center text-xs font-semibold tabular-nums">
+                    {{ entry.quantity }}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Augmenter la quantité"
+                    :disabled="entry.quantity >= entry.product.stock"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111111] text-[#E8E6E4] disabled:opacity-35"
+                    @click="cart.updateQuantity(entry.product.id, entry.quantity + 1)"
+                  >
+                    <Plus class="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Retirer du panier"
+                    class="ml-1 flex h-9 w-9 items-center justify-center rounded-lg text-rose-300/75 hover:bg-rose-500/15 hover:text-rose-200"
+                    @click="cart.removeItem(entry.product.id)"
+                  >
+                    <Trash2 class="h-4 w-4" />
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div v-if="cart.items.length > 0" class="border-t border-white/10 bg-[#0D0D0D] p-6">
+            <div class="space-y-1.5 text-xs text-[#E8E6E4]/75 tabular-nums">
+              <div class="flex justify-between">
+                <span>Sous-total HT</span>
+                <span>{{ formatPrice(cart.totalHT) }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>TVA (20%)</span>
+                <span>{{ formatPrice(cart.vatAmount) }}</span>
+              </div>
+              <div class="flex justify-between pt-2 text-base font-bold text-[#E8C04A]">
+                <span>Total TTC</span>
+                <span>{{ formatPrice(cart.totalTTC) }}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="mt-5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#0A0A0A] transition hover:bg-[#E8C04A]"
+              @click="goToCart"
+            >
+              <span>Valider ma commande</span>
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
+</template>

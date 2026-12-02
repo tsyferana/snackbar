@@ -1,0 +1,103 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { Check, Clock, Flame, ShieldCheck, Utensils, XCircle } from 'lucide-vue-next';
+import type { OrderStatus } from '@/types';
+import { ORDER_STATUS_META, ORDER_STATUS_SEQUENCE } from '@/utils/orderStatus';
+
+const props = defineProps<{
+  status: OrderStatus;
+}>();
+
+const currentIndex = computed(() => ORDER_STATUS_SEQUENCE.indexOf(props.status));
+const isCancelled = computed(() => props.status === 'CANCELLED');
+
+function iconFor(step: OrderStatus) {
+  switch (step) {
+    case 'PENDING':
+      return Clock;
+    case 'CONFIRMED':
+      return ShieldCheck;
+    case 'PREPARING':
+      return Flame;
+    case 'SERVED':
+      return Utensils;
+    case 'PAID':
+      return Check;
+    default:
+      return Clock;
+  }
+}
+
+function stepState(index: number): 'done' | 'active' | 'upcoming' {
+  if (isCancelled.value) return 'upcoming';
+  if (props.status === 'PAID') return 'done';
+  if (index < currentIndex.value) return 'done';
+  if (index === currentIndex.value) return 'active';
+  return 'upcoming';
+}
+</script>
+
+<template>
+  <div class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 sm:p-6">
+    <div
+      v-if="isCancelled"
+      class="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-rose-200"
+    >
+      <XCircle class="h-6 w-6 shrink-0 text-rose-400" />
+      <div>
+        <p class="font-semibold">Commande annulée</p>
+        <p class="text-xs text-rose-200/80">
+          Cette commande a été annulée et ne peut plus évoluer.
+        </p>
+      </div>
+    </div>
+
+    <ol
+      v-else
+      class="grid grid-cols-2 gap-4 sm:grid-cols-5 sm:gap-2"
+      aria-label="Progression de la commande"
+    >
+      <li
+        v-for="(step, idx) in ORDER_STATUS_SEQUENCE"
+        :key="step"
+        class="relative flex flex-col items-center text-center"
+      >
+        <!-- Connecting line on desktop -->
+        <div
+          v-if="idx < ORDER_STATUS_SEQUENCE.length - 1"
+          class="pointer-events-none absolute top-5 left-1/2 hidden h-[2px] w-full sm:block"
+          :class="
+            stepState(idx) === 'done'
+              ? 'bg-[#D4AF37]'
+              : 'bg-white/10'
+          "
+          aria-hidden="true"
+        />
+
+        <div
+          class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300"
+          :class="{
+            'border-[#D4AF37] bg-[#D4AF37] text-[#0A0A0A] shadow-[0_0_16px_rgba(212,175,55,0.45)]':
+              stepState(idx) === 'done',
+            'border-[#E8C04A] bg-[#D4AF37]/20 text-[#E8C04A] ring-4 ring-[#D4AF37]/15':
+              stepState(idx) === 'active',
+            'border-white/15 bg-[#1A1A1A] text-[#E8E6E4]/45':
+              stepState(idx) === 'upcoming',
+          }"
+        >
+          <component :is="iconFor(step)" class="h-4 w-4" aria-hidden="true" />
+        </div>
+
+        <span
+          class="mt-2 text-xs font-semibold tracking-wide"
+          :class="{
+            'text-[#E8C04A]': stepState(idx) === 'active' || stepState(idx) === 'done',
+            'text-[#E8E6E4]/50': stepState(idx) === 'upcoming',
+          }"
+        >
+          {{ ORDER_STATUS_META[step].label }}
+        </span>
+      </li>
+    </ol>
+  </div>
+</template>

@@ -1,0 +1,273 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue';
+import { Armchair, Plus, QrCode, RefreshCw, Search, Trash2 } from 'lucide-vue-next';
+import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import QRCodeModal from '@/components/QRCodeModal.vue';
+import SkeletonCard from '@/components/SkeletonCard.vue';
+import { extractFrenchErrorMessage } from '@/services/api';
+import { useOrderStore } from '@/stores/order.store';
+import { useUiStore } from '@/stores/ui.store';
+import type { Table, TableStatus } from '@/types';
+
+const orderStore = useOrderStore();
+const ui = useUiStore();
+
+const searchQuery = ref('');
+const statusFilter = ref<'ALL' | TableStatus>('ALL');
+const newTableNumber = ref('');
+const creating = ref(false);
+const qrTable = ref<Table | null>(null);
+const deleteTarget = ref<Table | null>(null);
+const deleting = ref(false);
+
+const filteredTables = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  return [...orderStore.tables]
+    .filter((t) => {
+      if (statusFilter.value !== 'ALL' && t.status !== statusFilter.value) return false;
+      if (!q) return true;
+      return t.number.toLowerCase().includes(q);
+    })
+    .sort((a, b) => a.number.localeCompare(b.number, 'fr', { numeric: true }));
+});
+
+function tableQrPayload(table: Table): string {
+  if (table.qrCode && table.qrCode.trim()) return table.qrCode;
+  return `${window.location.origin}/?selectTable=1&table=${encodeURIComponent(table.number)}`;
+}
+
+async function handleCreateTable(): Promise<void> {
+  const clean = newTableNumber.value.trim();
+  if (!clean) {
+    ui.warning('Numéro requis', 'Indiquez un numéro ou nom de table.');
+    return;
+  }
+  creating.value = true;
+  try {
+    await orderStore.createTable(clean, 'AVAILABLE');
+    newTableNumber.value = '';
+    ui.success(`Table ${clean} ajoutée`);
+  } catch (err) {
+    ui.error('Création impossible', extractFrenchErrorMessage(err));
+  } finally {
+    creating.value = false;
+  }
+}
+
+async function toggleStatus(table: Table): Promise<void> {
+  const next: TableStatus = table.status === 'AVAILABLE' ? 'OCCUPIED' : 'AVAILABLE';
+  try {
+    await orderStore.updateTableStatus(table.id, next);
+    ui.success(
+      `Table ${table.number}`,
+      next === 'AVAILABLE' ? 'Marquée disponible.' : 'Marquée occupée.',
+    );
+  } catch (err) {
+    ui.error('Mise à jour impossible', extractFrenchErrorMessage(err));
+  }
+}
+
+async function confirmDelete(): Promise<void> {
+  if (!deleteTarget.value) return;
+  deleting.value = true;
+  try {
+    await orderStore.deleteTable(deleteTarget.value.id);
+    ui.success(`Table ${deleteTarget.value.number} supprimée`);
+    deleteTarget.value = null;
+  } catch (err) {
+    ui.error('Suppression impossible', extractFrenchErrorMessage(err));
+  } finally {
+    deleting.value = false;
+  }
+}
+
+watch(
+  () => ui.refreshTrigger,
+  () => {
+    void orderStore.fetchTables(false).catch(() => {});
+  },
+);
+
+onMounted(() => {
+  void orderStore.fetchTables(false).catch(() => {});
+});
+</script>
+
+<template>
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-display text-4xl tracking-wider text-white sm:text-5xl">
+          GESTION DES <span class="text-[#C9A227]">TABLES</span>
+        </h1>
+        <p class="mt-1 text-sm text-[#E8E6E4]/70">
+          Créez des tables, basculez leur disponibilité et générez leurs QR codes.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#C9A227]/30 bg-[#111111] px-4 py-2 text-xs font-semibold text-[#F5E6D3] hover:border-[#E8C04A]"
+        @click="orderStore.fetchTables(false)"
+      >
+        <RefreshCw
+          class="h-4 w-4"
+          :class="{ 'animate-spin': orderStore.tablesLoading }"
+          aria-hidden="true"
+        />
+        <span>Actualiser</span>
+      </button>
+    </div>
+
+    <!-- Add Table + Search/Filter -->
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#C9A227]/20 bg-[#111111] p-4 lg:grid-cols-3">
+      <form class="flex gap-2" @submit.prevent="handleCreateTable">
+        <input
+          v-model="newTableNumber"
+          type="text"
+          placeholder="N° ou nom (ex: 12, VIP-1)..."
+          aria-label="Numéro de la nouvelle table"
+          class="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+        />
+        <button
+          type="submit"
+          :disabled="creating"
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#D4AF37] px-4 text-xs font-bold text-[#0A0A0A] hover:bg-[#E8C04A] disabled:opacity-50"
+        >
+          <Plus class="h-4 w-4" aria-hidden="true" />
+          <span>Ajouter</span>
+        </button>
+      </form>
+
+      <div class="relative">
+        <Search
+          class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C9A227]/75"
+          aria-hidden="true"
+        />
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Filtrer par numéro..."
+          aria-label="Rechercher une table"
+          class="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#1A1A1A] pr-3 pl-10 text-sm text-white placeholder:text-white/40 focus:border-[#D4AF37] focus:outline-none"
+        />
+      </div>
+
+      <select
+        v-model="statusFilter"
+        aria-label="Filtrer par statut de table"
+        class="min-h-[44px] rounded-xl border border-white/15 bg-[#1A1A1A] px-3.5 text-sm text-white focus:border-[#D4AF37] focus:outline-none"
+      >
+        <option value="ALL">Tous les statuts</option>
+        <option value="AVAILABLE">Disponibles</option>
+        <option value="OCCUPIED">Occupées</option>
+      </select>
+    </div>
+
+    <div
+      v-if="orderStore.tablesError && orderStore.tables.length === 0"
+      role="alert"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center text-sm text-rose-200"
+    >
+      {{ orderStore.tablesError }}
+    </div>
+
+    <SkeletonCard v-else-if="orderStore.tablesLoading && orderStore.tables.length === 0" :count="3" />
+
+    <div
+      v-else-if="filteredTables.length === 0"
+      class="rounded-2xl border border-[#C9A227]/20 bg-[#111111] py-16 text-center"
+    >
+      <Armchair class="mx-auto h-10 w-10 text-[#C9A227]/55" aria-hidden="true" />
+      <p class="mt-3 text-base font-semibold text-[#F5E6D3]">Aucune table trouvée</p>
+    </div>
+
+    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <article
+        v-for="table in filteredTables"
+        :key="table.id"
+        class="flex flex-col justify-between rounded-2xl border p-5 transition"
+        :class="
+          table.status === 'AVAILABLE'
+            ? 'border-emerald-400/30 bg-[#111111]'
+            : 'border-amber-400/35 bg-[#111111]'
+        "
+      >
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-xl border"
+              :class="
+                table.status === 'AVAILABLE'
+                  ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                  : 'border-amber-400/35 bg-amber-500/15 text-amber-300'
+              "
+            >
+              <Armchair class="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 class="font-display text-3xl tracking-wider text-white">
+                Table {{ table.number }}
+              </h2>
+              <p
+                class="text-xs font-semibold"
+                :class="table.status === 'AVAILABLE' ? 'text-emerald-300' : 'text-amber-300'"
+              >
+                {{ table.status === 'AVAILABLE' ? 'Disponible' : 'Occupée' }}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Supprimer la table"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/25"
+            @click="deleteTarget = table"
+          >
+            <Trash2 class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div class="mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
+          <button
+            type="button"
+            class="min-h-[40px] flex-1 rounded-xl border border-white/15 bg-[#1A1A1A] px-3 text-xs font-semibold text-[#F5E6D3] hover:border-[#D4AF37] hover:text-[#E8C04A]"
+            @click="toggleStatus(table)"
+          >
+            {{ table.status === 'AVAILABLE' ? 'Marquer occupée' : 'Libérer la table' }}
+          </button>
+
+          <button
+            type="button"
+            aria-label="Afficher QR code de la table"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8C04A]"
+            @click="qrTable = table"
+          >
+            <QrCode class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <QRCodeModal
+      v-if="qrTable"
+      :open="Boolean(qrTable)"
+      :title="`QR Code · Table ${qrTable.number}`"
+      subtitle="À placer sur la table pour accès client direct"
+      :payload="tableQrPayload(qrTable)"
+      :download-name="`qr-table-${qrTable.number}.png`"
+      @close="qrTable = null"
+    />
+
+    <ConfirmDialog
+      :open="Boolean(deleteTarget)"
+      title="Supprimer cette table ?"
+      :message="`Confirmez-vous la suppression de la Table ${deleteTarget?.number ?? ''} ?`"
+      confirm-label="Supprimer"
+      destructive
+      :loading="deleting"
+      @cancel="deleteTarget = null"
+      @confirm="confirmDelete"
+    />
+  </div>
+</template>

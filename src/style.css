@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-black-deep: #0A0A0A;
+  --color-black-secondary: #0D0D0D;
+  --color-black-elevated: #111111;
+  --color-black-light: #1A1A1A;
+  --color-gold: #C9A227;
+  --color-gold-vivid: #D4AF37;
+  --color-gold-light: #E8C04A;
+  --color-gold-glow: #E6C77B;
+  --color-cream: #F5E6D3;
+  --color-gray-light: #E8E6E4;
+  --color-brown: #4A2F1D;
+  --color-orange: #D98C4A;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  --black-deep: #0A0A0A;
+  --black-secondary: #0D0D0D;
+  --black-elevated: #111111;
+  --black-light: #1A1A1A;
+  --gold: #C9A227;
+  --gold-vivid: #D4AF37;
+  --gold-light: #E8C04A;
+  --gold-glow: #E6C77B;
+  --cream: #F5E6D3;
+  --gray-light: #E8E6E4;
+  --brown: #4A2F1D;
+  --orange: #D98C4A;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--black-deep);
+  color: var(--cream);
+}
+
+html.light {
+  --black-deep: #F8F6F2;
+  --black-secondary: #EFECE6;
+  --black-elevated: #FFFFFF;
+  --black-light: #F3EFE7;
+  --cream: #181410;
+  --gray-light: #4A443E;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--black-deep);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Scroll margin compensation for fixed headers */
+section[id],
+[data-anchor] {
+  scroll-margin-top: 6rem;
+}
+
+/* Custom subtle gold scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
+}
+
+/* Film grain texture overlay for hero */
+.hero-grain {
+  background-image: radial-gradient(rgba(232, 192, 74, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Ken Burns slow zoom on active hero slide */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-out forwards;
+}
+
+/* v-reveal scroll directive states */
+.reveal-init {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-fade-up {
+  transform: translate3d(0, 24px, 0);
+}
+
+.reveal-fade-in {
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-slide-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-slide-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-zoom-in {
+  transform: scale(0.95) translate3d(0, 12px, 0);
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  will-change: auto;
+}
+
+/* Progressive enhancement: CSS scroll-driven view timeline where supported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-view-fade {
+      animation: scrollViewFade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    @keyframes scrollViewFade {
+      from {
+        opacity: 0.4;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns {
+    animation: none !important;
+  }
+  .reveal-init,
+  .reveal-fade-up,
+  .reveal-slide-left,
+  .reveal-slide-right,
+  .reveal-zoom-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Category horizontal scroll edge fade */
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 18px), transparent 100%);
+}
+
+/* Tabular figures helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

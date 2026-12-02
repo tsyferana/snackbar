@@ -1,0 +1,6 @@
+{
+  "name": "Golden Snack — Golden Food",
+  "description": "Application de gestion gastronomique et commande à table pour Golden Food / Golden Snack : menu interactif, panier, suivi en temps réel, cuisine, facturation QR et tableau de bord.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
