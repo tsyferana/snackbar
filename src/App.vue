@@ -6,10 +6,14 @@ import TableSelector from '@/components/TableSelector.vue';
 import ToastContainer from '@/components/ToastContainer.vue';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import { useOrdersSync } from '@/composables/useOrdersSync';
+import { useStatusNotifications } from '@/composables/useStatusNotifications';
 import { useUiStore } from '@/stores/ui.store';
 
 const route = useRoute();
 const ui = useUiStore();
+useOrdersSync();
+const { liveAnnouncement } = useStatusNotifications();
 
 const currentLayout = computed(() =>
   route.meta.layout === 'admin' ? AdminLayout : PublicLayout,
@@ -43,4 +47,7 @@ const currentLayout = computed(() =>
   <TableSelector />
   <CartDrawer />
   <ToastContainer />
+  <div class="sr-only" aria-live="polite" aria-atomic="true">
+    {{ liveAnnouncement }}
+  </div>
 </template>

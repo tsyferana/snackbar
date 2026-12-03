@@ -42,13 +42,13 @@ defineExpose({
       :aria-label="label"
       :aria-current="active ? 'page' : undefined"
       data-floating-nav-btn="true"
-      class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-200 disabled:opacity-40"
+      class="nav-btn relative z-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
       :class="[
         active
-          ? 'scale-105 bg-primary-vivid text-on-primary shadow-active3d'
+          ? 'nav-btn-active'
           : danger
-            ? 'btn-3d-secondary text-ink-muted/80 hover:text-rose-400 light:hover:text-rose-700'
-            : 'btn-3d-secondary text-ink-muted/85 hover:text-gold-text',
+            ? 'nav-btn-danger'
+            : 'nav-btn-inactive',
       ]"
       @focus="showTooltip = true"
       @blur="showTooltip = false"

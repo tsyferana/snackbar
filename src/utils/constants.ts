@@ -124,3 +124,7 @@ export const STORAGE_KEYS = {
   THEME: 'golden_snack_theme',
   CUSTOM_CATEGORIES: 'golden_snack_custom_categories',
 } as const;
+
+export function getClientOrdersStorageKey(tableId: string): string {
+  return `gf:table:${tableId}:orders`;
+}

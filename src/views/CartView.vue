@@ -14,6 +14,7 @@ import { useBranding } from '@/composables/useBranding';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useClientOrdersStore } from '@/stores/clientOrders.store';
 import { useOrderStore } from '@/stores/order.store';
 import { useProductStore } from '@/stores/product.store';
 import { useUiStore } from '@/stores/ui.store';
@@ -22,6 +23,7 @@ import { formatPrice } from '@/utils/formatters';
 const router = useRouter();
 const auth = useAuthStore();
 const cart = useCartStore();
+const clientOrders = useClientOrdersStore();
 const orderStore = useOrderStore();
 const productStore = useProductStore();
 const ui = useUiStore();
@@ -29,8 +31,10 @@ const { displayName, vatRate } = useBranding();
 
 const submitting = ref(false);
 const orderError = ref<string | null>(null);
+let pendingSignature: string | null = null;
 
 async function submitOrder(): Promise<void> {
+  if (submitting.value) return;
   orderError.value = null;
 
   if (!auth.isClient || !auth.tableId) {
@@ -44,31 +48,44 @@ async function submitOrder(): Promise<void> {
     return;
   }
 
-  submitting.value = true;
-  try {
-    const created = await orderStore.createOrder({
-      tableId: auth.tableId,
-      items: cart.items.map((entry) => ({
-        productId: entry.product.id,
-        productName: entry.product.name,
-        quantity: entry.quantity,
-        price: entry.product.price,
-      })),
-      total: cart.totalTTC,
-    });
+  const payload = {
+    tableId: auth.tableId,
+    items: cart.items.map((entry) => ({
+      productId: entry.product.id,
+      productName: entry.product.name,
+      quantity: entry.quantity,
+      price: entry.product.price,
+    })),
+    total: cart.totalTTC,
+  };
+  const signature = JSON.stringify(payload);
+  if (pendingSignature === signature) return;
 
+  submitting.value = true;
+  pendingSignature = signature;
+  try {
+    const created = await orderStore.createOrder(payload);
+
+    clientOrders.addOrder(created);
     cart.clearCart();
     void productStore.fetchProducts(true).catch(() => {});
     ui.success(`Commande #${created.id} envoyée`, 'Votre commande a bien été enregistrée.');
-    await router.push({ path: '/order-status', query: { id: String(created.id) } });
+    await router.push({
+      path: '/order-status',
+      query: { id: String(created.id), created: '1' },
+    });
   } catch (err) {
     const message = extractFrenchErrorMessage(err);
     orderError.value = message;
     ui.error('Impossible de valider la commande', message);
-    void productStore.fetchProducts(true).then((latest) => {
-      cart.syncProductsWithCatalog(latest);
-    }).catch(() => {});
+    void productStore
+      .fetchProducts(true)
+      .then((latest) => {
+        cart.syncProductsWithCatalog(latest);
+      })
+      .catch(() => {});
   } finally {
+    pendingSignature = null;
     submitting.value = false;
   }
 }

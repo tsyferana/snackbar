@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { authService } from '@/services/auth.service';
 import { extractFrenchErrorMessage } from '@/services/api';
 import type { LoginCredentials, Role, User } from '@/types';
-import { STORAGE_KEYS } from '@/utils/constants';
+import { getClientOrdersStorageKey, STORAGE_KEYS } from '@/utils/constants';
 
 function readStoredUser(): User | null {
   try {
@@ -46,12 +46,16 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   function clearSession(): void {
+    const previousTableId = tableId.value;
     token.value = null;
     user.value = null;
     error.value = null;
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
     localStorage.removeItem(STORAGE_KEYS.USER);
     localStorage.removeItem(STORAGE_KEYS.TABLE_ID);
+    if (previousTableId) {
+      localStorage.removeItem(getClientOrdersStorageKey(previousTableId));
+    }
   }
 
   async function login(credentials: LoginCredentials): Promise<User> {
@@ -71,10 +75,14 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function loginAsTable(selectedTableId: string): Promise<User> {
+    const previousTableId = tableId.value;
     loading.value = true;
     error.value = null;
     try {
       const res = await authService.loginAsTable(selectedTableId);
+      if (previousTableId && previousTableId !== selectedTableId) {
+        localStorage.removeItem(getClientOrdersStorageKey(previousTableId));
+      }
       persistSession(res.token, res.user);
       initialized.value = true;
       return res.user;

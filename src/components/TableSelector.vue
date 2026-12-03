@@ -176,7 +176,7 @@ onUnmounted(() => {
                 class="group relative flex min-h-[112px] flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center transition-all duration-200"
                 :class="
                   selectingTable === table.number
-                    ? 'bg-surface-elevated shadow-active3d'
+                    ? 'bg-primary-vivid text-on-primary shadow-active3d'
                     : table.status === 'AVAILABLE'
                       ? 'btn-3d-secondary cursor-pointer hover:shadow-active3d'
                       : 'surface-inset cursor-not-allowed opacity-55'
@@ -186,13 +186,18 @@ onUnmounted(() => {
                 <Armchair
                   class="h-6 w-6 transition-colors"
                   :class="
-                    table.status === 'AVAILABLE'
+                    selectingTable === table.number
+                      ? 'text-on-primary'
+                      : table.status === 'AVAILABLE'
                       ? 'text-primary-vivid group-hover:text-gold-text'
                       : 'text-ink-muted/40'
                   "
                   aria-hidden="true"
                 />
-                <span class="font-display text-2xl tracking-wider text-ink-strong">
+                <span
+                  class="font-display text-2xl tracking-wider"
+                  :class="selectingTable === table.number ? 'text-on-primary' : 'text-ink-strong'"
+                >
                   Table {{ table.number }}
                 </span>
                 <span

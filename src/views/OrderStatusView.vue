@@ -1,26 +1,31 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
+  ArrowLeft,
+  CheckCircle2,
+  ClipboardList,
   FileDown,
+  PlusCircle,
   QrCode,
   RefreshCw,
   RotateCcw,
   UtensilsCrossed,
+  WifiOff,
 } from 'lucide-vue-next';
 import OrderStatusBadge from '@/components/OrderStatusBadge.vue';
 import OrderStepper from '@/components/OrderStepper.vue';
+import OrderSwitcher from '@/components/OrderSwitcher.vue';
 import QRCodeModal from '@/components/QRCodeModal.vue';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useBranding } from '@/composables/useBranding';
-import { usePolling } from '@/composables/usePolling';
 import { extractFrenchErrorMessage } from '@/services/api';
 import { useCartStore } from '@/stores/cart.store';
-import { useOrderStore } from '@/stores/order.store';
+import { useClientOrdersStore } from '@/stores/clientOrders.store';
 import { useProductStore } from '@/stores/product.store';
 import { useUiStore } from '@/stores/ui.store';
 import { computeVATBreakdown, formatDateTime, formatPrice } from '@/utils/formatters';
-import { canGenerateInvoice, isOrderImmutable, ORDER_STATUS_META } from '@/utils/orderStatus';
+import { canGenerateInvoice, ORDER_STATUS_META } from '@/utils/orderStatus';
 import {
   buildInvoiceFilename,
   buildOrderQrPayload,
@@ -29,7 +34,7 @@ import {
 
 const route = useRoute();
 const router = useRouter();
-const orderStore = useOrderStore();
+const clientOrders = useClientOrdersStore();
 const productStore = useProductStore();
 const cart = useCartStore();
 const ui = useUiStore();
@@ -39,26 +44,50 @@ const loading = ref(false);
 const errorMessage = ref<string | null>(null);
 const qrOpen = ref(false);
 const downloadingPdf = ref(false);
+const nowTimestamp = ref(Date.now());
+let clockTimer: ReturnType<typeof setInterval> | null = null;
 
 const orderId = computed<number | null>(() => {
   const raw = Number(route.query.id);
   if (Number.isFinite(raw) && raw > 0) return raw;
-  return orderStore.activeOrder?.id ?? null;
+  return clientOrders.activeOrders[0]?.id ?? clientOrders.sessionOrders[0]?.id ?? null;
 });
 
 const order = computed(() => {
-  if (orderId.value && orderStore.activeOrder?.id === orderId.value) {
-    return orderStore.activeOrder;
-  }
-  return orderId.value
-    ? (orderStore.orders.find((o) => o.id === orderId.value) ?? orderStore.activeOrder)
-    : orderStore.activeOrder;
+  if (!orderId.value) return null;
+  return clientOrders.orderById(orderId.value);
+});
+
+const isJustCreated = computed(() => route.query.created === '1' && Boolean(order.value));
+
+const chronologicalOrders = computed(() =>
+  [...clientOrders.sessionOrders].sort((a, b) => {
+    const timeDiff = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    if (Number.isFinite(timeDiff) && timeDiff !== 0) return timeDiff;
+    return a.id - b.id;
+  }),
+);
+
+const orderPositionLabel = computed<string | null>(() => {
+  if (!order.value || chronologicalOrders.value.length === 0) return null;
+  const idx = chronologicalOrders.value.findIndex((o) => o.id === order.value?.id);
+  if (idx === -1) return null;
+  return `Commande n°${idx + 1} sur ${chronologicalOrders.value.length} de cette table`;
+});
+
+const staleSeconds = computed<number | null>(() => {
+  if (!clientOrders.error || !clientOrders.lastSyncAt) return null;
+  return Math.max(1, Math.round((nowTimestamp.value - clientOrders.lastSyncAt) / 1000));
 });
 
 const vat = computed(() => computeVATBreakdown(order.value?.total ?? 0, vatRate.value));
 const invoiceReady = computed(() =>
   Boolean(order.value && canGenerateInvoice(order.value.status)),
 );
+const canShowQr = computed(() =>
+  Boolean(order.value && (order.value.status === 'PREPARING' || order.value.status === 'SERVED')),
+);
+const isPaid = computed(() => order.value?.status === 'PAID');
 const qrPayload = computed(() => (order.value ? buildOrderQrPayload(order.value) : ''));
 
 async function fetchStatus(silent = false): Promise<void> {
@@ -69,10 +98,8 @@ async function fetchStatus(silent = false): Promise<void> {
   if (!silent) loading.value = true;
   errorMessage.value = null;
   try {
-    const fresh = await orderStore.fetchOrderById(orderId.value, silent);
-    if (isOrderImmutable(fresh.status)) {
-      stop();
-    }
+    await clientOrders.fetchOrder(orderId.value, { silent });
+    nowTimestamp.value = Date.now();
   } catch (err) {
     errorMessage.value = extractFrenchErrorMessage(err);
   } finally {
@@ -80,10 +107,10 @@ async function fetchStatus(silent = false): Promise<void> {
   }
 }
 
-const { start, stop } = usePolling(() => fetchStatus(true), {
-  intervalMs: 3000,
-  immediate: false,
-});
+function handleSelectOrder(id: number): void {
+  if (id === orderId.value) return;
+  void router.push({ path: '/order-status', query: { id: String(id) } });
+}
 
 async function handleDownloadInvoice(): Promise<void> {
   if (!order.value || !invoiceReady.value) return;
@@ -104,13 +131,38 @@ async function handleReorder(): Promise<void> {
     const latestProducts = await productStore.fetchProducts(true);
     const byId = new Map(latestProducts.map((p) => [p.id, p]));
     let added = 0;
+    const unavailableNames: string[] = [];
+    const adjustedNames: string[] = [];
+
     for (const item of order.value.items) {
       const product = byId.get(item.productId);
-      if (product && product.available && product.stock > 0) {
-        const res = cart.addItem(product, Math.min(item.quantity, product.stock));
-        if (res.ok) added += 1;
+      if (!product || !product.available || product.stock <= 0) {
+        unavailableNames.push(item.productName);
+        continue;
+      }
+      const desiredQty = Math.min(item.quantity, product.stock);
+      if (desiredQty < item.quantity) {
+        adjustedNames.push(`${product.name} (${product.stock} disp.)`);
+      }
+      const res = cart.addItem(product, desiredQty);
+      if (res.ok) {
+        added += 1;
+      } else {
+        unavailableNames.push(item.productName);
       }
     }
+
+    if (unavailableNames.length > 0 || adjustedNames.length > 0) {
+      const parts: string[] = [];
+      if (unavailableNames.length > 0) {
+        parts.push(`Indisponible(s) : ${unavailableNames.join(', ')}`);
+      }
+      if (adjustedNames.length > 0) {
+        parts.push(`Quantité ajustée : ${adjustedNames.join(', ')}`);
+      }
+      ui.warning('Disponibilité vérifiée', parts.join(' · '));
+    }
+
     if (added > 0) {
       ui.success('Articles ajoutés au panier', `${added} produit(s) replacé(s) dans votre panier.`);
       await router.push('/cart');
@@ -123,27 +175,41 @@ async function handleReorder(): Promise<void> {
   }
 }
 
-watch(orderId, () => {
-  void fetchStatus(false).then(() => {
-    if (order.value && !isOrderImmutable(order.value.status)) {
-      start();
-    }
-  });
+watch(orderId, (nextId) => {
+  if (nextId) {
+    void fetchStatus(Boolean(clientOrders.orderById(nextId)));
+  } else {
+    errorMessage.value = 'Aucune commande active sélectionnée.';
+  }
 });
 
 onMounted(() => {
-  void fetchStatus(false).then(() => {
-    if (order.value && !isOrderImmutable(order.value.status)) {
-      start();
-    }
-  });
+  if (clientOrders.orderIds.length > 0 && clientOrders.sessionOrders.length === 0) {
+    void clientOrders.refreshAll({ silent: true });
+  }
+  if (orderId.value) {
+    void fetchStatus(Boolean(order.value));
+  } else {
+    errorMessage.value = 'Aucune commande active sélectionnée.';
+  }
+  clockTimer = setInterval(() => {
+    nowTimestamp.value = Date.now();
+  }, 1000);
+});
+
+onUnmounted(() => {
+  if (clockTimer !== null) {
+    clearInterval(clockTimer);
+    clockTimer = null;
+  }
 });
 </script>
 
 <template>
   <section class="min-h-screen bg-surface-page pt-24 pb-20 transition-colors duration-200">
     <div class="w-full px-4 sm:px-8 lg:px-12">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4">
         <div>
           <p class="text-xs font-semibold tracking-[0.2em] text-gold-text uppercase">
             Suivi en temps réel
@@ -151,16 +217,87 @@ onMounted(() => {
           <h1 class="mt-1 font-display text-4xl tracking-wider text-ink-strong sm:text-5xl">
             STATUT DE <span class="text-primary">COMMANDE</span>
           </h1>
+          <p v-if="orderPositionLabel" class="mt-1 text-xs font-medium text-ink-muted/80">
+            {{ orderPositionLabel }}
+          </p>
         </div>
 
-        <button
-          type="button"
-          class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
-          @click="fetchStatus(false)"
-        >
-          <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
-          <span>Actualiser</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
+            @click="router.push('/orders')"
+          >
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+            <span>Retour à mes commandes</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
+            @click="fetchStatus(false)"
+          >
+            <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
+            <span>Actualiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Post-Order Confirmation Banner -->
+      <div
+        v-if="isJustCreated && order"
+        role="status"
+        class="surface-raised mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-emerald-500/12 p-4 text-emerald-100 light:bg-emerald-50 light:text-emerald-950"
+      >
+        <div class="flex items-center gap-3">
+          <CheckCircle2 class="h-6 w-6 shrink-0 text-emerald-400 light:text-emerald-600" aria-hidden="true" />
+          <div>
+            <p class="text-sm font-bold">Commande #{{ order.id }} enregistrée</p>
+            <p class="text-xs opacity-85">
+              Votre commande a bien été transmise. Vous pouvez continuer à commander à tout moment.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold"
+            @click="router.push('/menu')"
+          >
+            <PlusCircle class="h-4 w-4" aria-hidden="true" />
+            <span>Commander autre chose</span>
+          </button>
+          <button
+            type="button"
+            class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-ink-main hover:text-gold-text"
+            @click="router.push('/orders')"
+          >
+            <ClipboardList class="h-4 w-4" aria-hidden="true" />
+            <span>Voir toutes mes commandes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Order Switcher Chips -->
+      <div v-if="clientOrders.sessionOrders.length > 0" class="mb-6">
+        <OrderSwitcher
+          :orders="clientOrders.sessionOrders"
+          :current-id="orderId"
+          @select="handleSelectOrder"
+        />
+      </div>
+
+      <!-- Stale sync warning when cached order exists -->
+      <div
+        v-if="staleSeconds !== null && order"
+        role="status"
+        class="surface-inset mb-5 flex items-center gap-2.5 rounded-xl bg-amber-500/10 px-4 py-3 text-xs text-amber-200 light:bg-amber-50 light:text-amber-800"
+      >
+        <WifiOff class="h-4 w-4 shrink-0 text-amber-400 light:text-amber-600" aria-hidden="true" />
+        <span>
+          Connexion instable — dernière mise à jour il y a {{ staleSeconds }} s.
+        </span>
       </div>
 
       <!-- Loading -->
@@ -179,13 +316,22 @@ onMounted(() => {
       >
         <UtensilsCrossed class="mx-auto h-10 w-10 text-rose-400 light:text-rose-600" aria-hidden="true" />
         <p class="mt-3 text-base font-semibold text-rose-200 light:text-rose-800">{{ errorMessage }}</p>
-        <button
-          type="button"
-          class="btn-3d mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
-          @click="router.push('/menu')"
-        >
-          Retour à la carte
-        </button>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-ink-main"
+            @click="router.push('/orders')"
+          >
+            Mes commandes
+          </button>
+          <button
+            type="button"
+            class="btn-3d inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
+            @click="router.push('/menu')"
+          >
+            Retour à la carte
+          </button>
+        </div>
       </div>
 
       <!-- Order Details -->
@@ -275,7 +421,7 @@ onMounted(() => {
                 </button>
 
                 <button
-                  v-if="invoiceReady"
+                  v-if="canShowQr"
                   type="button"
                   class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-gold-text"
                   @click="qrOpen = true"
@@ -285,6 +431,7 @@ onMounted(() => {
                 </button>
 
                 <button
+                  v-if="!isPaid"
                   type="button"
                   class="btn-3d-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-ink-main"
                   @click="handleReorder"
@@ -300,7 +447,7 @@ onMounted(() => {
     </div>
 
     <QRCodeModal
-      v-if="order"
+      v-if="order && canShowQr"
       :open="qrOpen"
       :title="`Paiement Commande #${order.id}`"
       :subtitle="`Table ${order.tableId} · Présentez ce code en caisse`"

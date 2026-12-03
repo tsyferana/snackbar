@@ -82,14 +82,25 @@ export function normalizeOrderStats(raw: RawRecord): OrderStats {
 }
 
 export const orderService = {
-  async getOrders(): Promise<Order[]> {
-    const { data } = await api.get<RawRecord[] | { content?: RawRecord[] }>('/orders');
+  async getOrders(options?: { signal?: AbortSignal; silent?: boolean }): Promise<Order[]> {
+    const config = {
+      signal: options?.signal,
+      silent: options?.silent,
+    } as Record<string, unknown>;
+    const { data } = await api.get<RawRecord[] | { content?: RawRecord[] }>('/orders', config);
     const list = Array.isArray(data) ? data : (data.content ?? []);
     return list.map(normalizeOrder);
   },
 
-  async getOrderById(id: number): Promise<Order> {
-    const { data } = await api.get<RawRecord>(`/orders/${id}`);
+  async getOrderById(
+    id: number,
+    options?: { signal?: AbortSignal; silent?: boolean },
+  ): Promise<Order> {
+    const config = {
+      signal: options?.signal,
+      silent: options?.silent,
+    } as Record<string, unknown>;
+    const { data } = await api.get<RawRecord>(`/orders/${id}`, config);
     return normalizeOrder(data);
   },
 

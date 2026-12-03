@@ -4,13 +4,24 @@ import { STORAGE_KEYS } from '@/utils/constants';
 export class ApiError extends Error {
   status: number;
   details?: unknown;
+  isCanceled: boolean;
 
-  constructor(message: string, status = 0, details?: unknown) {
+  constructor(message: string, status = 0, details?: unknown, isCanceled = false) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.details = details;
+    this.isCanceled = isCanceled;
   }
+}
+
+export function isRequestAborted(error: unknown): boolean {
+  if (error instanceof ApiError && error.isCanceled) return true;
+  if (axios.isCancel(error)) return true;
+  if (error instanceof Error && (error.name === 'AbortError' || error.name === 'CanceledError')) {
+    return true;
+  }
+  return false;
 }
 
 type LoadingHook = (delta: 1 | -1) => void;
@@ -100,7 +111,10 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    loadingHook?.(1);
+    const silent = (config as InternalAxiosRequestConfig & { silent?: boolean }).silent;
+    if (!silent) {
+      loadingHook?.(1);
+    }
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -108,18 +122,32 @@ api.interceptors.request.use(
     return config;
   },
   (error) => {
-    loadingHook?.(-1);
+    const silent = (error?.config as (InternalAxiosRequestConfig & { silent?: boolean }) | undefined)
+      ?.silent;
+    if (!silent) {
+      loadingHook?.(-1);
+    }
     return Promise.reject(new ApiError(extractFrenchErrorMessage(error)));
   },
 );
 
 api.interceptors.response.use(
   (response) => {
-    loadingHook?.(-1);
+    const silent = (response.config as InternalAxiosRequestConfig & { silent?: boolean }).silent;
+    if (!silent) {
+      loadingHook?.(-1);
+    }
     return response;
   },
   (error: AxiosError) => {
-    loadingHook?.(-1);
+    const silent = (error.config as (InternalAxiosRequestConfig & { silent?: boolean }) | undefined)
+      ?.silent;
+    if (!silent) {
+      loadingHook?.(-1);
+    }
+    if (axios.isCancel(error) || error.code === 'ERR_CANCELED') {
+      return Promise.reject(new ApiError('Requête annulée.', 0, undefined, true));
+    }
     const status = error.response?.status ?? 0;
     const requestUrl = error.config?.url ?? '';
     const isAuthAttempt = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/table');

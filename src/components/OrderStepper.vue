@@ -77,8 +77,8 @@ function stepState(index: number): 'done' | 'active' | 'upcoming' {
         <div
           class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300"
           :class="{
-            'btn-3d': stepState(idx) === 'done',
-            'bg-bg-elevated text-gold-text shadow-active3d scale-110':
+            'bg-primary-vivid text-on-primary shadow-active3d': stepState(idx) === 'done',
+            'bg-primary-vivid text-on-primary shadow-active3d scale-110':
               stepState(idx) === 'active',
             'surface-inset text-ink-muted/50':
               stepState(idx) === 'upcoming',

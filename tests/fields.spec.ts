@@ -131,7 +131,7 @@ describe('Unified rounded .field inputs & accessibility', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([['ADMIN']]);
   });
 
-  it('defines global borderless input reset, rounded .field focus glow, autofill fix, forced-colors, and reduced-motion in src/style.css', () => {
+  it('defines global borderless input reset and a crisp rounded field focus ring', () => {
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/style.css'), 'utf-8');
     expect(css).toContain('input:not([type="checkbox"])');
     expect(css).toContain(':-webkit-autofill');
@@ -141,7 +141,9 @@ describe('Unified rounded .field inputs & accessibility', () => {
     expect(css).toContain('.field:focus-within:not(.field-disabled)');
     expect(css).toContain('.field-error');
     expect(css).toContain('.field-disabled');
-    expect(css).toContain('html.light .field:focus-within');
     expect(css).toContain('.field:focus-within');
+    expect(css).toContain('--shadow-focus-ring: 0 0 0 2px rgb(var(--color-primary-vivid))');
+    expect(css).not.toContain('0 0 22px rgb(var(--color-primary)');
+    expect(css).not.toContain('0 0 20px rgb(var(--color-primary)');
   });
 });

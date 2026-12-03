@@ -55,6 +55,20 @@ describe('router guards & scrollBehavior', () => {
     });
     expect(evaluateRouteAccess(clientToMenu, true, 'CLIENT')).toBeNull();
 
+    const ordersRouteDef = routes.find((r) => r.path === '/orders');
+    expect(ordersRouteDef).toBeDefined();
+    expect(ordersRouteDef?.name).toBe('my-orders');
+    expect(ordersRouteDef?.meta?.roles).toEqual(['CLIENT']);
+
+    const toMyOrders = makeRoute('/orders', {
+      requiresAuth: true,
+      roles: ['CLIENT'],
+    });
+    expect(evaluateRouteAccess(toMyOrders, false, null)).toBe('/?selectTable=1');
+    expect(evaluateRouteAccess(toMyOrders, true, 'ADMIN')).toBe('/admin/dashboard');
+    expect(evaluateRouteAccess(toMyOrders, true, 'AGENT')).toBe('/admin/dashboard');
+    expect(evaluateRouteAccess(toMyOrders, true, 'CLIENT')).toBeNull();
+
     const settingsRouteDef = routes.find((r) => r.path === '/admin/settings');
     expect(settingsRouteDef).toBeDefined();
     expect(settingsRouteDef?.meta?.roles).toEqual(['ADMIN']);

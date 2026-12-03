@@ -9,6 +9,7 @@ import {
   Sun,
   X,
 } from 'lucide-vue-next';
+import ActiveOrdersBadge from '@/components/ActiveOrdersBadge.vue';
 import BrandLogo from '@/components/BrandLogo.vue';
 import { useBranding } from '@/composables/useBranding';
 import { useScrollPosition } from '@/composables/useScrollPosition';
@@ -156,10 +157,10 @@ function handleLogout(): void {
         </RouterLink>
         <RouterLink
           v-if="auth.isClient"
-          to="/order-status"
-          class="relative shrink-0 rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
+          to="/orders"
+          class="relative inline-flex shrink-0 items-center rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors"
           :class="
-            route.name === 'order-status'
+            route.name === 'my-orders' || route.name === 'order-status'
               ? isOverDarkHero
                 ? 'text-primary-light'
                 : 'text-gold-text'
@@ -168,7 +169,8 @@ function handleLogout(): void {
                 : 'text-ink-muted/85 hover:text-gold-text'
           "
         >
-          Suivi
+          <span>Suivi</span>
+          <ActiveOrdersBadge />
         </RouterLink>
         <RouterLink
           :to="auth.isStaff ? '/admin/dashboard' : '/login'"
@@ -312,11 +314,12 @@ function handleLogout(): void {
           </RouterLink>
           <RouterLink
             v-if="auth.isClient"
-            to="/order-status"
-            class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
+            to="/orders"
+            class="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-ink-main transition hover:bg-surface-elevated"
             @click="mobileMenuOpen = false"
           >
-            Suivi de commande
+            <span>Suivi de commandes</span>
+            <ActiveOrdersBadge variant="drawer" />
           </RouterLink>
           <button
             type="button"

@@ -84,6 +84,18 @@ export const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/orders',
+    name: 'my-orders',
+    component: () => import('@/views/MyOrdersView.vue'),
+    meta: {
+      title: 'Mes Commandes — Golden Snack',
+      description: 'Suivez toutes vos commandes de table en temps réel et téléchargez vos factures.',
+      requiresAuth: true,
+      roles: ['CLIENT'],
+      layout: 'public',
+    },
+  },
+  {
     path: '/order-status',
     name: 'order-status',
     component: () => import('@/views/OrderStatusView.vue'),

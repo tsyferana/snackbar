@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyThemeToDocument, resolveThemePalette } from '@/composables/useTheme';
-import { isValidHex } from '@/utils/colors';
+import { getContrastRatio, isValidHex } from '@/utils/colors';
 import { DEFAULT_BRANDING, THEME_PRESETS } from '@/utils/themePresets';
 
 describe('themePresets & CSS variable application', () => {
@@ -38,5 +38,13 @@ describe('themePresets & CSS variable application', () => {
     const lightResolved = resolveThemePalette(lightPreset.colors, 'light');
     expect(lightResolved.effectiveLight).toBe(true);
     expect(lightResolved.cssVariables['--color-bg-deep']).toBe('250 246 238');
+  });
+
+  it('chooses a WCAG AA on-primary color for every preset', () => {
+    for (const preset of THEME_PRESETS) {
+      const palette = resolveThemePalette(preset.colors, preset.isLight ? 'light' : 'dark');
+      expect(getContrastRatio(palette.onPrimary, palette.primaryVivid)).toBeGreaterThanOrEqual(4.5);
+      expect(palette.cssVariables['--color-on-primary']).toBeTruthy();
+    }
   });
 });

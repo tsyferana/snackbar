@@ -101,7 +101,9 @@ describe('3D neumorphism restyling & accessibility compliance', () => {
     expect(stepper.find('.surface-floating').exists()).toBe(true);
     expect(stepper.find('.surface-inset').exists()).toBe(true);
     expect(stepper.find('.shadow-active3d').exists()).toBe(true);
-    expect(stepper.find('.btn-3d').exists()).toBe(true);
+    expect(stepper.find('.btn-3d').exists()).toBe(false);
+    expect(stepper.find('.bg-primary-vivid').exists()).toBe(true);
+    expect(stepper.find('.text-on-primary').exists()).toBe(true);
     expect(hasDecorativeBorderClass(stepper.html())).toBe(false);
 
     const paidBadge = mount(OrderStatusBadge, {

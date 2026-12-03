@@ -222,7 +222,7 @@ function handleVatInput(val: string): void {
               class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition"
               :class="
                 modelValue.currency === curr
-                  ? 'bg-primary/20 text-gold-text shadow-active3d'
+                  ? 'bg-primary-vivid text-on-primary shadow-active3d'
                   : 'btn-3d-secondary text-ink-muted/85'
               "
               @click="patch('currency', curr)"
