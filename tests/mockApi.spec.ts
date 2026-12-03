@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { PassThrough } from 'node:stream';
 import { describe, expect, it } from 'vitest';
+import vercelApiHandler from '../api/[...path]';
 import { handleMockApiRequest } from '@/mocks/devMockHandler';
 
 function runMockRequest(
@@ -57,6 +58,32 @@ describe('devMockHandler API fallback', () => {
     });
     expect(tableAuthRes.status).toBe(200);
     expect((tableAuthRes.data as { user: { tableId: string } }).user.tableId).toBe('1');
+  });
+
+  it('handles a Vercel-preparsed demo login body', async () => {
+    const request = new PassThrough() as unknown as IncomingMessage & { body?: unknown };
+    request.method = 'POST';
+    request.url = '/api/auth/login';
+    request.headers = {};
+    request.body = { email: 'admin@goldenfood.mg', password: 'admin123' };
+
+    const result = await new Promise<{ status: number; data: unknown }>((resolve) => {
+      const response = {
+        statusCode: 200,
+        setHeader: () => undefined,
+        end: (chunk?: string) => {
+          resolve({
+            status: response.statusCode,
+            data: chunk ? (JSON.parse(chunk) as unknown) : null,
+          });
+        },
+      } as unknown as ServerResponse;
+
+      void vercelApiHandler(request, response);
+    });
+
+    expect(result.status).toBe(200);
+    expect((result.data as { user: { role: string } }).user.role).toBe('ADMIN');
   });
 
   it('creates an order, enforces stock, marks table OCCUPIED, and frees it on PAID', async () => {

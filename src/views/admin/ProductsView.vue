@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import {
+  AlertTriangle,
   Edit3,
   Image as ImageIcon,
   Plus,
@@ -29,6 +30,7 @@ const { currency } = useBranding();
 
 const searchQuery = ref('');
 const categoryFilter = ref('Tous');
+const stockFilter = ref('Tous');
 const currentPage = ref(1);
 const pageSize = 12;
 
@@ -57,6 +59,11 @@ const categoryFilterOptions = computed(() => [
   ...productStore.adminCategories.map((cat) => ({ label: cat, value: cat })),
 ]);
 
+const stockFilterOptions = [
+  { label: 'Tous les stocks', value: 'Tous' },
+  { label: 'Stock faible (1 à 5)', value: 'faible' },
+];
+
 const adminCategoryOptions = computed(() =>
   productStore.adminCategories.map((cat) => ({ label: cat, value: cat })),
 );
@@ -65,6 +72,7 @@ const filteredList = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
   return productStore.products.filter((p) => {
     if (categoryFilter.value !== 'Tous' && p.category !== categoryFilter.value) return false;
+    if (stockFilter.value === 'faible' && (p.stock <= 0 || p.stock > 5)) return false;
     if (!q) return true;
     return (
       p.name.toLowerCase().includes(q) ||
@@ -81,7 +89,7 @@ const paginatedProducts = computed(() => {
   return filteredList.value.slice(start, start + pageSize);
 });
 
-watch([searchQuery, categoryFilter], () => {
+watch([searchQuery, categoryFilter, stockFilter], () => {
   currentPage.value = 1;
 });
 
@@ -264,7 +272,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Search & Category Filter -->
+    <!-- Search & Filters -->
     <div class="surface-raised flex flex-col gap-3 rounded-2xl bg-surface-card p-4 sm:flex-row sm:items-center">
       <SearchField
         v-model="searchQuery"
@@ -279,6 +287,14 @@ onMounted(() => {
         :options="categoryFilterOptions"
         class="sm:w-60"
         @update:model-value="categoryFilter = String($event)"
+      />
+
+      <BaseSelect
+        :model-value="stockFilter"
+        aria-label="Filtrer par niveau de stock"
+        :options="stockFilterOptions"
+        class="sm:w-52"
+        @update:model-value="stockFilter = String($event)"
       />
     </div>
 
@@ -330,6 +346,14 @@ onMounted(() => {
               aria-hidden="true"
               class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface-card via-surface-card/45 to-transparent"
             />
+            <span
+              v-if="product.stock > 0 && product.stock <= 5"
+              role="status"
+              class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-950/85 px-2.5 py-1.5 text-xs font-semibold text-amber-100 shadow-md light:bg-amber-50/95 light:text-amber-900"
+            >
+              <AlertTriangle class="h-3.5 w-3.5" aria-hidden="true" />
+              Stock faible
+            </span>
           </div>
 
           <div class="flex flex-1 flex-col justify-between p-5">
